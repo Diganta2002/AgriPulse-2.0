@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <script src="theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Buyer Registration</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --market: hsl(185, 72%, 38%);
+            --market-dark: hsl(175, 80%, 36%);
+            --bg-main: hsl(188, 20%, 97%);
+            --surface: hsla(0, 0%, 100%, 0.9);
+            --text-main: hsl(220, 30%, 15%);
+            --text-muted: hsl(215, 15%, 50%);
+            --border: hsla(185, 25%, 40%, 0.12);
+            --danger: hsl(348, 83%, 47%);
+            --font-heading: 'Fraunces', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-ui: 'Space Grotesk', sans-serif;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-2xl: 2rem;
+            --radius-full: 9999px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background:
+                radial-gradient(ellipse 600px 600px at 15% 20%, hsla(185, 72%, 50%, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 85% 75%, hsla(175, 80%, 50%, 0.08) 0%, transparent 70%),
+                var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .back-btn {
+            position: fixed; top: 1.5rem; left: 1.5rem; z-index: 100;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.6rem 1.2rem; border-radius: var(--radius-full);
+            background: var(--surface); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); color: var(--text-muted);
+            font-family: var(--font-ui); font-size: 0.875rem; text-decoration: none;
+            transition: all var(--transition);
+        }
+        .back-btn:hover { color: var(--market); border-color: var(--market); }
+        .register-card {
+            width: 100%; max-width: 520px; margin: 4rem auto 2rem;
+            background: var(--surface);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-2xl);
+            padding: 3rem;
+            box-shadow: 0 8px 40px hsla(185, 30%, 30%, 0.08);
+        }
+        .register-header { text-align: center; margin-bottom: 2rem; }
+        .register-header .icon-wrap {
+            width: 72px; height: 72px; margin: 0 auto 1rem;
+            border-radius: var(--radius-lg);
+            background: hsla(185, 72%, 45%, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--market); font-size: 2rem;
+        }
+        .register-header h1 {
+            font-family: var(--font-heading); font-size: 1.75rem;
+            font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem;
+        }
+        .register-header h1 span {
+            background: linear-gradient(135deg, var(--market) 0%, hsl(175, 80%, 45%) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .register-header p { color: var(--text-muted); font-size: 0.95rem; }
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label {
+            display: block; font-size: 0.8rem; font-weight: 600;
+            color: var(--text-muted); margin-bottom: 0.4rem;
+            font-family: var(--font-ui); letter-spacing: 0.02em;
+        }
+        .form-input {
+            width: 100%; padding: 0.85rem 1rem;
+            background: hsla(188, 20%, 97%, 0.8);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md); color: var(--text-main);
+            font-family: var(--font-body); font-size: 0.95rem;
+            transition: all var(--transition); outline: none;
+        }
+        .form-input:focus {
+            border-color: var(--market); background: #fff;
+            box-shadow: 0 0 0 4px hsla(185, 72%, 42%, 0.08);
+        }
+        .btn-submit {
+            width: 100%; padding: 1rem; margin-top: 0.5rem;
+            background: linear-gradient(135deg, var(--market) 0%, var(--market-dark) 100%);
+            color: #fff; border: none; border-radius: var(--radius-md);
+            font-family: var(--font-ui); font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all var(--transition);
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px hsla(185, 72%, 42%, 0.3); }
+        .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+        .status-msg {
+            padding: 0.75rem 1rem; border-radius: var(--radius-md);
+            font-size: 0.88rem; margin-bottom: 1.25rem; display: none;
+        }
+        .status-msg.error { display: block; background: hsla(348, 83%, 47%, 0.08); color: hsl(348, 83%, 42%); border: 1px solid hsla(348, 83%, 47%, 0.18); }
+        .status-msg.success { display: block; background: hsla(185, 72%, 42%, 0.08); color: hsl(185, 72%, 32%); border: 1px solid hsla(185, 72%, 42%, 0.18); }
+        .foot { text-align: center; margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-muted); }
+        .foot a { color: var(--market); font-weight: 600; text-decoration: none; }
+        .foot a:hover { text-decoration: underline; }
+        @media (max-width: 560px) { .register-card { padding: 2rem 1.5rem; } }
+    </style>
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    <a href="market-login.html" class="back-btn" data-testid="back-to-login-btn">
+        <i class="ph ph-arrow-left"></i> Back to Login
+    </a>
+
+    <div class="register-card">
+        <div class="register-header">
+            <div class="icon-wrap"><i class="ph-fill ph-shopping-cart"></i></div>
+            <h1>Buyer <span>Registration</span></h1>
+            <p>Create your AgriPulse marketplace account to order fresh produce.</p>
+        </div>
+
+        <div class="status-msg" id="status-msg" data-testid="status-msg"></div>
+
+        <form id="buyer-register-form" onsubmit="handleBuyerRegister(event)">
+            <div class="form-group">
+                <label for="b-name">Full Name *</label>
+                <input class="form-input" id="b-name" type="text" placeholder="Your name" required data-testid="register-name">
+            </div>
+            <div class="form-group">
+                <label for="b-phone">Mobile Number *</label>
+                <input class="form-input" id="b-phone" type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile number" maxlength="10" required data-testid="register-phone">
+            </div>
+            <div class="form-group">
+                <label for="b-email">Email Address (optional)</label>
+                <input class="form-input" id="b-email" type="email" placeholder="you@example.com" data-testid="register-email">
+            </div>
+            <div class="form-group">
+                <label for="b-password">Password *</label>
+                <input class="form-input" id="b-password" type="password" minlength="6" placeholder="Min 6 characters" required data-testid="register-password">
+            </div>
+            <div class="form-group">
+                <label for="b-address">Delivery Address</label>
+                <input class="form-input" id="b-address" type="text" placeholder="Address (optional)">
+            </div>
+            <button type="submit" class="btn-submit" id="btn-submit" data-testid="register-submit-btn">
+                <i class="ph ph-storefront"></i> Create Buyer Account
+            </button>
+        </form>
+
+        <p class="foot">Already registered? <a href="market-login.html">Sign in</a></p>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        function showStatus(msg, type) {
+            const el = document.getElementById('status-msg');
+            el.className = 'status-msg ' + type;
+            el.textContent = msg;
+        }
+
+        async function handleBuyerRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ph ph-spinner ph-spin"></i> Creating account…';
+
+            const payload = {
+                name: document.getElementById('b-name').value.trim(),
+                phone: document.getElementById('b-phone').value.trim(),
+                email: document.getElementById('b-email').value.trim().toLowerCase() || null,
+                password: document.getElementById('b-password').value,
+                address: document.getElementById('b-address').value.trim() || null,
+            };
+
+            try {
+                const res = await fetch(`${window.AGRIPULSE_API}/auth/buyer/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    const detail = typeof data.detail === 'string' ? data.detail : 'Registration failed';
+                    showStatus(detail, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="ph ph-storefront"></i> Create Buyer Account';
+                    return;
+                }
+
+                showStatus('Account created successfully! Redirecting to login…', 'success');
+                setTimeout(() => { window.location.href = 'market-login.html'; }, 1200);
+            } catch (err) {
+                showStatus('Unable to reach server at ' + window.AGRIPULSE_API + '. Is the backend running?', 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="ph ph-storefront"></i> Create Buyer Account';
+            }
+        }
+    </script>
+</body>
+</html>

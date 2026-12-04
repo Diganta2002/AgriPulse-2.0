@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Smart Farming Ecosystem</title>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Leaflet.js Mapping Library -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+
+<body>
+    <!-- ═══ AUTH GUARD ═══ runs before the rest of app.js -->
+    <script src="config.js"></script>
+    <script>
+        (function () {
+            let user = null;
+            try { user = JSON.parse(localStorage.getItem('agripulse_user') || 'null'); } catch (e) { user = null; }
+
+            // Not logged in → go to landing / role picker
+            if (!user || !user.role) {
+                window.location.replace('index.html');
+                return;
+            }
+
+            // Portal each role should see
+            const allow = {
+                farmer: 'view-farmer',
+                admin: 'view-admin',
+                buyer: 'view-marketplace-buyer',
+            };
+            const target = allow[user.role];
+            if (!target) {
+                localStorage.removeItem('agripulse_user');
+                localStorage.removeItem('agripulse_token');
+                window.location.replace('index.html');
+                return;
+            }
+
+            // Strip all OTHER views from the DOM so scrolling can't reveal them.
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.view').forEach(v => {
+                    if (v.id !== target) {
+                        v.remove();
+                    } else {
+                        v.classList.add('active');
+                    }
+                });
+
+                // Inject user name into topbars / greetings
+                document.querySelectorAll('[data-user-name]').forEach(el => {
+                    el.textContent = user.name || 'User';
+                });
+                document.querySelectorAll('[data-user-initial]').forEach(el => {
+                    const n = (user.name || 'U').trim();
+                    el.textContent = n.charAt(0).toUpperCase();
+                });
+            });
+
+            // Expose current user for app.js
+            window.AGRIPULSE_CURRENT_USER = user;
+        })();
+    </script>
+
+    <div id="app-container">
+
+        <!-- View: Landing Page -->
+        <main id="view-landing" class="view active">
+            <header
+                style="padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; position: absolute; width: 100%; top: 0; z-index: 10;">
+                <div
+                    style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="ph-fill ph-plant" style="color: var(--primary);"></i> <span class="notranslate"
+                        translate="no">AgriPulse</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <!-- Language Selector -->
+                    <div class="lang-selector-capsule" title="Change Language / भाषा बदलें / ভাষা পরিবর্তন করুন">
+                        <i class="ph ph-translate" style="color: var(--primary); font-size: 1.05rem;"></i>
+                        <select class="lang-select-input" onchange="setAppLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline" onclick="toggleTheme()" id="theme-btn">
+                        <i class="ph ph-moon"></i> <span data-i18n="themeText">Theme</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="landing-hero"
+                style="display: flex; flex-direction: row; text-align: left; max-width: 1400px; margin: 0 auto; gap: 4rem; padding-top: 6rem;">
+                <div class="animate-fade-in"
+                    style="flex: 1; display: flex; flex-direction: column; justify-content: center; z-index: 2;">
+                    <h1 class="hero-title" style="font-size: clamp(3rem, 5vw, 5rem);"><span
+                            data-i18n="heroTitleLine1">Cultivating the Future</span> <br> <span
+                            data-i18n="heroTitleWith">with</span> <span class="gradient-text notranslate"
+                            translate="no">AgriPulse</span></h1>
+                    <p class="hero-subtitle delay-1" style="max-width: 100%;" data-i18n="heroSubtitleText">The
+                        all-in-one platform connecting farmers, buyers, and administrators through smart agricultural
+                        technology.</p>
+                    <div class="hero-actions delay-2" style="justify-content: flex-start;">
+                        <button class="btn btn-primary glass-panel" onclick="navigateTo('view-login', 'farmer')">
+                            <i class="ph ph-user"></i> <span data-i18n="heroFarmerBtn">Farmer Portal</span>
+                        </button>
+                        <button class="btn btn-secondary glass-panel" onclick="navigateTo('view-login', 'admin')">
+                            <i class="ph ph-shield-check"></i> <span data-i18n="heroAdminBtn">Admin Portal</span>
+                        </button>
+                        <button class="btn btn-outline glass-panel" onclick="navigateToMarketplaceAsBuyer()">
+                            <i class="ph ph-storefront"></i> <span data-i18n="heroMarketplaceBtn">Marketplace</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-image-container delay-3 animate-fade-in"
+                    style="flex: 1; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;">
+                    <div class="interactive-image-wrapper">
+                        <img src="hero_bg.png" alt="Smart Agriculture" class="hero-interactive-img">
+
+                        <!-- Floating interacting elements -->
+                        <div class="float-badge float-up" style="top: 10%; right: -20px; animation-delay: 0.5s;">
+                            <i class="ph-fill ph-plant" style="color: var(--success); font-size: 1.5rem;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 0.8rem; line-height: 1;"
+                                    data-i18n="heroCropHealth">Crop Health</strong>
+                                <span style="font-size: 0.7rem; color: var(--success);"
+                                    data-i18n="heroOptimal">Optimal</span>
+                            </div>
+                        </div>
+
+                        <div class="float-badge float-down" style="bottom: 15%; left: -30px; animation-delay: 1.2s;">
+                            <i class="ph-fill ph-drop" style="color: #2196F3; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 0.8rem; line-height: 1;"
+                                    data-i18n="heroSoilMoisture">Soil Moisture</strong>
+                                <span style="font-size: 0.7rem; color: #2196F3;">48% (<span
+                                        data-i18n="heroGood">Good</span>)</span>
+                            </div>
+                        </div>
+
+                        <div class="float-badge float-up" style="top: 60%; right: -40px; animation-delay: 2.1s;">
+                            <i class="ph-fill ph-sun" style="color: var(--warning); font-size: 1.5rem;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 0.8rem; line-height: 1;"
+                                    data-i18n="heroWeatherAi">Weather AI</strong>
+                                <span style="font-size: 0.7rem; color: var(--text-muted);"
+                                    data-i18n="heroClearSkies">Clear Skies</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- View: Login / Signup -->
+        <main id="view-login" class="view">
+            <div class="login-container">
+                <button style="position: absolute; top: 2rem; left: 2rem; font-size: 2rem; color: var(--text-main);"
+                    onclick="navigateTo('view-landing')">
+                    <i class="ph ph-arrow-left"></i>
+                </button>
+                <div class="login-card glass-panel animate-fade-in">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="ph-fill ph-plant"></i>
+                    </div>
+                    <h2 id="login-title">Welcome Back</h2>
+                    <p id="login-subtitle">Sign in to your farmer account</p>
+
+                    <div class="auth-tabs" id="auth-tabs-container">
+                        <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                        <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                    </div>
+
+                    <form id="auth-form" onsubmit="handleAuth(event)">
+                        <div id="register-fields" style="display: none;">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label>ID Proof (Aadhar/PAN)</label>
+                                <input type="text" class="form-control" placeholder="ID Number">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group" id="otp-group" style="display: none;">
+                            <label>OTP</label>
+                            <input type="text" class="form-control" placeholder="Enter OTP">
+                        </div>
+                        <button type="button" id="btn-otp" class="btn btn-outline"
+                            style="width: 100%; margin-bottom: 1rem; border-radius: var(--radius-md);"
+                            onclick="sendOTP()">Send OTP</button>
+                        <button type="submit" class="btn btn-primary"
+                            style="width: 100%; border-radius: var(--radius-md);">Authenticate</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- View: Farmer Dashboard -->
+        <main id="view-farmer" class="view dashboard">
+            <div class="dashboard-main">
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <div class="sidebar-logo">
+                            <i class="ph-fill ph-plant"></i> <span class="notranslate" translate="no">AgriPulse</span>
+                        </div>
+                        <span class="topbar-breadcrumb" id="farmer-topbar-breadcrumb">Overview & Analytics</span>
+                        <div class="topbar-chip">
+                            <span class="chip-dot-pulse"></span> <span data-i18n="gpsSyncedRampur">GPS Synced:
+                                Rampur</span>
+                        </div>
+                    </div>
+                    <nav class="nav-menu">
+                        <div class="nav-item active" onclick="switchFarmerTab('dashboard')">
+                            <i class="ph ph-squares-four"></i> <span data-i18n="navDashboard">Dashboard</span>
+                        </div>
+                        <div class="nav-item" onclick="switchFarmerTab('registration')">
+                            <i class="ph ph-map-pin"></i> <span data-i18n="navRegistration">Farm Registration</span>
+                        </div>
+                        <div class="nav-item" onclick="switchFarmerTab('recommendation')">
+                            <i class="ph ph-sparkle"></i> <span data-i18n="navAiServices">AI Services</span>
+                        </div>
+                        <div class="nav-item" onclick="switchFarmerTab('lifecycle')">
+                            <i class="ph ph-plant"></i> <span data-i18n="navCropCycle">CropCycle</span>
+                        </div>
+                        <div class="nav-item" onclick="switchFarmerTab('insurance')">
+                            <i class="ph ph-shield-check"></i> <span data-i18n="navClaims">Claims</span>
+                        </div>
+                        <a class="nav-item" href="market.html" style="text-decoration: none;">
+                            <i class="ph ph-shopping-bag"></i> <span data-i18n="navMarketplace">Marketplace</span>
+                        </a>
+                    </nav>
+                    <div class="topbar-right">
+                        <!-- Vernacular Language Selector -->
+                        <div class="lang-selector-capsule" title="Change Language / भाषा बदलें / ভাষা পরিবর্তন করুন">
+                            <i class="ph ph-translate" style="color: var(--primary); font-size: 1.05rem;"></i>
+                            <select class="lang-select-input" onchange="setAppLanguage(this.value)">
+                                <option value="en">English</option>
+                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                            </select>
+                        </div>
+
+                        <!-- Theme Toggle Button -->
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-toggle-btn"
+                            title="Switch Theme">
+                            <i class="ph ph-moon"></i> <span id="theme-btn-text" data-i18n="themeText">Theme</span>
+                        </button>
+
+                        <!-- Notifications Hub -->
+                        <div class="notif-container">
+                            <button class="notif-btn" onclick="toggleNotifications(event)" id="notif-btn"
+                                title="View Alerts & Advisories">
+                                <i class="ph ph-bell"></i>
+                                <span class="notif-badge">3</span>
+                            </button>
+                            <div class="notif-dropdown" id="notif-dropdown">
+                                <div class="notif-header">
+                                    <span>Advisories & Alerts</span>
+                                    <a href="javascript:void(0)" onclick="clearNotifications(event)">Mark all read</a>
+                                </div>
+                                <div class="notif-list">
+                                    <div class="notif-item" onclick="switchFarmerTab('dashboard')">
+                                        <div class="notif-item-icon weather"><i class="ph ph-cloud-rain"></i></div>
+                                        <div class="notif-item-content">
+                                            <h5>Rainfall Warning</h5>
+                                            <p>High rain forecasted Thursday. Postpone pesticide sprays.</p>
+                                            <span>10m ago • Meteorological</span>
+                                        </div>
+                                    </div>
+                                    <div class="notif-item" onclick="switchFarmerTab('negotiations')">
+                                        <div class="notif-item-icon market"><i class="ph ph-handshake"></i></div>
+                                        <div class="notif-item-content">
+                                            <h5>New Buyer Bid: Amit Patel</h5>
+                                            <p>Bid received for 5 Quintals of Wheat at ₹2,000/q.</p>
+                                            <span>2h ago • Marketplace</span>
+                                        </div>
+                                    </div>
+                                    <div class="notif-item" onclick="switchFarmerTab('insurance')">
+                                        <div class="notif-item-icon insurance"><i class="ph ph-shield-check"></i></div>
+                                        <div class="notif-item-content">
+                                            <h5>PMFBY Claim Approved</h5>
+                                            <p>Claim CLM091 for ₹45,000 has been verified.</p>
+                                            <span>1d ago • PMFBY Portal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Profile Capsule -->
+                        <div class="user-profile-capsule">
+                            <div class="user-avatar-wrap">
+                                <div class="avatar" data-user-initial>F</div>
+                                <span class="avatar-status-dot"></span>
+                            </div>
+                            <div class="user-meta-info">
+                                <span class="user-name-text" data-user-name>Farmer</span>
+                                <span class="user-role-text">Verified Farmer</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Logout -->
+                        <button class="btn-topbar-logout" onclick="logout()" title="Logout of Farmer Portal">
+                            <i class="ph ph-sign-out"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="content-area" id="farmer-content">
+                    <!-- Dynamic content injected by app.js -->
+                </div>
+            </div>
+        </main>
+
+        <!-- View: Admin Dashboard -->
+        <main id="view-admin" class="view dashboard">
+            <div class="dashboard-main">
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <div class="sidebar-logo">
+                            <i class="ph-fill ph-shield-check" style="color: var(--secondary);"></i> <span
+                                data-i18n="adminPlatform">AdminPulse</span>
+                        </div>
+                        <span class="topbar-breadcrumb">System Administration</span>
+                    </div>
+                    <nav class="nav-menu">
+                        <div class="nav-item active" onclick="switchAdminTab('farmers')">
+                            <i class="ph ph-users"></i> <span data-i18n="navAdminFarmers">Manage Farmers</span>
+                        </div>
+                        <div class="nav-item" onclick="switchAdminTab('verification')">
+                            <i class="ph ph-file-text"></i> <span data-i18n="navAdminVerification">Verification</span>
+                        </div>
+                        <div class="nav-item" onclick="switchAdminTab('monitoring')">
+                            <i class="ph ph-chart-line-up"></i> <span data-i18n="navAdminCropData">Crop Data</span>
+                        </div>
+                        <div class="nav-item" onclick="switchAdminTab('schemes')">
+                            <i class="ph ph-bank"></i> <span data-i18n="navAdminSchemes">Schemes Data</span>
+                        </div>
+                    </nav>
+                    <div class="topbar-right">
+                        <!-- Vernacular Language Selector -->
+                        <div class="lang-selector-capsule" title="Change Language / भाषा बदलें / ভাষা পরিবর্তন করুন">
+                            <i class="ph ph-translate" style="color: var(--secondary); font-size: 1.05rem;"></i>
+                            <select class="lang-select-input" onchange="setAppLanguage(this.value)">
+                                <option value="en">English</option>
+                                <option value="hi">हिन्दी (Hindi)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                            </select>
+                        </div>
+
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Switch Theme">
+                            <i class="ph ph-moon"></i> <span data-i18n="themeText">Theme</span>
+                        </button>
+                        <div class="user-profile-capsule">
+                            <div class="user-avatar-wrap">
+                                <div class="avatar" style="background: var(--secondary); color: white;">A</div>
+                                <span class="avatar-status-dot"></span>
+                            </div>
+                            <div class="user-meta-info">
+                                <span class="user-name-text">System Admin</span>
+                                <span class="user-role-text" style="color: var(--secondary);">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-topbar-logout" onclick="logout()" title="Logout of Admin Platform">
+                            <i class="ph ph-sign-out"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="content-area" id="admin-content">
+                    <!-- Dynamic content injected by app.js -->
+                </div>
+            </div>
+        </main>
+
+        <!-- View: Buyer Marketplace -->
+        <main id="view-marketplace-buyer" class="view">
+            <header class="topbar" style="position: sticky; top: 0; z-index: 50;">
+                <div class="topbar-left">
+                    <div class="topbar-title">
+                        <i class="ph-fill ph-storefront" style="color: var(--primary);"></i> <span
+                            data-i18n="marketplaceTitle">AgriMarket</span>
+                    </div>
+                    <span class="topbar-breadcrumb">Direct Crop Procurement</span>
+                </div>
+                <div class="topbar-right">
+                    <!-- Vernacular Language Selector -->
+                    <div class="lang-selector-capsule" title="Change Language / भाषा बदलें / ভাষা পরিবর্তন করুন">
+                        <i class="ph ph-translate" style="color: var(--primary); font-size: 1.05rem;"></i>
+                        <select class="lang-select-input" onchange="setAppLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                            <option value="bn">বাংলা (Bengali)</option>
+                        </select>
+                    </div>
+
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Switch Theme">
+                        <i class="ph ph-moon"></i> <span data-i18n="themeText">Theme</span>
+                    </button>
+                    <div class="btn btn-outline"
+                        style="padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: var(--radius-full);"
+                        data-testid="buyer-cart-btn">
+                        <i class="ph ph-shopping-cart"></i> Cart (<span id="buyer-cart-count">0</span>)
+                    </div>
+                    <div class="user-profile-capsule">
+                        <div class="user-avatar-wrap">
+                            <div class="avatar" data-user-initial>B</div>
+                            <span class="avatar-status-dot"></span>
+                        </div>
+                        <div class="user-meta-info">
+                            <span class="user-name-text" data-user-name>Buyer</span>
+                            <span class="user-role-text">Verified Buyer</span>
+                        </div>
+                    </div>
+                    <button class="btn-topbar-logout" onclick="logout()" data-testid="buyer-logout-btn"
+                        title="Logout of Marketplace">
+                        <i class="ph ph-sign-out"></i>
+                    </button>
+                </div>
+            </header>
+            <div class="content-area" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+                <div class="page-header">
+                    <h2 class="page-title">Welcome, <span data-user-name>Buyer</span> 👋</h2>
+                    <p style="color: var(--text-muted)">Connect directly with local farmers and buy fresh, high-quality
+                        crops.</p>
+                </div>
+
+                <div class="grid-cards" style="margin-bottom: 2rem;">
+                    <div class="stat-card glass-panel" data-testid="buyer-stat-orders">
+                        <div class="stat-header">
+                            <span>Orders Placed</span>
+                            <div class="stat-icon"><i class="ph ph-package"></i></div>
+                        </div>
+                        <div class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card glass-panel" data-testid="buyer-stat-saved">
+                        <div class="stat-header">
+                            <span>Saved Items</span>
+                            <div class="stat-icon"><i class="ph ph-heart"></i></div>
+                        </div>
+                        <div class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card glass-panel" data-testid="buyer-stat-farmers">
+                        <div class="stat-header">
+                            <span>Farmers Following</span>
+                            <div class="stat-icon"><i class="ph ph-users"></i></div>
+                        </div>
+                        <div class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <div class="page-header" style="margin-bottom: 1.5rem;">
+                    <h3 style="font-family: var(--font-heading);">Fresh Produce Marketplace</h3>
+                </div>
+
+                <div class="marketplace-body"
+                    style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;">
+                    <!-- Left Sidebar Filters -->
+                    <aside class="glass-panel" style="padding: 1.5rem; position: sticky; top: 100px;">
+                        <h4 style="font-family: var(--font-heading); margin-bottom: 1.25rem; font-size: 1.2rem;">Filters
+                        </h4>
+
+                        <!-- Search bar -->
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-ui);">Search
+                                Crop</label>
+                            <div class="input-wrapper" style="position: relative;">
+                                <i class="ph ph-magnifying-glass input-icon"
+                                    style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: var(--text-muted); z-index: 2;"></i>
+                                <input type="text" id="market-search" class="form-control"
+                                    placeholder="Search by name, farmer..." oninput="renderPublicMarketplace()"
+                                    style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                            </div>
+                        </div>
+
+                        <!-- Filter categories -->
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; font-family: var(--font-ui);">Category</label>
+                            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.875rem;">
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
+                                    <input type="checkbox" name="market-category" value="Wheat"
+                                        onchange="renderPublicMarketplace()" checked
+                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Wheat
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
+                                    <input type="checkbox" name="market-category" value="Rice"
+                                        onchange="renderPublicMarketplace()" checked
+                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Rice
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
+                                    <input type="checkbox" name="market-category" value="Tomato"
+                                        onchange="renderPublicMarketplace()" checked
+                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Tomato
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
+                                    <input type="checkbox" name="market-category" value="Potato"
+                                        onchange="renderPublicMarketplace()" checked
+                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Potato
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sort Options -->
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label
+                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-ui);">Sort
+                                By</label>
+                            <select id="market-sort" class="form-control" onchange="renderPublicMarketplace()"
+                                style="width: 100%; padding: 0.8rem 0.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                                <option value="default">Default Listings</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="qty-desc">Quantity: High to Low</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-outline"
+                            style="width: 100%; border-radius: var(--radius-md); padding: 0.6rem; margin-top: 0.5rem;"
+                            onclick="resetMarketFilters()">Reset Filters</button>
+                    </aside>
+
+                    <!-- Right Grid Section -->
+                    <div>
+                        <div class="marketplace-grid" id="public-marketplace-grid"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                            <!-- Products injected by app.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Product Details Modal Overlay -->
+    <div id="product-detail-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 800px; padding: 2.5rem; border-radius: var(--radius-2xl); position: relative; animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; max-height: 90vh; overflow-y: auto; background: var(--surface);">
+            <button onclick="closeProductDetailModal()"
+                style="position: absolute; top: 1.5rem; right: 1.5rem; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--transition); z-index: 10;"><i
+                    class="ph ph-x" style="font-size: 1.2rem;"></i></button>
+
+            <!-- Modal Left pane: Visuals & Map -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div id="modal-product-icon-container"
+                        style="width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--primary-glow); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                        <i class="ph ph-plant" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h3 id="modal-product-name"
+                        style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.25rem; color: var(--text-main);">
+                        Basmati Rice</h3>
+                    <p id="modal-product-meta"
+                        style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">By Ramesh Singh • 15
+                        Quintals</p>
+                </div>
+                <div>
+                    <h4
+                        style="font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                        Farm Geotag Coordinates</h4>
+                    <div id="modal-product-map"
+                        style="height: 180px; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 0.5rem; z-index: 1;">
+                    </div>
+                    <p id="modal-product-coords"
+                        style="font-size: 0.75rem; color: var(--text-muted); text-align: right;"></p>
+                </div>
+            </div>
+
+            <!-- Modal Right pane: Purchase Actions -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; padding-top: 1.5rem;">
+                <div>
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); padding: 1.25rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem;">
+                        <h4
+                            style="font-family: var(--font-ui); font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+                            Direct Farm Price</h4>
+                        <div id="modal-product-price"
+                            style="font-size: 1.8rem; font-weight: 800; color: var(--primary);">₹3,000 / Quintal</div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label
+                            style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; font-family: var(--font-ui);">Purchase
+                            Quantity</label>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="number" id="modal-purchase-qty" min="1" value="1" oninput="updateModalTotal()"
+                                style="width: 100px; padding: 0.85rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); font-weight: 700; text-align: center; outline: none;">
+                            <span id="modal-qty-unit"
+                                style="font-weight: 500; color: var(--text-muted);">Quintals</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem; border-top: 1px dashed var(--border); padding-top: 1rem;">
+                        <label
+                            style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: var(--font-ui);">
+                            <input type="checkbox" id="modal-propose-bid" onchange="toggleBidPriceInput(this.checked)"
+                                style="width: 16px; height: 16px; accent-color: var(--primary);">
+                            Propose Custom Bid Price (Bargain)
+                        </label>
+                        <div id="modal-bid-price-group"
+                            style="display: none; margin-top: 0.75rem; align-items: center; gap: 0.5rem;">
+                            <span style="font-weight: 600; color: var(--text-muted); font-size: 0.85rem;">Offer:
+                                ₹</span>
+                            <input type="number" id="modal-bid-price-input" placeholder="e.g. 2800"
+                                oninput="updateModalTotal()"
+                                style="flex: 1; padding: 0.6rem 0.85rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); font-weight: 700; outline: none;">
+                            <span style="font-weight: 500; color: var(--text-muted); font-size: 0.85rem;">per
+                                unit</span>
+                        </div>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-top: 1px solid var(--border); margin-bottom: 2rem;">
+                        <span style="font-weight: 600; color: var(--text-main); font-size: 0.95rem;">Estimated
+                            Total:</span>
+                        <span id="modal-total-price"
+                            style="font-size: 1.5rem; font-weight: 800; color: var(--text-main);">₹3,000</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="submitModalPurchase()"
+                    style="width: 100%; padding: 1rem; justify-content: center; font-size: 1rem; border-radius: var(--radius-lg);"><i
+                        class="ph ph-shopping-cart-simple"></i> Request Purchase Yield</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Soil Health Card Certificate Modal Overlay -->
+    <div id="soil-health-card-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 700px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: var(--radius-lg); position: relative; animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; background: #ffffff; border: 3px double #15803d; color: #1e293b; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+
+            <!-- Printable Certificate Body -->
+            <div id="soil-health-card-print-area"
+                style="padding: 1.5rem 2.5rem; overflow-y: auto; flex: 1; background: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif;">
+                <!-- Government Emblem / Header -->
+                <div
+                    style="text-align: center; border-bottom: 2px solid #16a34a; padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+                    <div
+                        style="display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                        <i class="ph ph-shield-check" style="font-size: 2.5rem; color: #15803d;"></i>
+                        <div>
+                            <h2
+                                style="font-size: 1.15rem; font-weight: 800; letter-spacing: 0.05em; color: #15803d; margin: 0; text-transform: uppercase; font-family: 'Space Grotesk', sans-serif;">
+                                Government of India</h2>
+                            <h3
+                                style="font-size: 0.85rem; font-weight: 600; color: #475569; margin: 0; text-transform: uppercase;">
+                                Ministry of Agriculture & Farmers Welfare</h3>
+                        </div>
+                    </div>
+                    <h1
+                        style="font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; color: #166534; margin: 0.5rem 0 0.25rem 0; letter-spacing: 0.02em;">
+                        SOIL HEALTH CARD</h1>
+                    <span
+                        style="font-size: 0.8rem; font-weight: 700; color: #475569; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 0.25rem 0.75rem; border-radius: var(--radius-full);">मृदा
+                        स्वास्थ्य कार्ड</span>
+                </div>
+
+                <!-- Farmer / Plot Credentials Grid -->
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; font-size: 0.85rem; border-bottom: 1px dashed #cbd5e1; padding-bottom: 1.25rem;">
+                    <div>
+                        <span style="color: #64748b; font-weight: 500;">Farmer Name:</span>
+                        <strong id="shc-farmer-name"
+                            style="display: block; font-size: 0.95rem; color: #0f172a; margin-top: 0.2rem;">Ramesh
+                            Singh</strong>
+                    </div>
+                    <div>
+                        <span style="color: #64748b; font-weight: 500;">Certificate ID:</span>
+                        <strong id="shc-card-id"
+                            style="display: block; font-size: 0.95rem; color: #0f172a; margin-top: 0.2rem; font-family: monospace;">SHC-89210</strong>
+                    </div>
+                    <div>
+                        <span style="color: #64748b; font-weight: 500;">GPS Coordinates (Geotag):</span>
+                        <strong id="shc-coordinates"
+                            style="display: block; font-size: 0.95rem; color: #0f172a; margin-top: 0.2rem;">[25.6110,
+                            85.1440]</strong>
+                    </div>
+                    <div>
+                        <span style="color: #64748b; font-weight: 500;">Date of Analysis:</span>
+                        <strong id="shc-date"
+                            style="display: block; font-size: 0.95rem; color: #0f172a; margin-top: 0.2rem;">July 27,
+                            2026</strong>
+                    </div>
+                </div>
+
+                <!-- NPK parameters table -->
+                <table
+                    style="width: 100%; border-collapse: collapse; margin-bottom: 1.75rem; font-size: 0.85rem; border: 1px solid #e2e8f0; text-align: left;">
+                    <thead>
+                        <tr style="background: #f0fdf4; border-bottom: 2px solid #bbf7d0;">
+                            <th style="padding: 0.75rem 1rem; color: #166534; font-weight: 700;">Soil Parameter</th>
+                            <th style="padding: 0.75rem 1rem; color: #166534; font-weight: 700; text-align: right;">
+                                Measured Value</th>
+                            <th style="padding: 0.75rem 1rem; color: #166534; font-weight: 700; text-align: center;">
+                                Status Rating</th>
+                            <th style="padding: 0.75rem 1rem; color: #166534; font-weight: 700;">Target Reference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 0.75rem 1rem; font-weight: 600;">Nitrogen (N)</td>
+                            <td id="shc-val-n"
+                                style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; font-family: monospace;">
+                                50.0 mg/kg</td>
+                            <td id="shc-rating-n" style="padding: 0.75rem 1rem; text-align: center;"><span
+                                    style="background: #fef08a; color: #854d0e; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;">OPTIMAL</span>
+                            </td>
+                            <td style="padding: 0.75rem 1rem; color: #64748b;">75.0 mg/kg (Optimal)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 0.75rem 1rem; font-weight: 600;">Phosphorus (P)</td>
+                            <td id="shc-val-p"
+                                style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; font-family: monospace;">
+                                30.0 mg/kg</td>
+                            <td id="shc-rating-p" style="padding: 0.75rem 1rem; text-align: center;"><span
+                                    style="background: #fef08a; color: #854d0e; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;">OPTIMAL</span>
+                            </td>
+                            <td style="padding: 0.75rem 1rem; color: #64748b;">50.0 mg/kg (Optimal)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 0.75rem 1rem; font-weight: 600;">Potassium (K)</td>
+                            <td id="shc-val-k"
+                                style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; font-family: monospace;">
+                                20.0 mg/kg</td>
+                            <td id="shc-rating-k" style="padding: 0.75rem 1rem; text-align: center;"><span
+                                    style="background: #fef08a; color: #854d0e; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;">OPTIMAL</span>
+                            </td>
+                            <td style="padding: 0.75rem 1rem; color: #64748b;">50.0 mg/kg (Optimal)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e2e8f0;">
+                            <td style="padding: 0.75rem 1rem; font-weight: 600;">Acidity Rating (pH)</td>
+                            <td id="shc-val-ph"
+                                style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; font-family: monospace;">
+                                6.5</td>
+                            <td id="shc-rating-ph" style="padding: 0.75rem 1rem; text-align: center;"><span
+                                    style="background: #bbf7d0; color: #166534; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 600;">NEUTRAL</span>
+                            </td>
+                            <td style="padding: 0.75rem 1rem; color: #64748b;">6.5 - 7.5 (Optimal)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- AI Diagnostic Crop recommendation card -->
+                <div
+                    style="border: 2px solid #16a34a; background: #f0fdf4; border-radius: var(--radius-md); padding: 1.25rem; display: flex; gap: 1rem; align-items: start; margin-bottom: 1.5rem;">
+                    <i class="ph ph-sparkle" style="font-size: 2rem; color: #15803d; margin-top: 0.1rem;"></i>
+                    <div>
+                        <h4 style="margin: 0 0 0.25rem 0; font-size: 0.95rem; font-weight: 700; color: #166534;">
+                            Recommended Cultivation Target</h4>
+                        <p style="margin: 0; font-size: 0.85rem; color: #0f172a; line-height: 1.4;">Metastatic
+                            diagnostics confirm that the soil profile is optimally suited for: <strong
+                                id="shc-recommended-crop" style="color: #15803d; font-size: 1rem;">Wheat</strong>.
+                            Proceed with high-yielding seed choices.</p>
+                    </div>
+                </div>
+
+                <!-- Signatures / Stamp footer -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: end; font-size: 0.75rem; color: #64748b; margin-top: 2rem; border-top: 1px dashed #cbd5e1; padding-top: 1.5rem;">
+                    <div>
+                        <i class="ph ph-seal-check"
+                            style="font-size: 1.2rem; color: #15803d; vertical-align: middle;"></i>
+                        <span style="vertical-align: middle; margin-left: 0.25rem; font-weight: 500;">E-Verified by
+                            AgriPulse AI diagnostics</span>
+                    </div>
+                    <div
+                        style="text-align: center; font-weight: 600; width: 150px; border-top: 1px solid #64748b; padding-top: 0.25rem;">
+                        <span
+                            style="font-family: 'Space Grotesk', sans-serif; color: #0f172a; display: block; font-size: 0.8rem; margin-bottom: 0.15rem;">Digital
+                            Signature</span>
+                        Regional Lab Authority
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Action buttons (Hidden during printing) -->
+            <div id="shc-modal-action-bar"
+                style="display: flex; gap: 1rem; padding: 1.5rem 2.5rem; background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); justify-content: flex-end;">
+                <button class="btn btn-outline"
+                    style="border-radius: var(--radius-md); padding: 0.6rem 1.2rem; border-color: #64748b; color: #475569;"
+                    onclick="closeSoilHealthCardModal()">Close</button>
+                <button class="btn btn-primary"
+                    style="border-radius: var(--radius-md); padding: 0.6rem 1.5rem; background: #16a34a; border-color: #16a34a; color: #ffffff;"
+                    onclick="printSoilHealthCard()"><i class="ph ph-printer"></i> Print Soil Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Claim Review & Inspection Modal -->
+    <div id="admin-claim-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: var(--radius-lg); position: relative; animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);">
+
+            <!-- Modal Header -->
+            <div
+                style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface-hover);">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <h3 style="font-family: var(--font-heading); margin: 0; font-size: 1.3rem;">PMFBY Claim
+                            Adjudication</h3>
+                        <span id="admin-modal-claim-id"
+                            style="font-family: monospace; font-size: 0.85rem; font-weight: 700; background: var(--surface); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: var(--radius-full);">CLM001</span>
+                        <span id="admin-modal-status-badge" class="badge badge-warning">PENDING</span>
+                    </div>
+                    <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Inspect field
+                        evidence, cadastral location, and submit administrative adjudication.</p>
+                </div>
+                <button onclick="closeAdminClaimModal()"
+                    style="font-size: 1.5rem; color: var(--text-muted); cursor: pointer; border: none; background: none;"><i
+                        class="ph ph-x"></i></button>
+            </div>
+
+            <!-- Modal Body (2-column layout) -->
+            <div
+                style="padding: 1.75rem 2rem; overflow-y: auto; flex: 1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: start;">
+
+                <!-- Left: Claim & GIS Location Details -->
+                <div>
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem; font-size: 0.85rem;">
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                            <div>
+                                <span style="color: var(--text-muted); display: block;">Farmer Profile:</span>
+                                <strong id="admin-modal-farmer-name"
+                                    style="color: var(--text-main); font-size: 0.95rem;">Farmer #1</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--text-muted); display: block;">Damage Cause:</span>
+                                <strong id="admin-modal-cause"
+                                    style="color: var(--danger); font-size: 0.95rem;">Excessive Flooding</strong>
+                            </div>
+                        </div>
+                        <div
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; border-top: 1px dashed var(--border); padding-top: 0.75rem;">
+                            <div>
+                                <span style="color: var(--text-muted); display: block;">Affected Acreage:</span>
+                                <strong id="admin-modal-area" style="color: var(--text-main);">2.5 Acres</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--text-muted); display: block;">Estimated Loss:</span>
+                                <strong id="admin-modal-loss"
+                                    style="color: var(--primary); font-size: 1.1rem;">₹45,000</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 0.5rem;">Geotagged
+                        Incident Map</h4>
+                    <div id="admin-claim-detail-map"
+                        style="width: 100%; height: 200px; border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 0.5rem; z-index: 1;">
+                    </div>
+                    <div
+                        style="font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+                        <span>GPS: <strong id="admin-modal-gps">25.6110, 85.1440</strong></span>
+                        <span id="admin-modal-region">Patna, Bihar</span>
+                    </div>
+                </div>
+
+                <!-- Right: Photo Evidence & Review Notes -->
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <h4 style="font-family: var(--font-heading); font-size: 0.95rem; margin-bottom: 0.5rem;">Damage
+                            Evidence Photo</h4>
+                        <div
+                            style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem; text-align: center; min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                            <img id="admin-modal-photo-img" src="" alt="Damage Evidence"
+                                style="max-width: 100%; max-height: 160px; border-radius: var(--radius-sm); object-fit: contain;">
+                            <div id="admin-modal-photo-placeholder"
+                                style="color: var(--text-muted); font-size: 0.85rem; display: none;">
+                                <i class="ph ph-image"
+                                    style="font-size: 2.5rem; display: block; margin-bottom: 0.25rem; color: var(--primary);"></i>
+                                Geotagged Satellite Photo Attached
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Adjudication
+                            Notes / Field Agent Remarks</label>
+                        <textarea id="admin-modal-notes" class="form-control" rows="3"
+                            placeholder="Enter findings from satellite cross-verification or remarks..."
+                            style="width: 100%; padding: 0.75rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); font-size: 0.85rem; outline: none;"></textarea>
+                    </div>
+                </div>
+
+                <!-- Historical Cultivation Timeline Section (Visual Proof of Sowing & Growth) -->
+                <div id="admin-modal-cultivation-timeline-section"
+                    style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 0.5rem; display: none;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <div>
+                            <h4
+                                style="font-family: var(--font-heading); font-size: 1rem; margin: 0; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="ph-fill ph-plant"></i> Verified Cultivation Timeline (Day 1 to Incident)
+                            </h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.2rem 0 0 0;">
+                                Cryptographically hashed weekly photo trail verifying crop presence and pre-disaster
+                                status.
+                            </p>
+                        </div>
+                        <span id="admin-modal-cycle-badge" class="badge badge-success" style="font-size: 0.75rem;">Crop
+                            Cycle #1</span>
+                    </div>
+                    <div id="admin-modal-timeline-container"
+                        style="display: flex; gap: 1rem; overflow-x: auto; padding: 0.5rem 0.25rem 1rem 0.25rem; scrollbar-width: thin;">
+                        <!-- Timeline entries loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer Action Bar -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; background: var(--surface-hover); border-top: 1px solid var(--border);">
+                <button class="btn btn-outline" onclick="closeAdminClaimModal()"
+                    style="border-radius: var(--radius-md); padding: 0.6rem 1.2rem;">Close</button>
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="btn btn-outline" onclick="updateClaimStatusFromAdmin('rejected')"
+                        style="border-color: var(--danger); color: var(--danger); border-radius: var(--radius-md); padding: 0.6rem 1.25rem;"><i
+                            class="ph ph-x-circle"></i> Reject Claim</button>
+                    <button class="btn btn-outline" onclick="updateClaimStatusFromAdmin('investigating')"
+                        style="border-color: var(--warning); color: var(--warning); border-radius: var(--radius-md); padding: 0.6rem 1.25rem;"><i
+                            class="ph ph-magnifying-glass"></i> Request Survey</button>
+                    <button class="btn btn-primary" onclick="updateClaimStatusFromAdmin('approved')"
+                        style="border-radius: var(--radius-md); padding: 0.6rem 1.5rem;"><i
+                            class="ph ph-check-circle"></i> Approve & Disburse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Farmer Edit Produce Listing Modal -->
+    <div id="farmer-edit-listing-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 520px; display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: var(--radius-lg); position: relative; animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);">
+
+            <div
+                style="padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface-hover);">
+                <div>
+                    <h3 style="font-family: var(--font-heading); margin: 0; font-size: 1.2rem;"><i
+                            class="ph ph-note-pencil" style="color: var(--primary);"></i> Edit Produce Listing</h3>
+                    <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Update pricing, stock
+                        availability, or location terms.</p>
+                </div>
+                <button onclick="closeFarmerEditModal()"
+                    style="font-size: 1.4rem; color: var(--text-muted); cursor: pointer; border: none; background: none;"><i
+                        class="ph ph-x"></i></button>
+            </div>
+
+            <form id="farmer-edit-form" onsubmit="saveFarmerListingEdit(event)"
+                style="padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+                <input type="hidden" id="edit-crop-id">
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label
+                        style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Crop
+                        Title</label>
+                    <input type="text" id="edit-crop-name" class="form-control" required
+                        style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Price
+                            (₹ per unit)</label>
+                        <input type="text" id="edit-crop-price" class="form-control" required
+                            style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none; font-weight: 600;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Available
+                            Quantity</label>
+                        <input type="text" id="edit-crop-qty" class="form-control" required
+                            style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none; font-weight: 600;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label
+                        style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Produce
+                        Grade</label>
+                    <select id="edit-crop-grade" class="form-control"
+                        style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                        <option value="Grade A">Grade A (Premium)</option>
+                        <option value="Export Quality">Export Quality</option>
+                        <option value="Organic Certified">Organic Certified</option>
+                        <option value="Standard">Standard Market Grade</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label
+                        style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Pickup
+                        Location / Mandi Terms</label>
+                    <input type="text" id="edit-crop-location" class="form-control"
+                        style="width: 100%; padding: 0.75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                </div>
+
+                <div
+                    style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem;">
+                    <button type="button" class="btn btn-outline" onclick="closeFarmerEditModal()"
+                        style="border-radius: var(--radius-md); padding: 0.6rem 1.2rem;">Cancel</button>
+                    <button type="submit" class="btn btn-primary"
+                        style="border-radius: var(--radius-md); padding: 0.6rem 1.5rem;"><i class="ph ph-check"></i>
+                        Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PMFBY Official Policy Cover Note Certificate Modal -->
+    <div id="pmfby-cover-note-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1050; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 0; border-radius: var(--radius-xl); background: var(--surface); border: 2px solid var(--border); box-shadow: var(--shadow-xl); position: relative; animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;">
+
+            <!-- Action Bar (Top) -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.75rem; background: var(--surface-hover); border-bottom: 1px solid var(--border);"
+                id="pmfby-modal-action-bar">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="ph-fill ph-shield-check" style="color: var(--primary); font-size: 1.3rem;"></i>
+                    <strong style="font-family: var(--font-heading); font-size: 1rem;">PMFBY Official Insurance Cover
+                        Note</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <button class="btn btn-primary btn-sm" onclick="printPmfbyCoverNote()"><i class="ph ph-printer"></i>
+                        Print / PDF</button>
+                    <button onclick="closePmfbyCoverNoteModal()"
+                        style="border: none; background: none; font-size: 1.3rem; color: var(--text-muted); cursor: pointer;"><i
+                            class="ph ph-x"></i></button>
+                </div>
+            </div>
+
+            <!-- Certificate Body -->
+            <div id="pmfby-certificate-print-area"
+                style="padding: 2.25rem; font-family: var(--font-body); color: var(--text-main); background: #ffffff;">
+                <!-- Certificate Header -->
+                <div
+                    style="border-bottom: 2px solid #15803d; padding-bottom: 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div
+                            style="width: 52px; height: 52px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; border: 2px solid #16a34a;">
+                            <i class="ph-fill ph-plant" style="font-size: 2rem; color: #15803d;"></i>
+                        </div>
+                        <div>
+                            <h4
+                                style="margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #15803d; font-weight: 700;">
+                                Ministry of Agriculture & Farmers Welfare</h4>
+                            <h2
+                                style="margin: 0.2rem 0 0 0; font-family: var(--font-heading); font-size: 1.35rem; color: #0f172a; font-weight: 800;">
+                                PRADHAN MANTRI FASAL BIMA YOJANA (PMFBY)</h2>
+                            <span style="font-size: 0.75rem; color: #64748b;">Government of India • Statutory Crop
+                                Insurance Cover Note</span>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span
+                            style="display: inline-block; padding: 0.25rem 0.6rem; border-radius: 9999px; background: #dcfce7; color: #15803d; font-weight: 700; font-size: 0.75rem; border: 1px solid #86efac;">✓
+                            GOVT CERTIFIED</span>
+                    </div>
+                </div>
+
+                <!-- Certificate Metadata Grid -->
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 0.85rem; color: #334155;">
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600;">POLICY
+                            CERTIFICATE NO.</span>
+                        <strong id="cert-policy-no"
+                            style="font-size: 1rem; color: #0f172a; font-family: var(--font-heading);">PMFBY-2026-TR-849201</strong>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600;">DATE OF
+                            ENROLMENT</span>
+                        <strong id="cert-issue-date" style="color: #0f172a;">August 24, 2026</strong>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600;">INSURED
+                            BENEFICIARY</span>
+                        <strong id="cert-farmer-name" style="color: #0f172a;">Ramesh Singh (Verified Farmer)</strong>
+                    </div>
+                    <div>
+                        <span style="display: block; font-size: 0.75rem; color: #64748b; font-weight: 600;">INSURED LAND
+                            PARCEL / DISTRICT</span>
+                        <strong id="cert-land-loc" style="color: #0f172a;">2.5 Acres • Rampur, Agartala,
+                            Tripura</strong>
+                    </div>
+                </div>
+
+                <!-- Coverage & Scale of Finance Table -->
+                <h4
+                    style="margin: 0 0 0.6rem 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #0f172a;">
+                    CROP COVERAGE & SUM INSURED DETAILS</h4>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.85rem;">
+                    <thead>
+                        <tr style="background: #f1f5f9; text-align: left;">
+                            <th style="padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; color: #475569;">Season &
+                                Crop</th>
+                            <th style="padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; color: #475569;">Insured Area
+                            </th>
+                            <th style="padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; color: #475569;">Scale of
+                                Finance</th>
+                            <th style="padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; color: #475569;">Total Sum
+                                Insured</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="cert-crop-name"
+                                style="padding: 0.75rem; border: 1px solid #cbd5e1; font-weight: 600; color: #0f172a;">
+                                Rabi — Wheat (गेहूं)</td>
+                            <td id="cert-area" style="padding: 0.75rem; border: 1px solid #cbd5e1; color: #334155;">2.5
+                                Acres</td>
+                            <td id="cert-scale" style="padding: 0.75rem; border: 1px solid #cbd5e1; color: #334155;">
+                                ₹36,000 / Acre</td>
+                            <td id="cert-total-sum"
+                                style="padding: 0.75rem; border: 1px solid #cbd5e1; font-weight: 800; color: #15803d; font-size: 1rem;">
+                                ₹90,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Premium Sharing & Government Subsidy Receipt Breakdown -->
+                <h4
+                    style="margin: 0 0 0.6rem 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #0f172a;">
+                    PREMIUM SHARING & GOVT. SUBSIDY BREAKDOWN</h4>
+                <div style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem;">
+                    <div
+                        style="display: grid; grid-template-columns: 1.5fr 1fr; padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; background: #dcfce7; font-weight: 700; color: #15803d;">
+                        <span>Farmer's Subsidized Premium (1.5% Rabi)</span>
+                        <span id="cert-farmer-share" style="text-align: right;">₹1,350</span>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: 1.5fr 1fr; padding: 0.6rem 1rem; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 0.85rem;">
+                        <span>Central Government Subsidy (90% NE Share)</span>
+                        <span id="cert-central-share" style="text-align: right; font-weight: 600;">₹8,820</span>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: 1.5fr 1fr; padding: 0.6rem 1rem; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 0.85rem;">
+                        <span>State Government Subsidy (10% State Share)</span>
+                        <span id="cert-state-share" style="text-align: right; font-weight: 600;">₹980</span>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: 1.5fr 1fr; padding: 0.75rem 1rem; background: #f8fafc; font-weight: 800; color: #0f172a;">
+                        <span>Total Actuarial Premium (12.5% Gross Rate)</span>
+                        <span id="cert-gross-premium" style="text-align: right;">₹11,150</span>
+                    </div>
+                </div>
+
+                <!-- Statutory Notes & QR Stamp -->
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #cbd5e1; padding-top: 1.25rem; font-size: 0.75rem; color: #64748b;">
+                    <div style="max-width: 75%;">
+                        <p style="margin: 0 0 0.35rem 0;"><strong>Statutory Note:</strong> Loss intimation under
+                            localized calamities (hailstorm/inundation) must be reported within <strong>72
+                                hours</strong> via AgriPulse or crop insurance helpline.</p>
+                        <p style="margin: 0;">Claim settlement is directly disbursed through <strong>Aadhaar-linked
+                                Direct Benefit Transfer (DBT)</strong> into beneficiary's bank account.</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div
+                            style="width: 64px; height: 64px; background: #f1f5f9; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.25rem auto;">
+                            <i class="ph ph-qr-code" style="font-size: 3rem; color: #0f172a;"></i>
+                        </div>
+                        <span style="font-size: 0.65rem; color: #94a3b8;">Digitally Stamped</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ MARKETPLACE CULTIVATION PASSPORT MODAL ════ -->
+    <div id="marketplace-timeline-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);">
+
+            <!-- Header -->
+            <div
+                style="padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface-hover);">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <h3 id="market-modal-crop-title"
+                            style="font-family: var(--font-heading); margin: 0; font-size: 1.3rem;">Produce Cultivation
+                            Passport</h3>
+                        <span class="badge badge-success"><i class="ph-fill ph-seal-check"></i> VERIFIED GROWTH
+                            PROOF</span>
+                    </div>
+                    <p id="market-modal-farmer-sub"
+                        style="margin: 0.25rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Grown by Verified
+                        Producer • Full Visual Audit Trail from Day 1 Sowing to Harvest</p>
+                </div>
+                <button onclick="closeMarketTimelineModal()"
+                    style="font-size: 1.5rem; color: var(--text-muted); cursor: pointer; border: none; background: none;"><i
+                        class="ph ph-x"></i></button>
+            </div>
+
+            <!-- Body -->
+            <div style="padding: 1.75rem 2rem; overflow-y: auto; flex: 1;">
+                <!-- Summary Chips -->
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.75rem;">
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Farmer /
+                            Producer:</span>
+                        <strong id="market-modal-farmer-name" style="color: var(--text-main);">Demo Farmer</strong>
+                    </div>
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Sowing Date:</span>
+                        <strong id="market-modal-sowing-date" style="color: var(--primary);">2026-07-15</strong>
+                    </div>
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Price &
+                            Quantity:</span>
+                        <strong id="market-modal-price-qty" style="color: var(--text-main);">₹2,400/Quintal (20
+                            Qtl)</strong>
+                    </div>
+                    <div
+                        style="background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.75rem 1rem;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Direct Contact /
+                            Phone:</span>
+                        <strong id="market-modal-phone" style="color: var(--success); font-family: monospace;">+91
+                            9999999999</strong>
+                    </div>
+                </div>
+
+                <!-- Timeline Carousel / Stream -->
+                <h4
+                    style="font-family: var(--font-heading); font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="ph ph-camera" style="color: var(--primary);"></i> Periodic Photographic Journal
+                </h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                    Each photo is cryptographically stamped with SHA-256 integrity and GPS coordinates at the time of
+                    field capture.
+                </p>
+
+                <div id="market-modal-timeline-cards"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem;">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; background: var(--surface-hover); border-top: 1px solid var(--border);">
+                <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="ph-fill ph-shield-check"
+                        style="color: var(--success);"></i> Verified by AgriPulse Smart Agriculture Platform</span>
+                <button class="btn btn-primary" onclick="closeMarketTimelineModal()"
+                    style="border-radius: var(--radius-md); padding: 0.6rem 1.5rem;">Close Passport</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ NEW CROP CYCLE MODAL (DAY 1 SOWING) ════ -->
+    <div id="new-crop-cycle-modal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div class="modal-card glass-panel"
+            style="width: 100%; max-width: 550px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); overflow: hidden;">
+            <div
+                style="padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--surface-hover);">
+                <div>
+                    <h3
+                        style="font-family: var(--font-heading); margin: 0; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="ph-fill ph-plant" style="color: var(--primary);"></i> Initiate New Crop Cycle (Day 1)
+                    </h3>
+                    <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Start transparent
+                        tracking from sowing date for insurance & marketplace provenance.</p>
+                </div>
+                <button onclick="closeNewCropCycleModal()"
+                    style="font-size: 1.5rem; color: var(--text-muted); cursor: pointer; border: none; background: none;"><i
+                        class="ph ph-x"></i></button>
+            </div>
+
+            <form onsubmit="submitNewCropCycle(event)" style="padding: 1.5rem 1.75rem;">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label
+                        style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Crop
+                        Name *</label>
+                    <input type="text" id="new-cycle-crop-name" class="form-control"
+                        placeholder="e.g. Wheat, Basmati Rice, Mustard, Potato" required
+                        style="width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Variety
+                            / Seed Brand</label>
+                        <input type="text" id="new-cycle-variety" class="form-control"
+                            placeholder="e.g. Sharbati, HD-2967"
+                            style="width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Cultivation
+                            Season *</label>
+                        <select id="new-cycle-season" class="form-control"
+                            style="width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                            <option value="Rabi">Rabi (Winter / Spring)</option>
+                            <option value="Kharif">Kharif (Monsoon / Autumn)</option>
+                            <option value="Zaid">Zaid (Summer)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Sowing
+                            Date (Day 1) *</label>
+                        <input type="date" id="new-cycle-sowing-date" class="form-control" required
+                            style="width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label
+                            style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.35rem; font-family: var(--font-ui);">Area
+                            Sown (Acres) *</label>
+                        <input type="number" step="0.1" min="0.1" id="new-cycle-area" class="form-control"
+                            placeholder="e.g. 2.5" required value="2.5"
+                            style="width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                    <button type="button" class="btn btn-outline" onclick="closeNewCropCycleModal()"
+                        style="border-radius: var(--radius-md); padding: 0.6rem 1.25rem;">Cancel</button>
+                    <button type="submit" id="btn-submit-new-cycle" class="btn btn-primary"
+                        style="border-radius: var(--radius-md); padding: 0.6rem 1.5rem;"><i
+                            class="ph ph-plus-circle"></i> Start Tracking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Templates for Farmer/Admin tabs will be handled in app.js -->
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>

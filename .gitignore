@@ -1,0 +1,13 @@
+# Python & virtual environments
+backend/.venv/
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+
+# Secrets & local database
+backend/backend/.env
+backend/backend/agripulse.db
+
+# Archives
+*.zip

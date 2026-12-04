@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Smart Farming & Direct Mandi Network</title>
+    <meta name="description"
+        content="AgriPulse connects Indian farmers, verified buyers, and agricultural administrators with crop recommendations, disease detection, and direct mandi trade.">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="landing.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-mark"><i class="ph-fill ph-plant"></i></span>
+                <span>AgriPulse</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-theme" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme"><i
+                        class="ph ph-moon"></i></button>
+                <a href="market-login.html" class="nav-login-link">Marketplace</a>
+                <a href="farmer-login.html" class="btn btn-primary btn-sm">Launch App</a>
+                <button class="nav-toggle" id="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation"><i
+                        class="ph ph-list"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title animate-on-scroll">Direct farm intelligence and <span class="accent-word">mandi
+                        trade</span></h1>
+                <p class="hero-subtitle animate-on-scroll">AgriPulse connects Indian farmers, verified buyers, and
+                    administrators with crop recommendations, leaf disease checks, and direct produce sales.</p>
+                <div class="hero-actions animate-on-scroll">
+                    <a href="farmer-login.html" class="btn btn-primary btn-lg">Launch Farmer Portal</a>
+                    <a href="#how-it-works" class="btn btn-ghost btn-lg">See how it works</a>
+                </div>
+            </div>
+            <div class="hero-visual animate-on-scroll">
+                <div class="hero-image-wrapper">
+                    <img src="hero_bg.png" alt="Field crop monitoring on AgriPulse" class="hero-img"
+                        id="hero-slideshow-img">
+                    <div class="hero-telemetry-bar">
+                        <div class="hero-float-card" id="float-card-1">
+                            <div class="float-card-icon"><i class="ph ph-plant" id="float-icon-1"></i></div>
+                            <div><strong id="float-title-1">Crop health</strong><span id="float-value-1">Optimal</span>
+                            </div>
+                        </div>
+                        <div class="hero-float-card" id="float-card-2">
+                            <div class="float-card-icon"><i class="ph ph-drop" id="float-icon-2"></i></div>
+                            <div><strong id="float-title-2">Soil moisture</strong><span id="float-value-2">48%
+                                    Good</span></div>
+                        </div>
+                        <div class="hero-float-card" id="float-card-3">
+                            <div class="float-card-icon"><i class="ph ph-sun" id="float-icon-3"></i></div>
+                            <div><strong id="float-title-3">Field weather</strong><span id="float-value-3">Clear
+                                    skies</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By / Logos -->
+    <section class="trusted-section">
+        <div class="container">
+            <p class="trusted-label">Aligned with Indian agricultural institutions</p>
+            <div class="trusted-logos">
+                <div class="trusted-logo"><i class="ph ph-bank"></i> NABARD</div>
+                <div class="trusted-logo"><i class="ph ph-buildings"></i> ICAR</div>
+                <div class="trusted-logo"><i class="ph ph-leaf"></i> Krishi Vigyan</div>
+                <div class="trusted-logo"><i class="ph ph-globe-hemisphere-west"></i> FAO India</div>
+                <div class="trusted-logo"><i class="ph ph-seal-check"></i> AgriTech Fund</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Tools built for daily <span class="accent-word">farm decisions</span></h2>
+                <p class="section-subtitle">From soil-based crop selection to direct mandi listings, every workflow
+                    stays in one place.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll" style="--delay:0.05s">
+                    <div class="feature-icon"><i class="ph ph-leaf"></i></div>
+                    <h3>Crop recommendation</h3>
+                    <p>Receive crop suggestions tailored to your soil nutrients, local climate, and seasonal demand.</p>
+                </div>
+                <div class="feature-card animate-on-scroll" style="--delay:0.1s">
+                    <div class="feature-icon"><i class="ph ph-camera"></i></div>
+                    <h3>Disease detection</h3>
+                    <p>Upload a leaf photo to identify common crop diseases and view recommended field treatments.</p>
+                </div>
+                <div class="feature-card animate-on-scroll" style="--delay:0.15s">
+                    <div class="feature-icon"><i class="ph ph-storefront"></i></div>
+                    <h3>Direct marketplace</h3>
+                    <p>List harvested lots directly for verified wholesalers and retail buyers without middleman
+                        markups.</p>
+                </div>
+                <div class="feature-card animate-on-scroll" style="--delay:0.2s">
+                    <div class="feature-icon"><i class="ph ph-chart-line-up"></i></div>
+                    <h3>Lifecycle tracking</h3>
+                    <p>Record each stage from sowing to harvest with dated field notes and photo logs.</p>
+                </div>
+                <div class="feature-card animate-on-scroll" style="--delay:0.25s">
+                    <div class="feature-icon"><i class="ph ph-shield-check"></i></div>
+                    <h3>Insurance and loans</h3>
+                    <p>Browse government-backed crop insurance and credit schemes matched to your farm profile.</p>
+                </div>
+                <div class="feature-card animate-on-scroll" style="--delay:0.3s">
+                    <div class="feature-icon"><i class="ph ph-cloud-sun"></i></div>
+                    <h3>Weather intelligence</h3>
+                    <p>Check local rainfall, temperature, and wind forecasts to plan irrigation and harvest windows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">How <span class="accent-word">AgriPulse</span> works</h2>
+                <p class="section-subtitle">Three steps from farm registration to direct harvest sales.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card animate-on-scroll" style="--delay:0.05s">
+                    <div class="step-top">
+                        <div class="step-number">01</div>
+                        <div class="step-icon"><i class="ph ph-user-plus"></i></div>
+                    </div>
+                    <h3>Register your farm</h3>
+                    <p>Create your account with land area, soil profile, and district details for tailored guidance.</p>
+                </div>
+                <div class="step-connector animate-on-scroll"><i class="ph ph-arrow-right"></i></div>
+                <div class="step-card animate-on-scroll" style="--delay:0.1s">
+                    <div class="step-top">
+                        <div class="step-number">02</div>
+                        <div class="step-icon"><i class="ph ph-magnifying-glass"></i></div>
+                    </div>
+                    <h3>Review field insights</h3>
+                    <p>Check seasonal crop recommendations, leaf health diagnostics, and local weather advisories.</p>
+                </div>
+                <div class="step-connector animate-on-scroll"><i class="ph ph-arrow-right"></i></div>
+                <div class="step-card animate-on-scroll" style="--delay:0.15s">
+                    <div class="step-top">
+                        <div class="step-number">03</div>
+                        <div class="step-icon"><i class="ph ph-currency-inr"></i></div>
+                    </div>
+                    <h3>Grow and sell direct</h3>
+                    <p>Track harvest readiness, publish produce lots on the marketplace, and settle orders directly with
+                        buyers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portals Section -->
+    <section class="portals-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">One platform, <span class="accent-word">three portals</span></h2>
+                <p class="section-subtitle">Dedicated workspaces for farmers, administrators, and commercial buyers.</p>
+            </div>
+            <div class="portals-grid">
+                <div class="portal-card portal-farmer animate-on-scroll" style="--delay:0.05s">
+                    <div class="portal-icon"><i class="ph ph-user"></i></div>
+                    <h3>Farmer Portal</h3>
+                    <p>Manage farm records, view crop recommendations, run disease checks, and list produce on the
+                        marketplace.</p>
+                    <ul class="portal-features">
+                        <li><i class="ph ph-check-circle"></i> Crop recommendation</li>
+                        <li><i class="ph ph-check-circle"></i> Disease detection</li>
+                        <li><i class="ph ph-check-circle"></i> Marketplace listing</li>
+                        <li><i class="ph ph-check-circle"></i> Insurance and loans</li>
+                    </ul>
+                    <a href="farmer-login.html" class="btn btn-primary">Enter Farmer Portal</a>
+                </div>
+                <div class="portal-card portal-admin animate-on-scroll" style="--delay:0.1s">
+                    <div class="portal-icon"><i class="ph ph-shield-check"></i></div>
+                    <h3>Admin Portal</h3>
+                    <p>Verify farmer registrations, monitor regional crop records, and oversee scheme applications.</p>
+                    <ul class="portal-features">
+                        <li><i class="ph ph-check-circle"></i> Farmer verification</li>
+                        <li><i class="ph ph-check-circle"></i> Crop monitoring</li>
+                        <li><i class="ph ph-check-circle"></i> Scheme management</li>
+                        <li><i class="ph ph-check-circle"></i> Operations overview</li>
+                    </ul>
+                    <a href="admin-login.html" class="btn btn-secondary-solid">Enter Admin Portal</a>
+                </div>
+                <div class="portal-card portal-buyer animate-on-scroll" style="--delay:0.15s">
+                    <div class="portal-icon"><i class="ph ph-shopping-cart"></i></div>
+                    <h3>Buyer Marketplace</h3>
+                    <p>Source graded produce directly from farmers with transparent mandi pricing and order receipts.
+                    </p>
+                    <ul class="portal-features">
+                        <li><i class="ph ph-check-circle"></i> Direct from farmers</li>
+                        <li><i class="ph ph-check-circle"></i> Quality verified lots</li>
+                        <li><i class="ph ph-check-circle"></i> Transparent pricing</li>
+                        <li><i class="ph ph-check-circle"></i> Delivery tracking</li>
+                    </ul>
+                    <a href="market-login.html" class="btn btn-outline-dark">Browse Marketplace</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-card animate-on-scroll">
+                <h2>Start using <span class="accent-word">AgriPulse</span> on your farm</h2>
+                <p>Access crop guidance, disease checks, and direct buyer orders from one dashboard.</p>
+                <div class="cta-actions">
+                    <a href="farmer-login.html" class="btn btn-primary btn-lg">Launch Farmer Portal</a>
+                    <a href="#features" class="btn btn-ghost btn-lg">Explore features</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo"><i class="ph-fill ph-plant"></i> AgriPulse</div>
+                    <p>Practical crop intelligence and direct mandi trade for Indian farmers and buyers.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <a href="#features">Features</a>
+                    <a href="farmer-login.html">Farmer Portal</a>
+                    <a href="admin-login.html">Admin Portal</a>
+                    <a href="market-login.html">Marketplace</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Access</a>
+                    <a href="#">Community</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgriPulse. Built for Indian agriculture.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
+</body>
+
+</html>

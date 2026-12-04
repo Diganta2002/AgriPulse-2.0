@@ -1,0 +1,180 @@
+/* ===============================================================
+   AgriPulse — shared theme overrides for dark mode
+   Used by: login / register / forgot-password pages, popup modal
+   The landing page (index.html) and the app dashboard (style.css)
+   ship their own dark-mode rules already.
+   =============================================================== */
+
+[data-theme="dark"] {
+    --bg-main: hsl(220, 18%, 9%) !important;
+    --bg-alt: hsl(220, 16%, 13%) !important;
+    --surface: hsla(220, 16%, 18%, 0.92) !important;
+    --surface-hover: hsl(220, 16%, 22%) !important;
+    --text-main: hsl(220, 15%, 94%) !important;
+    --text-muted: hsl(220, 10%, 70%) !important;
+    --border: hsla(220, 25%, 70%, 0.14) !important;
+    --bg: hsl(220, 18%, 9%) !important;
+    --surface: hsla(220, 16%, 18%, 0.92) !important;
+    --text: hsl(220, 15%, 94%) !important;
+    --muted: hsl(220, 10%, 70%) !important;
+}
+
+[data-theme="dark"] body {
+    background: hsl(220, 18%, 9%) !important;
+    color: hsl(220, 15%, 94%) !important;
+}
+
+/* Login / register / forgot cards */
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .register-card,
+[data-theme="dark"] .card {
+    background: hsla(220, 16%, 16%, 0.96) !important;
+    color: hsl(220, 15%, 94%) !important;
+    border-color: hsla(220, 25%, 70%, 0.14) !important;
+}
+
+[data-theme="dark"] .login-header h1,
+[data-theme="dark"] .register-header h1,
+[data-theme="dark"] .card-head h1,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3 {
+    color: hsl(220, 15%, 95%);
+}
+
+[data-theme="dark"] .login-header p,
+[data-theme="dark"] .register-header p,
+[data-theme="dark"] .card-head p,
+[data-theme="dark"] .login-footer p,
+[data-theme="dark"] .foot,
+[data-theme="dark"] label,
+[data-theme="dark"] .form-group label,
+[data-theme="dark"] .field label {
+    color: hsl(220, 10%, 70%) !important;
+}
+
+/* Inputs */
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .field input,
+[data-theme="dark"] input.form-input,
+[data-theme="dark"] textarea.form-input {
+    background: hsla(220, 16%, 12%, 0.85) !important;
+    color: hsl(220, 15%, 94%) !important;
+    border-color: hsla(220, 25%, 70%, 0.16) !important;
+}
+[data-theme="dark"] .form-input:focus,
+[data-theme="dark"] .field input:focus {
+    background: hsla(220, 16%, 14%, 1) !important;
+}
+[data-theme="dark"] .form-input::placeholder,
+[data-theme="dark"] .field input::placeholder {
+    color: hsla(220, 10%, 65%, 0.65) !important;
+}
+
+/* Floating chips and back button */
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .features-strip {
+    background: hsla(220, 16%, 18%, 0.9) !important;
+    color: hsl(220, 10%, 78%) !important;
+    border-color: hsla(220, 25%, 70%, 0.14) !important;
+}
+[data-theme="dark"] .strip-item { color: hsl(220, 10%, 75%) !important; }
+
+/* Stepper (forgot-password) */
+[data-theme="dark"] .step { background: hsla(220, 25%, 70%, 0.18); color: hsl(220, 10%, 75%); }
+[data-theme="dark"] .step-line { background: hsla(220, 25%, 70%, 0.18); }
+
+/* Status messages */
+[data-theme="dark"] .status-msg.error { background: hsla(348, 83%, 47%, 0.12) !important; color: hsl(348, 80%, 70%) !important; }
+[data-theme="dark"] .status-msg.success { background: hsla(150, 78%, 40%, 0.12) !important; color: hsl(150, 70%, 65%) !important; }
+
+/* Popup modal */
+[data-theme="dark"] .ap-popup { background: hsl(220, 16%, 16%) !important; color: hsl(220, 15%, 94%) !important; }
+[data-theme="dark"] .ap-popup h3 { color: hsl(220, 15%, 96%) !important; }
+[data-theme="dark"] .ap-popup p { color: hsl(220, 10%, 75%) !important; }
+[data-theme="dark"] .ap-popup-overlay { background: rgba(0, 0, 0, 0.65) !important; }
+
+/* Section divider lines */
+[data-theme="dark"] .divider { color: hsl(220, 10%, 60%); }
+[data-theme="dark"] .divider::before,
+[data-theme="dark"] .divider::after { background: hsla(220, 25%, 70%, 0.18) !important; }
+
+/* Remember-me checkbox border */
+[data-theme="dark"] .remember-me input[type="checkbox"] { border-color: hsla(220, 25%, 70%, 0.3) !important; }
+
+/* Ensure background gradient overlays don't wash everything light */
+[data-theme="dark"] .bg-canvas::before { opacity: 0.55 !important; }
+
+/* ===============================================================
+   NEUMORPHISM / SOFT UI FOR AUTH, REGISTER & FORGOT-PASSWORD PAGES
+   =============================================================== */
+:root {
+    --nm-bg-light: #e8edf5;
+    --nm-dark-shadow: rgba(160, 175, 195, 0.38);
+    --nm-light-shadow: rgba(255, 255, 255, 0.65);
+    --nm-card-shadow: 6px 6px 14px var(--nm-dark-shadow), -5px -5px 12px var(--nm-light-shadow);
+    --nm-pill-shadow: 3px 3px 7px var(--nm-dark-shadow), -2px -2px 6px var(--nm-light-shadow);
+    --nm-input-inset: inset 2px 2px 5px var(--nm-dark-shadow), inset -2px -2px 5px var(--nm-light-shadow);
+}
+
+[data-theme="dark"] {
+    --nm-bg-light: #181d26;
+    --nm-dark-shadow: rgba(9, 12, 17, 0.7);
+    --nm-light-shadow: rgba(36, 45, 60, 0.35);
+    --nm-card-shadow: 6px 6px 14px var(--nm-dark-shadow), -5px -5px 12px var(--nm-light-shadow);
+    --nm-pill-shadow: 3px 3px 7px var(--nm-dark-shadow), -2px -2px 6px var(--nm-light-shadow);
+    --nm-input-inset: inset 2px 2px 5px var(--nm-dark-shadow), inset -2px -2px 5px var(--nm-light-shadow);
+}
+
+body {
+    background-color: var(--nm-bg-light) !important;
+}
+
+.login-card,
+.register-card,
+.card,
+.ap-popup {
+    background: var(--nm-bg-light) !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    box-shadow: var(--nm-card-shadow) !important;
+}
+
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .register-card,
+[data-theme="dark"] .card,
+[data-theme="dark"] .ap-popup {
+    background: #181d26 !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.form-input,
+.field input,
+input.form-input,
+textarea.form-input,
+select.form-input {
+    background: var(--nm-bg-light) !important;
+    box-shadow: var(--nm-input-inset) !important;
+    border-color: rgba(185, 198, 215, 0.4) !important;
+}
+
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .field input,
+[data-theme="dark"] input.form-input,
+[data-theme="dark"] textarea.form-input,
+[data-theme="dark"] select.form-input {
+    background: #181d26 !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.back-btn,
+.features-strip {
+    background: var(--nm-bg-light) !important;
+    box-shadow: var(--nm-pill-shadow) !important;
+}
+
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .features-strip {
+    background: #181d26 !important;
+}
+
+.back-btn:active {
+    box-shadow: var(--nm-input-inset) !important;
+}

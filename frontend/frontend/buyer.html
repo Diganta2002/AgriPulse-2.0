@@ -1,0 +1,3154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Buyer Procurement Portal</title>
+    <meta name="description" content="Professional B2B agricultural procurement portal for verified wholesalers, food processors, and retail buyers. Direct farmer sourcing, live mandi pricing, and shipment tracking.">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Config -->
+    <script src="config.js"></script>
+    <link rel="stylesheet" href="theme.css">
+
+    <style>
+        /* ===== CSS RESET & DESIGN TOKENS (NEUMORPHISM / SOFT UI) ===== */
+        :root {
+            --primary: hsl(215, 84%, 48%);
+            --primary-hover: hsl(215, 84%, 40%);
+            --primary-soft: hsla(215, 84%, 48%, 0.12);
+            --primary-border: hsla(215, 84%, 48%, 0.28);
+            
+            --secondary: hsl(38, 92%, 50%);
+            --secondary-soft: hsla(38, 92%, 50%, 0.12);
+            
+            --accent-blue: hsl(212, 90%, 52%);
+            --accent-blue-soft: hsla(212, 90%, 52%, 0.1);
+            --accent-purple: hsl(265, 70%, 54%);
+            --accent-purple-soft: hsla(265, 70%, 54%, 0.1);
+            
+            /* Neumorphic base surface: soft cool-slate neutral */
+            --bg-main: #e8edf5;
+            --surface: #e8edf5;
+            --surface-hover: #f0f4fb;
+            --surface-alt: #dfe5ef;
+            
+            --text-main: hsl(220, 24%, 14%);
+            --text-muted: hsl(215, 16%, 45%);
+            --border: rgba(255, 255, 255, 0.7);
+            --border-subtle: rgba(185, 198, 215, 0.45);
+            
+            --success: hsl(150, 75%, 38%);
+            --warning: hsl(38, 92%, 50%);
+            --danger: hsl(350, 84%, 48%);
+            --info: hsl(210, 90%, 52%);
+            
+            --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-ui: 'Space Grotesk', system-ui, sans-serif;
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.625rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.25rem;
+            --radius-full: 9999px;
+            
+            /* Neumorphism Shadow Tokens (Light Mode) - Gentle, Quiet, Zero-Glow */
+            --nm-shadow-dark: rgba(160, 175, 195, 0.38);
+            --nm-shadow-light: rgba(255, 255, 255, 0.6);
+            --nm-flat: 4px 4px 10px var(--nm-shadow-dark), -3px -3px 8px var(--nm-shadow-light);
+            --nm-raised: 5px 5px 12px var(--nm-shadow-dark), -4px -4px 10px var(--nm-shadow-light);
+            --nm-raised-hover: 6px 6px 14px var(--nm-shadow-dark), -5px -5px 12px var(--nm-shadow-light);
+            --nm-subtle: 2px 2px 5px var(--nm-shadow-dark), -2px -2px 5px var(--nm-shadow-light);
+            --nm-inset: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
+            --nm-inset-sm: inset 1px 1px 3px var(--nm-shadow-dark), inset -1px -1px 3px var(--nm-shadow-light);
+            --nm-pressed: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
+            
+            --shadow-xs: var(--nm-subtle);
+            --shadow-sm: var(--nm-subtle);
+            --shadow-md: var(--nm-raised);
+            --shadow-lg: var(--nm-raised-hover);
+            
+            --sidebar-width: 260px;
+            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme='dark'] {
+            /* Neumorphic base surface: deep obsidian slate */
+            --bg-main: #181d26;
+            --surface: #181d26;
+            --surface-hover: #1e2430;
+            --surface-alt: #13171f;
+            
+            --text-main: hsl(218, 15%, 92%);
+            --text-muted: hsl(218, 10%, 60%);
+            --border: rgba(255, 255, 255, 0.07);
+            --border-subtle: rgba(255, 255, 255, 0.04);
+            
+            --primary-soft: hsla(215, 84%, 55%, 0.18);
+            --primary-border: hsla(215, 84%, 55%, 0.4);
+
+            /* Neumorphism Shadow Tokens (Dark Mode) - Quiet, Zero-Glow */
+            --nm-shadow-dark: rgba(9, 12, 17, 0.7);
+            --nm-shadow-light: rgba(36, 45, 60, 0.35);
+            --nm-flat: 4px 4px 10px var(--nm-shadow-dark), -3px -3px 8px var(--nm-shadow-light);
+            --nm-raised: 5px 5px 12px var(--nm-shadow-dark), -4px -4px 10px var(--nm-shadow-light);
+            --nm-raised-hover: 6px 6px 14px var(--nm-shadow-dark), -5px -5px 12px var(--nm-shadow-light);
+            --nm-subtle: 2px 2px 5px var(--nm-shadow-dark), -2px -2px 5px var(--nm-shadow-light);
+            --nm-inset: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
+            --nm-inset-sm: inset 1px 1px 3px var(--nm-shadow-dark), inset -1px -1px 3px var(--nm-shadow-light);
+            --nm-pressed: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
+            
+            --shadow-xs: var(--nm-subtle);
+            --shadow-sm: var(--nm-subtle);
+            --shadow-md: var(--nm-raised);
+            --shadow-lg: var(--nm-raised-hover);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ===== LAYOUT ===== */
+        .portal-layout {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+                /* ===== SIDEBAR & MOBILE DRAWER ===== */
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(2px);
+            z-index: 95;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+        }
+        .sidebar-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--surface);
+            border-right: 1px solid var(--border);
+            box-shadow: 4px 0 24px var(--nm-shadow-dark);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            transform: translateX(-100%);
+            transition: transform var(--transition);
+        }
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .sidebar-brand {
+            padding: 1.5rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(145deg, hsl(215, 84%, 52%), hsl(215, 84%, 44%));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            box-shadow: 3px 3px 8px var(--nm-shadow-dark), -3px -3px 8px var(--nm-shadow-light);
+        }
+
+        .sidebar-brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .sidebar-brand-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--nm-inset-sm);
+            border: 1px solid var(--primary-border);
+            margin-left: auto;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-category {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            padding: 0.85rem 0.75rem 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+            background-color: var(--surface);
+            box-shadow: var(--nm-subtle);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background-color: var(--surface);
+            box-shadow: var(--nm-inset);
+            border-color: var(--primary-border);
+        }
+
+        .nav-link i {
+            font-size: 1.15rem;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.1rem 0.45rem;
+            border-radius: var(--radius-full);
+            box-shadow: 2px 2px 5px var(--nm-shadow-dark);
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* ===== MAIN WORKSPACE ===== */
+        .main-workspace {
+            margin-left: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 100vh;
+        }
+
+        /* ===== TOPBAR (MAIN NAVIGATION BAR) ===== */
+        .topbar {
+            min-height: 66px;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 16px var(--nm-shadow-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 1.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            gap: 1rem;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .topbar-brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(145deg, hsl(215, 84%, 52%), hsl(215, 84%, 44%));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            box-shadow: 3px 3px 8px var(--nm-shadow-dark), -3px -3px 8px var(--nm-shadow-light);
+        }
+
+        .topbar-brand-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .topbar-brand-sub {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .live-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--success);
+            display: inline-block;
+            box-shadow: 0 0 0 2px hsla(150, 75%, 38%, 0.2);
+        }
+
+        .topbar-brand-tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--nm-inset-sm);
+            border: 1px solid var(--primary-border);
+            margin-left: 0.25rem;
+        }
+
+        /* Topbar Navigation Tabs */
+        .topbar-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex: 1;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 0.25rem 0;
+            scrollbar-width: none;
+        }
+        .topbar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .top-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.42rem 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: var(--font-main);
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: var(--nm-subtle);
+            transition: all var(--transition);
+        }
+
+        .top-nav-link i {
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: color var(--transition);
+        }
+
+        .top-nav-link:hover {
+            color: var(--text-main);
+            box-shadow: var(--nm-raised-hover);
+            transform: translateY(-1px);
+        }
+
+        .top-nav-link:hover i {
+            color: var(--primary);
+        }
+
+        .top-nav-link.active {
+            color: var(--primary);
+            background: var(--surface);
+            box-shadow: var(--nm-inset-sm);
+            border-color: var(--primary-border);
+            transform: translateY(0);
+        }
+
+        .top-nav-link.active i {
+            color: var(--primary);
+        }
+
+        .top-nav-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.08rem 0.4rem;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 1px 1px 3px var(--nm-shadow-dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.4rem;
+            color: var(--text-main);
+            cursor: pointer;
+            box-shadow: var(--nm-subtle);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-container {
+            position: relative;
+            width: 170px;
+            transition: width var(--transition);
+        }
+
+        .search-container:focus-within {
+            width: 215px;
+        }
+
+        .search-container input {
+            width: 100%;
+            height: 36px;
+            padding: 0 0.85rem 0 2.15rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.825rem;
+            font-family: var(--font-main);
+            outline: none;
+            box-shadow: var(--nm-inset);
+            transition: all var(--transition);
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary);
+            box-shadow: var(--nm-inset), 0 0 0 2px var(--primary-border);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .action-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--nm-subtle);
+            transition: all var(--transition);
+            position: relative;
+            text-decoration: none;
+        }
+
+        .action-icon-btn:hover {
+            box-shadow: var(--nm-raised);
+            transform: translateY(-1px);
+            color: var(--primary);
+        }
+
+        .action-icon-btn:active {
+            box-shadow: var(--nm-pressed);
+            transform: translateY(0);
+        }
+
+        .badge-bubble {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--surface);
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        /* User Menu Wrapper & Dropdown */
+        .user-menu-wrapper {
+            position: relative;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.22rem 0.6rem 0.22rem 0.3rem;
+            border-radius: var(--radius-full);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--nm-subtle);
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+            color: var(--text-main);
+        }
+
+        .user-chip:hover {
+            box-shadow: var(--nm-raised);
+            border-color: var(--primary-border);
+        }
+
+        .user-chip.open {
+            box-shadow: var(--nm-inset-sm);
+            border-color: var(--primary);
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, hsl(215, 84%, 52%), hsl(215, 84%, 42%));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            box-shadow: 2px 2px 5px var(--nm-shadow-dark);
+        }
+
+        .user-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .user-caret {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform var(--transition);
+        }
+
+        .user-chip.open .user-caret {
+            transform: rotate(180deg);
+        }
+
+        /* Neumorphic User Dropdown */
+        .user-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 250px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+            padding: 0.45rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.15rem;
+            z-index: 100;
+            animation: dropdownIn 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .user-dropdown-menu.show {
+            display: flex;
+        }
+
+        @keyframes dropdownIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-user-header {
+            padding: 0.6rem 0.7rem 0.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 0.25rem;
+        }
+
+        .dropdown-user-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .dropdown-user-email {
+            font-size: 0.725rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dropdown-user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.45rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--success);
+            background: hsla(150, 75%, 38%, 0.1);
+            border: 1px solid hsla(150, 75%, 38%, 0.25);
+            padding: 0.12rem 0.4rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            width: 100%;
+            padding: 0.48rem 0.7rem;
+            border-radius: var(--radius-md);
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: var(--font-main);
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .dropdown-item i {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: color var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-main);
+            color: var(--primary);
+        }
+
+        .dropdown-item:hover i {
+            color: var(--primary);
+        }
+
+        .dropdown-item.text-danger {
+            color: var(--danger);
+        }
+
+        .dropdown-item.text-danger i {
+            color: var(--danger);
+        }
+
+        .dropdown-item.text-danger:hover {
+            background: hsla(350, 84%, 48%, 0.08);
+            color: var(--danger);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 0.25rem 0;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-body {
+            padding: 1.75rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ===== PANELS ===== */
+        .panel {
+            display: none;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== TYPOGRAPHY & HEADERS ===== */
+        .section-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* ===== STATS GRID ===== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--nm-raised);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: all var(--transition);
+        }
+
+        .metric-card:hover {
+            border-color: var(--primary-border);
+            box-shadow: var(--nm-raised-hover);
+            transform: translateY(-2px);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .metric-icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            box-shadow: var(--nm-subtle);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .metric-val {
+            font-family: var(--font-ui);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .metric-trend {
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .trend-up { color: var(--success); }
+        .trend-down { color: var(--danger); }
+        .trend-neutral { color: var(--text-muted); }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            box-shadow: var(--nm-subtle);
+            transition: all var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--primary-hover);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 8px rgba(15, 23, 42, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            border-color: var(--border);
+            color: var(--text-main);
+            box-shadow: var(--nm-subtle);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--surface);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--nm-raised);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline:active {
+            box-shadow: var(--nm-pressed);
+            transform: translateY(0);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+            border: 1px solid hsl(350, 84%, 40%);
+        }
+
+        .btn-danger:hover {
+            background: hsl(350, 84%, 40%);
+            box-shadow: 0 4px 8px rgba(15, 23, 42, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger:active {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        /* ===== CONTROLS & FILTER BAR ===== */
+        .filter-bar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            box-shadow: var(--nm-flat);
+            margin-bottom: 1.25rem;
+        }
+
+        .chip-group {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-full);
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            box-shadow: var(--nm-subtle);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .chip:hover {
+            color: var(--text-main);
+            box-shadow: var(--nm-raised);
+            transform: translateY(-1px);
+        }
+
+        .chip.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--nm-inset);
+            border-color: var(--primary-border);
+            transform: translateY(0);
+        }
+
+        .select-filter {
+            height: 38px;
+            padding: 0 1.75rem 0 0.85rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--surface);
+            color: var(--text-main);
+            font-size: 0.825rem;
+            font-family: var(--font-main);
+            box-shadow: var(--nm-inset-sm);
+            cursor: pointer;
+            outline: none;
+            transition: all var(--transition);
+        }
+
+        .select-filter:focus {
+            border-color: var(--primary);
+        }
+
+        /* ===== PRODUCE CATALOG GRID ===== */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--nm-raised);
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition);
+        }
+
+        .product-card:hover {
+            border-color: var(--primary-border);
+            box-shadow: var(--nm-raised-hover);
+            transform: translateY(-3px);
+        }
+
+        .product-thumb {
+            height: 160px;
+            background: var(--surface-alt);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-thumb-fallback {
+            font-size: 3rem;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .quality-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-details {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+        }
+
+        .product-name-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .product-price {
+            font-family: var(--font-ui);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-unit {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .product-meta-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .meta-item i {
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .product-card-footer {
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        /* ===== TABLES ===== */
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--nm-flat);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        thead {
+            background-color: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 0.75rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: var(--surface-hover);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: var(--radius-full);
+            font-size: 0.725rem;
+            font-weight: 700;
+            text-transform: capitalize;
+            box-shadow: var(--nm-inset-sm);
+        }
+
+        .status-badge.placed, .status-badge.pending {
+            background: var(--surface);
+            color: var(--secondary);
+            border: 1px solid hsla(38, 92%, 50%, 0.3);
+        }
+
+        .status-badge.dispatched, .status-badge.in-transit {
+            background: var(--surface);
+            color: var(--accent-blue);
+            border: 1px solid hsla(212, 90%, 52%, 0.3);
+        }
+
+        .status-badge.delivered, .status-badge.completed {
+            background: var(--surface);
+            color: var(--success);
+            border: 1px solid hsla(150, 75%, 38%, 0.3);
+        }
+
+        .status-badge.cancelled {
+            background: var(--surface);
+            color: var(--danger);
+            border: 1px solid hsla(350, 84%, 48%, 0.3);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open,
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.28), 0 4px 10px -3px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            animation: modalPop 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.96); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--nm-subtle);
+            transition: all var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            color: var(--text-main);
+            box-shadow: var(--nm-raised);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .modal-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            background-color: var(--surface-alt);
+        }
+
+        /* ===== FORMS ===== */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 0.85rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.875rem;
+            font-family: var(--font-main);
+            outline: none;
+            box-shadow: var(--nm-inset);
+            transition: all var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: var(--nm-inset), 0 0 0 2px var(--primary-border);
+        }
+
+        textarea.form-input {
+            height: auto;
+            min-height: 85px;
+            padding: 0.75rem;
+            box-shadow: var(--nm-inset);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* ===== CART DRAWER ===== */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem;
+            margin-bottom: 0.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--nm-subtle);
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cart-qty-ctrl {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: var(--nm-subtle);
+            transition: all var(--transition);
+        }
+
+        .qty-btn:hover {
+            box-shadow: var(--nm-raised);
+        }
+
+        .qty-btn:active {
+            box-shadow: var(--nm-pressed);
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1.25rem;
+            box-shadow: var(--nm-raised-hover);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            animation: toastIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: auto;
+        }
+
+        @keyframes toastIn {
+            from { transform: translateY(12px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 1081px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1280px) {
+            .search-container {
+                width: 150px;
+            }
+            .search-container:focus-within {
+                width: 190px;
+            }
+        }
+
+        @media (max-width: 1080px) {
+            .topbar-nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: flex !important;
+            }
+            .search-container {
+                width: 180px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 0.5rem 1rem;
+                gap: 0.5rem;
+            }
+            .search-container {
+                display: none;
+            }
+            .user-chip .user-name {
+                display: none;
+            }
+            .content-body {
+                padding: 1.25rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-layout">
+        
+        <!-- Mobile Drawer Backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+        <!-- ===== SIDEBAR NAVIGATION (MOBILE DRAWER) ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <i class="ph-fill ph-storefront"></i>
+                </div>
+                <div>
+                    <div class="sidebar-brand-title">AgriPulse</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">Buyer Procurement</div>
+                </div>
+                <span class="sidebar-brand-tag">B2B</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-category">Sourcing</div>
+                <div class="nav-link active" onclick="switchBuyerPanel('catalog')" id="nav-catalog">
+                    <i class="ph ph-shopping-bag-open"></i> Live Market Produce
+                    <span class="nav-badge" id="nav-badge-catalog">0</span>
+                </div>
+                <div class="nav-link" onclick="switchBuyerPanel('orders')" id="nav-orders">
+                    <i class="ph ph-clipboard-text"></i> Procurement Orders
+                    <span class="nav-badge" id="nav-badge-orders" style="display:none;">0</span>
+                </div>
+                <div class="nav-link" onclick="switchBuyerPanel('rfq')" id="nav-rfq">
+                    <i class="ph ph-file-plus"></i> Bulk Demand / RFQ
+                </div>
+
+                <div class="nav-category">Facilities & Mandis</div>
+                <div class="nav-link" onclick="switchBuyerPanel('mandis')" id="nav-mandis">
+                    <i class="ph ph-buildings"></i> Mandis & Warehouses
+                </div>
+
+                <div class="nav-category">Account</div>
+                <div class="nav-link" onclick="switchBuyerPanel('profile')" id="nav-profile">
+                    <i class="ph ph-shield-check"></i> Verification & Business
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:flex-start;">
+                    <i class="ph ph-arrow-left"></i> AgriPulse Home
+                </a>
+                <button class="btn btn-outline btn-sm" style="width:100%;justify-content:flex-start;color:var(--danger);border-color:var(--danger);" onclick="logoutBuyer()">
+                    <i class="ph ph-sign-out"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-workspace">
+            
+            <!-- Topbar Header / Navigation Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation">
+                        <i class="ph ph-list" style="font-size:1.25rem;"></i>
+                    </button>
+                    <a href="index.html" class="topbar-brand" title="AgriPulse Buyer Portal">
+                        <div class="topbar-brand-icon">
+                            <i class="ph-fill ph-storefront"></i>
+                        </div>
+                        <div>
+                            <div class="topbar-brand-title">AgriPulse</div>
+                            <div class="topbar-brand-sub">
+                                <span>Buyer Portal</span>
+                                <span class="live-status-dot" title="Live Mandi Network Connected"></span>
+                            </div>
+                        </div>
+                        <span class="topbar-brand-tag">B2B</span>
+                    </a>
+                </div>
+
+                <!-- Navigation Tabs in the Top Nav Bar -->
+                <nav class="topbar-nav" id="topbar-nav" aria-label="Buyer Navigation">
+                    <button class="top-nav-link active" onclick="switchBuyerPanel('catalog')" id="top-nav-catalog" title="Live Market Produce">
+                        <i class="ph ph-shopping-bag-open"></i>
+                        <span>Produce</span>
+                        <span class="top-nav-badge" id="top-nav-badge-catalog">0</span>
+                    </button>
+                    <button class="top-nav-link" onclick="switchBuyerPanel('orders')" id="top-nav-orders" title="Procurement Orders">
+                        <i class="ph ph-clipboard-text"></i>
+                        <span>Orders</span>
+                        <span class="top-nav-badge" id="top-nav-badge-orders" style="display:none;">0</span>
+                    </button>
+                    <button class="top-nav-link" onclick="switchBuyerPanel('rfq')" id="top-nav-rfq" title="Bulk Demand / RFQ Desk">
+                        <i class="ph ph-file-plus"></i>
+                        <span>Bulk RFQ</span>
+                    </button>
+                    <button class="top-nav-link" onclick="switchBuyerPanel('mandis')" id="top-nav-mandis" title="Nearby Mandis & Storage Warehouses">
+                        <i class="ph ph-buildings"></i>
+                        <span>Mandis</span>
+                    </button>
+                    <button class="top-nav-link" onclick="switchBuyerPanel('profile')" id="top-nav-profile" title="Business Verification & Profile Details">
+                        <i class="ph ph-shield-check"></i>
+                        <span>Verification</span>
+                    </button>
+                </nav>
+
+                <div class="topbar-right">
+                    <div class="search-container">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="global-search" placeholder="Search produce, mandis…" oninput="handleSearch(this.value)">
+                    </div>
+
+                    <button class="action-icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+                        <i class="ph ph-moon" id="theme-icon"></i>
+                    </button>
+
+                    <button class="action-icon-btn" onclick="openCartModal()" title="Shopping Cart">
+                        <i class="ph ph-shopping-cart"></i>
+                        <span class="badge-bubble" id="cart-counter" style="display:none;">0</span>
+                    </button>
+
+                    <!-- User Profile Menu with Dropdown -->
+                    <div class="user-menu-wrapper" id="user-menu-wrapper">
+                        <button class="user-chip" id="user-chip-btn" onclick="toggleUserDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Account Menu">
+                            <div class="user-avatar" id="top-user-avatar">B</div>
+                            <span class="user-name" id="top-user-name">Verified Buyer</span>
+                            <i class="ph ph-caret-down user-caret"></i>
+                        </button>
+
+                        <div class="user-dropdown-menu" id="user-dropdown-menu">
+                            <div class="dropdown-user-header">
+                                <div class="dropdown-user-name" id="dropdown-user-name">Verified Agro Buyer</div>
+                                <div class="dropdown-user-email" id="dropdown-user-email">buyer@agripulse.com</div>
+                                <span class="dropdown-user-badge">
+                                    <i class="ph-fill ph-seal-check"></i> <span id="dropdown-user-tier">Tier 1 Verified Wholesaler</span>
+                                </span>
+                            </div>
+                            <button class="dropdown-item" onclick="switchBuyerPanel('profile'); closeUserDropdown();">
+                                <i class="ph ph-shield-check"></i>
+                                <span>Verification & Business</span>
+                            </button>
+                            <button class="dropdown-item" onclick="openEditProfileModal(); closeUserDropdown();">
+                                <i class="ph ph-pencil-simple-line"></i>
+                                <span>Edit Business Details</span>
+                            </button>
+                            <button class="dropdown-item" onclick="switchBuyerPanel('mandis'); closeUserDropdown();">
+                                <i class="ph ph-buildings"></i>
+                                <span>Mandis & Warehouses</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <a href="index.html" class="dropdown-item">
+                                <i class="ph ph-arrow-left"></i>
+                                <span>AgriPulse Home</span>
+                            </a>
+                            <button class="dropdown-item text-danger" onclick="logoutBuyer()">
+                                <i class="ph ph-sign-out"></i>
+                                <span>Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Workspace -->
+            <div class="content-body">
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!-- PANEL 1: LIVE MARKET PRODUCE CATALOG              -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <section class="panel active" id="panel-catalog">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-title">Direct Farm Produce</h1>
+                            <p class="section-desc">Source authenticated harvest batches straight from verified agricultural producers.</p>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;">
+                            <button class="btn btn-outline" onclick="loadListings()">
+                                <i class="ph ph-arrows-clockwise"></i> Refresh
+                            </button>
+                            <button class="btn btn-primary" onclick="switchBuyerPanel('rfq')">
+                                <i class="ph ph-plus-circle"></i> Post Bulk RFQ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Quick Banner -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Active Lots</span>
+                                <div class="metric-icon-box" style="background:var(--primary-soft);color:var(--primary);"><i class="ph-fill ph-plant"></i></div>
+                            </div>
+                            <div class="metric-val" id="metric-total-crops">--</div>
+                            <span class="metric-trend trend-up"><i class="ph ph-trend-up"></i> Verified quality lots</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Average Rate</span>
+                                <div class="metric-icon-box" style="background:var(--accent-blue-soft);color:var(--accent-blue);"><i class="ph-fill ph-currency-inr"></i></div>
+                            </div>
+                            <div class="metric-val" id="metric-avg-rate">₹2,450</div>
+                            <span class="metric-trend trend-neutral">Fair MSP Benchmarked</span>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Delivery Network</span>
+                                <div class="metric-icon-box" style="background:var(--secondary-soft);color:var(--secondary);"><i class="ph-fill ph-truck"></i></div>
+                            </div>
+                            <div class="metric-val">100% Mandi Covered</div>
+                            <span class="metric-trend trend-up"><i class="ph ph-shield-check"></i> Escrow Secured</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="chip-group" id="category-chips">
+                            <button class="chip active" onclick="filterCategory('All', this)">All Commodities</button>
+                            <button class="chip" onclick="filterCategory('Cereals', this)">Cereals & Grains</button>
+                            <button class="chip" onclick="filterCategory('Vegetables', this)">Vegetables</button>
+                            <button class="chip" onclick="filterCategory('Fruits', this)">Fruits</button>
+                            <button class="chip" onclick="filterCategory('Oilseeds', this)">Oilseeds</button>
+                            <button class="chip" onclick="filterCategory('Pulses', this)">Pulses</button>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;align-items:center;">
+                            <select class="select-filter" id="sort-select" onchange="applySorting(this.value)">
+                                <option value="latest">Sort: Newest First</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="qty-desc">Quantity: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="catalog-grid" id="catalog-container">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!-- PANEL 2: PROCUREMENT ORDERS                       -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <section class="panel" id="panel-orders">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-title">Procurement Orders</h1>
+                            <p class="section-desc">Track active shipments, order history, gate passes, and download tax invoices.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="renderBuyerOrders()">
+                            <i class="ph ph-arrows-clockwise"></i> Refresh Orders
+                        </button>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Produce & Batch</th>
+                                        <th>Producer / Location</th>
+                                        <th>Order Date</th>
+                                        <th>Quantity</th>
+                                        <th>Total (INR)</th>
+                                        <th>Payment</th>
+                                        <th>Shipment Status</th>
+                                        <th style="text-align:right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body">
+                                    <!-- Injected dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!-- PANEL 3: REQUEST FOR QUOTATION (RFQ)              -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <section class="panel" id="panel-rfq">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-title">Bulk Procurement Desk (RFQ)</h1>
+                            <p class="section-desc">Broadcast high-volume purchase tenders directly to verified regional farming clusters.</p>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;align-items:start;">
+                        <!-- RFQ Form Card -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-xs);">
+                            <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Create New Purchase Requirement</h3>
+                            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.25rem;">Farmers within your destination radius will be alerted instantly.</p>
+
+                            <form id="rfq-form" onsubmit="submitRFQ(event)">
+                                <div class="form-group" style="margin-bottom:1rem;">
+                                    <label class="form-label">Commodity / Crop</label>
+                                    <input type="text" class="form-input" id="rfq-crop" placeholder="e.g. Sharbati Wheat, Basmati Rice" required>
+                                </div>
+
+                                <div class="form-row" style="margin-bottom:1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">Target Quantity</label>
+                                        <input type="number" class="form-input" id="rfq-qty" placeholder="e.g. 50" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Unit</label>
+                                        <select class="form-input" id="rfq-unit">
+                                            <option value="Quintals">Quintals</option>
+                                            <option value="Metric Tonnes">Metric Tonnes</option>
+                                            <option value="Kilograms">Kilograms</option>
+                                            <option value="Crates">Crates</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row" style="margin-bottom:1rem;">
+                                    <div class="form-group">
+                                        <label class="form-label">Max Target Rate (₹/Unit)</label>
+                                        <input type="number" class="form-input" id="rfq-rate" placeholder="e.g. 2300" min="1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Required By Date</label>
+                                        <input type="date" class="form-input" id="rfq-date" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:1rem;">
+                                    <label class="form-label">Delivery Mandi / Warehouse Hub</label>
+                                    <input type="text" class="form-input" id="rfq-dest" placeholder="e.g. Azadpur Mandi, Delhi or Vashi APMC" required>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom:1.25rem;">
+                                    <label class="form-label">Specifications & Quality Criteria</label>
+                                    <textarea class="form-input" id="rfq-notes" placeholder="e.g. Moisture content < 12%, pesticide residue free, clean sorted batch."></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width:100%;">
+                                    <i class="ph ph-paper-plane-tilt"></i> Broadcast Purchase Demand
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Active RFQs List -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-xs);">
+                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                                <h3 style="font-size:1.1rem;font-weight:700;">Active Tender Demands</h3>
+                                <span class="status-pill"><i class="ph ph-broadcast"></i> Live Dispatch</span>
+                            </div>
+                            <div id="rfq-list-container" style="display:flex;flex-direction:column;gap:0.75rem;">
+                                <!-- Dynamic RFQ cards -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!-- PANEL 4: MANDIS & WAREHOUSES                      -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <section class="panel" id="panel-mandis">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-title">Regional Storage & APMC Mandis</h1>
+                            <p class="section-desc">Locate affiliated cold storage hubs, government warehouses, and market yards.</p>
+                        </div>
+                    </div>
+
+                    <div class="catalog-grid" id="mandis-container">
+                        <!-- Loaded from agripulse_warehouses -->
+                    </div>
+                </section>
+
+                <!-- ══════════════════════════════════════════════════ -->
+                <!-- PANEL 5: BUYER BUSINESS PROFILE                   -->
+                <!-- ══════════════════════════════════════════════════ -->
+                <section class="panel" id="panel-profile">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-title">Business Verification & Account</h1>
+                            <p class="section-desc">Manage verified credentials, trade licenses, delivery addresses, and banking info.</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="openEditProfileModal()">
+                                <i class="ph ph-pencil-simple"></i> Edit Business Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:1.5rem;">
+                        <!-- Buyer Verified Credentials Card -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
+                            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                                <div style="display:flex;align-items:center;gap:1rem;">
+                                    <div style="width:64px;height:64px;border-radius:var(--radius-md);background:linear-gradient(145deg, hsl(215,84%,52%), hsl(215,84%,42%));color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;box-shadow:var(--nm-subtle);flex-shrink:0;">
+                                        <i class="ph-fill ph-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h2 id="profile-biz-name" style="font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;">Verified Agro Buyer</h2>
+                                        <p style="font-size:0.85rem;color:var(--text-muted);" id="profile-email">buyer@agripulse.com</p>
+                                        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.35rem;flex-wrap:wrap;">
+                                            <span class="status-pill" id="profile-tier-pill">
+                                                <i class="ph ph-shield-check"></i> <span id="profile-tier">Tier 1 Verified Wholesaler</span>
+                                            </span>
+                                            <span style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">
+                                                <i class="ph ph-phone"></i> <span id="profile-phone">+91 98765 43210</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="openEditProfileModal()" title="Edit Buyer Details">
+                                    <i class="ph ph-pencil-simple"></i> Edit Details
+                                </button>
+                            </div>
+                            
+                            <hr style="border:none;border-top:1px solid var(--border-subtle);">
+
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;font-size:0.875rem;">
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit GSTIN">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">GSTIN Identification</span>
+                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                    </div>
+                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;" id="profile-gstin">27AAACR5124A1Z9</div>
+                                </div>
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit FSSAI License">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">FSSAI Trade License</span>
+                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                    </div>
+                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;" id="profile-fssai">11521018000412</div>
+                                </div>
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit Delivery Hub">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Primary Delivery Hub & Mandi Yard</span>
+                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                    </div>
+                                    <div style="font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;" id="profile-address">Indore Wholesale Mandi, Madhya Pradesh</div>
+                                </div>
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit Settlement Bank">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Settlement Account & Escrow</span>
+                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                    </div>
+                                    <div style="font-family:var(--font-ui);font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;" id="profile-bank">HDFC Bank (Mandi Escrow Linked)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Platform Security & Session Controls -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
+                            <div>
+                                <h3 style="font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;">Platform Security & Governance</h3>
+                                <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;">Trade settlements, Mandi e-invoicing, and escrow protection protocols.</p>
+                            </div>
+
+                            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;">
+                                    <i class="ph-fill ph-shield-check" style="color:var(--success);font-size:1.25rem;"></i>
+                                    <div>
+                                        <strong>Mandi Trade Escrow:</strong>
+                                        <div style="color:var(--text-muted);font-size:0.78rem;">Settlement funds disbursed only upon digital lot weighment verification.</div>
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;">
+                                    <i class="ph-fill ph-file-lock" style="color:var(--accent-blue);font-size:1.25rem;"></i>
+                                    <div>
+                                        <strong>GSTIN Compliance:</strong>
+                                        <div style="color:var(--text-muted);font-size:0.78rem;">Automated e-Way bills generated for interstate logistics routes.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:auto;">
+                                <button class="btn btn-outline" onclick="openEditProfileModal()">
+                                    <i class="ph ph-gear"></i> Update Credentials & Hub
+                                </button>
+                                <button class="btn btn-outline" onclick="showToast('Security Key Verified', 'Digital mandi trade certificate 256-bit signature active.', 'info')">
+                                    <i class="ph ph-lock-key"></i> Verify Security Keys
+                                </button>
+                                <button class="btn btn-danger" onclick="logoutBuyer()">
+                                    <i class="ph ph-sign-out"></i> Disconnect Buyer Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- MODAL 1: SHOPPING CART & CHECKOUT DRAWER           -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="cart-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-shopping-cart"></i> Procurement Cart</h3>
+                <button class="modal-close-btn" onclick="closeCartModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" id="cart-modal-body">
+                <!-- Cart items list rendered here -->
+            </div>
+            <div class="modal-footer" id="cart-modal-footer">
+                <button class="btn btn-outline" onclick="closeCartModal()">Continue Sourcing</button>
+                <button class="btn btn-primary" onclick="proceedToCheckout()" id="btn-checkout">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- MODAL 2: INVOICE / ORDER RECEIPT MODAL            -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="invoice-modal">
+        <div class="modal-box" style="max-width:620px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-receipt"></i> Commercial Trade Receipt</h3>
+                <button class="modal-close-btn" onclick="closeInvoiceModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" id="invoice-modal-body">
+                <!-- Rendered dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeInvoiceModal()">Close</button>
+                <button class="btn btn-primary" onclick="window.print()"><i class="ph ph-printer"></i> Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- MODAL 3: DIRECT FARMER CONTACT MODAL               -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="contact-modal">
+        <div class="modal-box" style="max-width:440px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-phone"></i> Producer Contact</h3>
+                <button class="modal-close-btn" onclick="closeContactModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" id="contact-modal-body">
+                <!-- Injected via JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeContactModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- MODAL 4: EDIT BUYER BUSINESS DETAILS MODAL         -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <div class="modal-backdrop" id="edit-profile-modal" onclick="if(event.target === this) closeEditProfileModal()">
+        <div class="modal-box" style="max-width:580px;">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-note-pencil"></i> Edit Buyer Business Details</h3>
+                <button class="modal-close-btn" onclick="closeEditProfileModal()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.15rem;">
+                <div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:var(--radius-md);padding:0.75rem 1rem;font-size:0.8rem;color:var(--text-main);display:flex;align-items:center;gap:0.6rem;">
+                    <i class="ph ph-info" style="color:var(--primary);font-size:1.25rem;flex-shrink:0;"></i>
+                    <span><strong>Buyer Onboarding & Profile Setup:</strong> Edit your official trade credentials below. Updated details automatically sync with invoices, gate passes, and wholesale RFQs.</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div>
+                        <label class="form-label" for="edit-biz-name">Company / Buyer Name *</label>
+                        <input type="text" class="form-input" id="edit-biz-name" placeholder="e.g. Kisan Mandi Traders Pvt Ltd" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="edit-biz-type">Buyer Category / Party *</label>
+                        <select class="form-input select-filter" id="edit-biz-type" style="width:100%;">
+                            <option value="Tier 1 Verified Wholesaler">Tier 1 Verified Wholesaler</option>
+                            <option value="Food Processing Industry">Food Processing Industry</option>
+                            <option value="Retail Chain & Supermarket">Retail Chain & Supermarket</option>
+                            <option value="Agricultural Export Merchant">Agricultural Export Merchant</option>
+                            <option value="Commission Agent / Arhatiya">Commission Agent / Arhatiya</option>
+                            <option value="Bulk Institutional Buyer">Bulk Institutional Buyer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div>
+                        <label class="form-label" for="edit-biz-email">Official Email Address *</label>
+                        <input type="email" class="form-input" id="edit-biz-email" placeholder="e.g. procurement@company.com" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="edit-biz-phone">Contact Phone / WhatsApp *</label>
+                        <input type="tel" class="form-input" id="edit-biz-phone" placeholder="e.g. +91 98765 43210">
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div>
+                        <label class="form-label" for="edit-biz-gstin">GSTIN Identification No. *</label>
+                        <input type="text" class="form-input" id="edit-biz-gstin" placeholder="e.g. 27AAACR5124A1Z9" style="font-family:var(--font-ui);text-transform:uppercase;">
+                    </div>
+                    <div>
+                        <label class="form-label" for="edit-biz-fssai">FSSAI Trade License *</label>
+                        <input type="text" class="form-input" id="edit-biz-fssai" placeholder="e.g. 11521018000412" style="font-family:var(--font-ui);">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label" for="edit-biz-hub">Primary Delivery Hub / Mandi Yard *</label>
+                    <input type="text" class="form-input" id="edit-biz-hub" placeholder="e.g. Indore Wholesale Mandi, Madhya Pradesh">
+                </div>
+
+                <div>
+                    <label class="form-label" for="edit-biz-bank">Settlement Bank & Escrow Account *</label>
+                    <input type="text" class="form-input" id="edit-biz-bank" placeholder="e.g. HDFC Bank (A/C: ****5412, Mandi Escrow Linked)">
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.25rem;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="fillSampleBuyerProfile()" title="Pre-fill with standard demo credentials">
+                        <i class="ph ph-magic-wand"></i> Fill Sample Details
+                    </button>
+                    <span style="font-size:0.75rem;color:var(--text-muted);">All changes persist to local session</span>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding:1rem 1.5rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:flex-end;gap:0.75rem;">
+                <button class="btn btn-outline" onclick="closeEditProfileModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveBuyerProfile()"><i class="ph ph-check-circle"></i> Save Business Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ══════════════════════════════════════════════════ -->
+    <!-- CORE JAVASCRIPT LOGIC                              -->
+    <!-- ══════════════════════════════════════════════════ -->
+    <script>
+        // Storage keys aligned with market.html & app.js
+        const LS_LISTINGS = 'agripulse_listings';
+        const LS_CART = 'agripulse_cart';
+        const LS_ORDERS = 'agripulse_orders';
+        const LS_WAREHOUSES = 'agripulse_warehouses';
+        const LS_RFQS = 'agripulse_rfqs';
+        const LS_USER = 'agripulse_user';
+
+        // Fallback default sample listings
+        const seedListings = [
+            { id: 'seed-1', crop: 'Sharbati Wheat', category: 'Cereals', price: 2350, unit: 'per quintal', qty: 45, season: 'rabi', location: 'Sehore, MP', farmer: 'Ramesh Singh', phone: '9876543210', desc: 'Golden grain Sharbati wheat, hand-harvested and sorted. Moisture below 10%.', image: 'farming_wheat_harvest.png', status: 'active', createdAt: Date.now() - 86400000 * 3 },
+            { id: 'seed-2', crop: 'Organic Tomatoes', category: 'Vegetables', price: 18, unit: 'per kg', qty: 250, season: 'kharif', location: 'Nashik, Maharashtra', farmer: 'Amit Patel', phone: '9876543211', desc: 'Farm-fresh hybrid tomatoes. Firm skin, ideal for wholesale and processing.', image: 'farming_vegetables.png', status: 'active', createdAt: Date.now() - 86400000 * 2 },
+            { id: 'seed-3', crop: 'Basmati Rice (1121)', category: 'Cereals', price: 3800, unit: 'per quintal', qty: 30, season: 'kharif', location: 'Karnal, Haryana', farmer: 'Lakshmi Devi', phone: '9876543212', desc: 'Extra long grain aged 1121 Basmati rice with signature aroma.', image: 'farming_rice_paddy.png', status: 'active', createdAt: Date.now() - 86400000 * 5 },
+            { id: 'seed-4', crop: 'Guntur Red Chilli', category: 'Spices', price: 180, unit: 'per kg', qty: 80, season: 'rabi', location: 'Guntur, Andhra Pradesh', farmer: 'Venkatesh Rao', phone: '9876543213', desc: 'Fiery red hot Guntur chillies, sun-dried without artificial polish.', image: null, status: 'active', createdAt: Date.now() - 86400000 * 1 },
+            { id: 'seed-5', crop: 'Yellow Soybean', category: 'Oilseeds', price: 4200, unit: 'per quintal', qty: 60, season: 'kharif', location: 'Indore, MP', farmer: 'Meena Kumari', phone: '9876543214', desc: 'High-oil content clean soybean lots, suitable for oil expelling and processing.', image: null, status: 'active', createdAt: Date.now() - 86400000 * 4 },
+            { id: 'seed-6', crop: 'Alphonso Mango', category: 'Fruits', price: 650, unit: 'per dozen', qty: 120, season: 'zaid', location: 'Ratnagiri, Maharashtra', farmer: 'Suresh Patil', phone: '9876543215', desc: 'GI-tagged Ratnagiri Alphonso mangoes, natural carbide-free ripening.', image: null, status: 'active', createdAt: Date.now() - 86400000 * 1 }
+        ];
+
+        // Seed sample RFQs
+        const seedRFQs = [
+            { id: 'rfq-101', crop: 'Milling Wheat Grade A', qty: 100, unit: 'Quintals', targetRate: 2300, date: '2026-12-10', dest: 'Indore APMC', notes: 'Moisture < 11%, machine-cleaned.', status: 'Active', bids: 3, timestamp: Date.now() - 3600000 * 24 },
+            { id: 'rfq-102', crop: 'Green Moong Dal', qty: 25, unit: 'Quintals', targetRate: 7400, date: '2026-12-05', dest: 'Vashi Market Yard', notes: 'Double machine polished, uniform grain.', status: 'Active', bids: 1, timestamp: Date.now() - 3600000 * 12 }
+        ];
+
+        // State
+        let currentCategory = 'All';
+        let currentSort = 'latest';
+        let searchQuery = '';
+
+        // Helper accessors
+        function getListings() {
+            let data = localStorage.getItem(LS_LISTINGS);
+            if (!data) {
+                localStorage.setItem(LS_LISTINGS, JSON.stringify(seedListings));
+                return [...seedListings];
+            }
+            return JSON.parse(data);
+        }
+
+        function saveListings(arr) {
+            localStorage.setItem(LS_LISTINGS, JSON.stringify(arr));
+        }
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem(LS_CART) || '[]');
+        }
+
+        function saveCart(arr) {
+            localStorage.setItem(LS_CART, JSON.stringify(arr));
+            updateCartCounter();
+        }
+
+        function getOrders() {
+            return JSON.parse(localStorage.getItem(LS_ORDERS) || '[]');
+        }
+
+        function saveOrders(arr) {
+            localStorage.setItem(LS_ORDERS, JSON.stringify(arr));
+            renderBuyerOrders();
+        }
+
+        function getRFQs() {
+            let data = localStorage.getItem(LS_RFQS);
+            if (!data) {
+                localStorage.setItem(LS_RFQS, JSON.stringify(seedRFQs));
+                return [...seedRFQs];
+            }
+            return JSON.parse(data);
+        }
+
+        function saveRFQs(arr) {
+            localStorage.setItem(LS_RFQS, JSON.stringify(arr));
+            renderRFQs();
+        }
+
+        // ============================
+        // NAVIGATION & PANELS
+        // ============================
+        function switchBuyerPanel(panelName) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('panel-' + panelName)?.classList.add('active');
+
+            // Sidebar links (mobile drawer)
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            document.getElementById('nav-' + panelName)?.classList.add('active');
+
+            // Topbar nav links (top navigation bar)
+            document.querySelectorAll('.top-nav-link').forEach(n => n.classList.remove('active'));
+            document.getElementById('top-nav-' + panelName)?.classList.add('active');
+
+            // Close mobile drawer if open
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (sidebar?.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+            if (backdrop?.classList.contains('active')) {
+                backdrop.classList.remove('active');
+            }
+
+            // Close user dropdown if open
+            closeUserDropdown();
+
+            if (panelName === 'catalog') loadListings();
+            if (panelName === 'orders') renderBuyerOrders();
+            if (panelName === 'rfq') renderRFQs();
+            if (panelName === 'mandis') loadMandis();
+            if (panelName === 'profile') renderBuyerProfile();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar?.classList.toggle('open');
+            backdrop?.classList.toggle('active');
+        }
+
+        // ============================
+        // USER PROFILE DROPDOWN
+        // ============================
+        function toggleUserDropdown(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('user-dropdown-menu');
+            const chip = document.getElementById('user-chip-btn');
+            if (!dropdown || !chip) return;
+            const isOpen = dropdown.classList.contains('show');
+            if (isOpen) {
+                closeUserDropdown();
+            } else {
+                dropdown.classList.add('show');
+                chip.classList.add('open');
+                chip.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        function closeUserDropdown() {
+            const dropdown = document.getElementById('user-dropdown-menu');
+            const chip = document.getElementById('user-chip-btn');
+            if (dropdown) dropdown.classList.remove('show');
+            if (chip) {
+                chip.classList.remove('open');
+                chip.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('user-menu-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeUserDropdown();
+            }
+        });
+
+        // ============================
+        // THEME TOGGLE
+        // ============================
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('agripulse_theme', next);
+            document.getElementById('theme-icon').className = next === 'light' ? 'ph ph-moon' : 'ph ph-sun';
+        }
+
+        // ============================
+        // SEARCH & FILTERS
+        // ============================
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            loadListings();
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('#category-chips .chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            loadListings();
+        }
+
+        function applySorting(sortVal) {
+            currentSort = sortVal;
+            loadListings();
+        }
+
+        // ============================
+        // CATALOG RENDERING
+        // ============================
+        function loadListings() {
+            const listings = getListings().filter(l => l.status === 'active');
+            const container = document.getElementById('catalog-container');
+            
+            // Apply category filter
+            let filtered = currentCategory === 'All' 
+                ? listings 
+                : listings.filter(l => (l.category || '').toLowerCase() === currentCategory.toLowerCase());
+
+            // Apply search filter
+            if (searchQuery) {
+                filtered = filtered.filter(l => 
+                    (l.crop || '').toLowerCase().includes(searchQuery) ||
+                    (l.farmer || '').toLowerCase().includes(searchQuery) ||
+                    (l.location || '').toLowerCase().includes(searchQuery)
+                );
+            }
+
+            // Apply sort
+            if (currentSort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+            if (currentSort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+            if (currentSort === 'qty-desc') filtered.sort((a,b) => (b.qty || 0) - (a.qty || 0));
+            if (currentSort === 'latest') filtered.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            // Metrics update
+            document.getElementById('metric-total-crops').textContent = filtered.length;
+            const badgeCat = document.getElementById('nav-badge-catalog');
+            if (badgeCat) badgeCat.textContent = filtered.length;
+            const topBadgeCat = document.getElementById('top-nav-badge-catalog');
+            if (topBadgeCat) topBadgeCat.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-lg);">
+                        <i class="ph ph-magnifying-glass" style="font-size: 2.5rem; color: var(--text-muted); opacity: 0.6;"></i>
+                        <h3 style="font-size: 1.15rem; font-weight: 700; margin-top: 0.75rem;">No Produce Batches Match Filter</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Try adjusting your search criteria or category filter.</p>
+                        <button class="btn btn-outline btn-sm" style="margin-top: 1rem;" onclick="filterCategory('All', document.querySelector('#category-chips .chip'))">Reset Filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => `
+                <div class="product-card">
+                    <div class="product-thumb">
+                        ${item.image ? `<img src="${item.image}" alt="${item.crop}">` : `<i class="ph ph-plant product-thumb-fallback"></i>`}
+                        <span class="category-badge">${item.category || 'Commodity'}</span>
+                        <span class="quality-badge"><i class="ph-fill ph-seal-check"></i> Verified Lot</span>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-name-row">
+                            <span class="product-name">${item.crop}</span>
+                            <span class="product-price">₹${item.price} <span class="product-unit">${item.unit || '/qtl'}</span></span>
+                        </div>
+                        <div class="product-meta-row">
+                            <div class="meta-item"><i class="ph ph-map-pin"></i> ${item.location || 'Direct Farm'}</div>
+                            <div class="meta-item"><i class="ph ph-user"></i> Producer: ${item.farmer}</div>
+                            <div class="meta-item"><i class="ph ph-scales"></i> Available: <strong>${item.qty} ${item.unit?.replace('per ', '') || 'units'}</strong></div>
+                        </div>
+                        <p style="font-size: 0.78rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.25rem;">
+                            ${item.desc || 'Clean sorted batch directly harvest-inspected.'}
+                        </p>
+                        <div class="product-card-footer">
+                            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="openContactModal('${item.id}')">
+                                <i class="ph ph-phone"></i> Contact
+                            </button>
+                            <button class="btn btn-primary btn-sm" style="flex:1.2;" onclick="addToCart('${item.id}')">
+                                <i class="ph ph-shopping-cart-simple"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================
+        // SHOPPING CART SYSTEM
+        // ============================
+        function updateCartCounter() {
+            const cart = getCart();
+            const totalItems = cart.reduce((acc, curr) => acc + (curr.qty || 1), 0);
+            const badge = document.getElementById('cart-counter');
+            if (totalItems > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = totalItems;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function addToCart(listingId) {
+            const listings = getListings();
+            const item = listings.find(l => l.id === listingId);
+            if (!item) return;
+
+            let cart = getCart();
+            let existing = cart.find(c => c.id === listingId);
+
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    crop: item.crop,
+                    price: item.price,
+                    unit: item.unit,
+                    farmer: item.farmer,
+                    location: item.location,
+                    qty: 1
+                });
+            }
+
+            saveCart(cart);
+            showToast('Added to Cart', `${item.crop} (${item.unit}) added.`, 'success');
+        }
+
+        function openCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const body = document.getElementById('cart-modal-body');
+            const cart = getCart();
+
+            if (cart.length === 0) {
+                body.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 1rem;">
+                        <i class="ph ph-shopping-cart" style="font-size: 2.5rem; color: var(--text-muted); opacity: 0.5;"></i>
+                        <h4 style="font-size: 1.1rem; font-weight: 700; margin-top: 0.5rem;">Cart is Empty</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Browse available produce lots and add items to place a procurement order.</p>
+                    </div>
+                `;
+                document.getElementById('btn-checkout').style.display = 'none';
+            } else {
+                let subtotal = 0;
+                const itemsHtml = cart.map(item => {
+                    const itemTotal = item.price * (item.qty || 1);
+                    subtotal += itemTotal;
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-info">
+                                <h4>${item.crop}</h4>
+                                <p>₹${item.price} ${item.unit} • Producer: ${item.farmer}</p>
+                                <span style="font-family: var(--font-ui); font-weight: 700; color: var(--primary);">₹${itemTotal.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="cart-qty-ctrl">
+                                <button class="qty-btn" onclick="updateCartItemQty('${item.id}', -1)">-</button>
+                                <span style="font-family: var(--font-ui); font-weight: 700; min-width: 20px; text-align: center;">${item.qty || 1}</span>
+                                <button class="qty-btn" onclick="updateCartItemQty('${item.id}', 1)">+</button>
+                                <button class="qty-btn" style="color: var(--danger); margin-left: 0.5rem;" onclick="removeCartItem('${item.id}')" title="Remove Item"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const cess = Math.round(subtotal * 0.01);
+                const transport = 850;
+                const grandTotal = subtotal + cess + transport;
+
+                body.innerHTML = `
+                    <div style="display: flex; flex-direction: column;">
+                        ${itemsHtml}
+                    </div>
+                    <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem;">
+                        <div style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                            <span>Produce Subtotal:</span>
+                            <span style="font-family: var(--font-ui);">₹${subtotal.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                            <span>Mandi Cess & Escrow (1%):</span>
+                            <span style="font-family: var(--font-ui);">₹${cess.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: var(--text-muted);">
+                            <span>Estimated Transport / Delivery:</span>
+                            <span style="font-family: var(--font-ui);">₹${transport.toLocaleString('en-IN')}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-top: 0.5rem; color: var(--text-main); border-top: 1px dashed var(--border); padding-top: 0.5rem;">
+                            <span>Total Payable:</span>
+                            <span style="font-family: var(--font-ui); color: var(--primary);">₹${grandTotal.toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('btn-checkout').style.display = 'inline-flex';
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeCartModal() {
+            document.getElementById('cart-modal').classList.remove('open');
+        }
+
+        function updateCartItemQty(id, delta) {
+            let cart = getCart();
+            let item = cart.find(c => c.id === id);
+            if (!item) return;
+
+            item.qty = (item.qty || 1) + delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            saveCart(cart);
+            openCartModal();
+        }
+
+        function removeCartItem(id) {
+            let cart = getCart().filter(c => c.id !== id);
+            saveCart(cart);
+            openCartModal();
+        }
+
+        function proceedToCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) return;
+
+            const profile = getBuyerProfile();
+            const buyerName = profile.name || 'Verified Agro Buyer';
+
+            let subtotal = 0;
+            const itemsList = cart.map(i => {
+                const total = i.price * (i.qty || 1);
+                subtotal += total;
+                return `${i.crop} (${i.qty} units)`;
+            }).join(', ');
+
+            const cess = Math.round(subtotal * 0.01);
+            const grandTotal = subtotal + cess + 850;
+
+            const newOrder = {
+                id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+                crop: cart.map(c => c.crop).join(' + '),
+                itemsDetail: cart,
+                farmer: cart[0].farmer || 'Mandi Producer Cluster',
+                location: cart[0].location || 'Mandi Yard',
+                buyerName: buyerName,
+                buyerHub: profile.address || 'Indore Wholesale Mandi, Madhya Pradesh',
+                buyerGstin: profile.gstin || '27AAACR5124A1Z9',
+                buyerPhone: profile.phone || '+91 98765 43210',
+                qty: cart.reduce((a,c) => a + (c.qty || 1), 0),
+                total: grandTotal,
+                date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+                status: 'Dispatched',
+                payment: 'Escrow Paid',
+                trackingStep: 'In Transit to Mandi Hub'
+            };
+
+            const existingOrders = getOrders();
+            existingOrders.unshift(newOrder);
+            saveOrders(existingOrders);
+
+            const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+            fetch(`${apiBase}/market/orders`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: newOrder.id, buyer_name: buyerName, items: cart, total: grandTotal, status: newOrder.payment || 'Escrow Paid' })
+            }).catch(err => console.warn('Backend buyer order sync skipped:', err));
+
+            // Empty cart
+            saveCart([]);
+            closeCartModal();
+
+            showToast('Order Placed Successfully!', `Order #${newOrder.id} confirmed and dispatched.`, 'success');
+            switchBuyerPanel('orders');
+        }
+
+        // ============================
+        // ORDERS TABLE RENDERING
+        // ============================
+        function renderBuyerOrders() {
+            const orders = getOrders();
+            const tbody = document.getElementById('orders-table-body');
+            const badge = document.getElementById('nav-badge-orders');
+            const topBadge = document.getElementById('top-nav-badge-orders');
+
+            if (orders.length > 0) {
+                if (badge) { badge.style.display = 'inline-block'; badge.textContent = orders.length; }
+                if (topBadge) { topBadge.style.display = 'inline-block'; topBadge.textContent = orders.length; }
+            } else {
+                if (badge) badge.style.display = 'none';
+                if (topBadge) topBadge.style.display = 'none';
+            }
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+                            <i class="ph ph-clipboard-text" style="font-size: 2rem; opacity: 0.5;"></i>
+                            <div style="font-weight: 700; margin-top: 0.5rem;">No Procurement Orders Recorded Yet</div>
+                            <div style="font-size: 0.8rem;">Browse the market produce catalog and submit an order.</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = orders.map(ord => {
+                const statusClass = (ord.status || 'placed').toLowerCase().replace(' ', '-');
+                return `
+                    <tr>
+                        <td><strong style="font-family: var(--font-ui); color: var(--text-main);">${ord.id}</strong></td>
+                        <td>
+                            <div style="font-weight: 600;">${ord.crop}</div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">${ord.trackingStep || 'Processing Order'}</span>
+                        </td>
+                        <td>
+                            <div>${ord.farmer}</div>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">${ord.location}</span>
+                        </td>
+                        <td>${ord.date}</td>
+                        <td style="font-family: var(--font-ui); font-weight: 600;">${ord.qty} lots</td>
+                        <td style="font-family: var(--font-ui); font-weight: 700; color: var(--primary);">₹${Number(ord.total).toLocaleString('en-IN')}</td>
+                        <td><span class="status-badge delivered">${ord.payment || 'Escrow Verified'}</span></td>
+                        <td><span class="status-badge ${statusClass}">${ord.status}</span></td>
+                        <td style="text-align: right;">
+                            <button class="btn btn-outline btn-sm" onclick="viewReceipt('${ord.id}')" title="View & Print Bill">
+                                <i class="ph ph-receipt"></i> Invoice
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============================
+        // INVOICE / RECEIPT GENERATOR
+        // ============================
+        function viewReceipt(orderId) {
+            const orders = getOrders();
+            const ord = orders.find(o => o.id === orderId);
+            if (!ord) return;
+
+            const modal = document.getElementById('invoice-modal');
+            const body = document.getElementById('invoice-modal-body');
+
+            body.innerHTML = `
+                <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; background: var(--surface);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.35rem;">
+                                <i class="ph-fill ph-plant"></i> AgriPulse Trade Bill
+                            </h2>
+                            <p style="font-size: 0.75rem; color: var(--text-muted);">Govt. APMC Affiliated Mandi Network • e-Nam Integrated</p>
+                        </div>
+                        <div style="text-align: right; font-family: var(--font-ui);">
+                            <div style="font-size: 1.1rem; font-weight: 700;">#${ord.id}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">${ord.date}</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.8rem; margin-bottom: 1rem;">
+                        <div>
+                            <strong style="color: var(--text-muted); text-transform: uppercase;">Billed To (Buyer):</strong>
+                            <div style="font-weight: 700; margin-top: 0.2rem;">${ord.buyerName || 'Verified Agro Enterprise'}</div>
+                            <div style="color: var(--text-muted);">GSTIN: 27AAACR5124A1Z9</div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--text-muted); text-transform: uppercase;">Origin Producer:</strong>
+                            <div style="font-weight: 700; margin-top: 0.2rem;">${ord.farmer}</div>
+                            <div style="color: var(--text-muted);">${ord.location}</div>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.75rem 0; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.85rem;">
+                            <span>${ord.crop} (Procured Lot)</span>
+                            <span style="font-family: var(--font-ui);">₹${Number(ord.total).toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+                        <span>Payment Status:</span>
+                        <strong style="color: var(--success);">${ord.payment || 'Escrow Settled'}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+                        <span>Gate Pass Tracking:</span>
+                        <span style="color: var(--text-main); font-weight: 600;">${ord.trackingStep || 'Approved for Transport'}</span>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('open');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoice-modal').classList.remove('open');
+        }
+
+        // ============================
+        // DIRECT CONTACT MODAL
+        // ============================
+        function openContactModal(listingId) {
+            const listings = getListings();
+            const item = listings.find(l => l.id === listingId);
+            if (!item) return;
+
+            const modal = document.getElementById('contact-modal');
+            const body = document.getElementById('contact-modal-body');
+
+            body.innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 1rem; text-align: center; padding: 0.5rem 0;">
+                    <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto;">
+                        <i class="ph-fill ph-user"></i>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.15rem; font-weight: 700;">${item.farmer}</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">${item.location}</p>
+                    </div>
+
+                    <div style="background: var(--surface-alt); border-radius: var(--radius-md); padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                            <span style="color: var(--text-muted);">Commodity:</span>
+                            <strong>${item.crop}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                            <span style="color: var(--text-muted);">Direct Contact:</span>
+                            <strong style="font-family: var(--font-ui); color: var(--primary);">+91 ${item.phone || '98765 43210'}</strong>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <a href="tel:${item.phone || '9876543210'}" class="btn btn-primary" style="flex: 1;">
+                            <i class="ph ph-phone-call"></i> Call Producer
+                        </a>
+                        <a href="https://wa.me/91${item.phone || '9876543210'}?text=Hello%20${encodeURIComponent(item.farmer)},%20I%20am%20interested%20in%20your%20${encodeURIComponent(item.crop)}%20lot%20on%20AgriPulse." target="_blank" class="btn btn-outline" style="flex: 1; border-color: var(--success); color: var(--success);">
+                            <i class="ph ph-whatsapp-logo"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('open');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.remove('open');
+        }
+
+        // ============================
+        // RFQ / BULK TENDER ACTIONS
+        // ============================
+        function submitRFQ(e) {
+            e.preventDefault();
+            const crop = document.getElementById('rfq-crop').value.trim();
+            const qty = document.getElementById('rfq-qty').value;
+            const unit = document.getElementById('rfq-unit').value;
+            const targetRate = document.getElementById('rfq-rate').value;
+            const date = document.getElementById('rfq-date').value;
+            const dest = document.getElementById('rfq-dest').value.trim();
+            const notes = document.getElementById('rfq-notes').value.trim();
+
+            const rfqs = getRFQs();
+            const newRfq = {
+                id: 'rfq-' + Math.floor(100 + Math.random() * 900),
+                crop,
+                qty: Number(qty),
+                unit,
+                targetRate: Number(targetRate),
+                date,
+                dest,
+                notes,
+                status: 'Active',
+                bids: 0,
+                timestamp: Date.now()
+            };
+
+            rfqs.unshift(newRfq);
+            saveRFQs(rfqs);
+            document.getElementById('rfq-form').reset();
+            showToast('RFQ Tender Created', `Demand for ${crop} is now broadcasted.`, 'success');
+
+            const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+            fetch(`${apiBase}/market/rfqs`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: newRfq.id, crop: newRfq.crop, qty: newRfq.qty, unit: newRfq.unit, targetRate: newRfq.targetRate, location: dest || 'Indore Mandi', status: 'Open' })
+            }).catch(err => console.warn('Backend RFQ sync skipped:', err));
+        }
+
+        function renderRFQs() {
+            const rfqs = getRFQs();
+            const container = document.getElementById('rfq-list-container');
+
+            if (rfqs.length === 0) {
+                container.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);text-align:center;padding:1.5rem;">No active RFQ tenders posted.</p>`;
+                return;
+            }
+
+            container.innerHTML = rfqs.map(r => `
+                <div style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; background: var(--bg-main);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.35rem;">
+                        <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);">${r.crop}</h4>
+                        <span class="status-badge placed">${r.status}</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                        <span><strong style="color:var(--text-main);">${r.qty} ${r.unit}</strong> required</span>
+                        <span>Target: <strong style="color:var(--primary); font-family:var(--font-ui);">₹${r.targetRate}/${r.unit}</strong></span>
+                        <span>Delivery: ${r.dest}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 0.4rem;">
+                        <span>${r.bids} Farmer Quotes Received</span>
+                        <button class="btn btn-outline btn-sm" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="showToast('Farmer Bids', '3 producers in Indore cluster have offered matching lots.', 'info')">Review Bids</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================
+        // MANDIS & STORAGE LOADER
+        // ============================
+        function loadMandis() {
+            let warehouses = JSON.parse(localStorage.getItem(LS_WAREHOUSES) || '[]');
+            if (warehouses.length === 0) {
+                warehouses = [
+                    { id: 'wh-1', name: 'Azadpur Mandi APMC', type: 'Market', distKm: 12, status: 'Open', phone: '+91 98101 23456', manager: 'Suresh Kumar' },
+                    { id: 'wh-2', name: 'Vashi Agricultural Terminal', type: 'Market', distKm: 18, status: 'Open', phone: '+91 98202 34567', manager: 'Rajesh Patil' },
+                    { id: 'wh-3', name: 'Kisan Cold Storage & Logistics', type: 'Cold Storage', distKm: 6, status: 'Open', phone: '+91 98303 45678', manager: 'Anil Sharma' }
+                ];
+                localStorage.setItem(LS_WAREHOUSES, JSON.stringify(warehouses));
+            }
+
+            const container = document.getElementById('mandis-container');
+            container.innerHTML = warehouses.map(w => `
+                <div class="product-card">
+                    <div style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <h3 style="font-size: 1.05rem; font-weight: 700;">${w.name}</h3>
+                            <span class="status-badge delivered">${w.status || 'Active'}</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.3rem;">
+                            <div><i class="ph ph-buildings"></i> Facility Type: <strong>${w.type}</strong></div>
+                            <div><i class="ph ph-navigation-arrow"></i> Distance: <strong>${w.distKm || 10} km from city center</strong></div>
+                            <div><i class="ph ph-user"></i> Supervisor: ${w.manager || 'Mandi Desk'}</div>
+                            <div><i class="ph ph-phone"></i> Inquiries: ${w.phone || '+91 98000 00000'}</div>
+                        </div>
+                        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); display: flex; gap: 0.5rem;">
+                            <a href="tel:${w.phone}" class="btn btn-outline btn-sm" style="flex:1;"><i class="ph ph-phone"></i> Call Mandi</a>
+                            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="showToast('Gate Booking Requested', 'Facility supervisor notified of incoming transport.', 'success')">Gate Pass</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================
+        // TOAST NOTIFICATIONS
+        // ============================
+        function showToast(title, msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const icons = {
+                success: 'ph-fill ph-check-circle',
+                info: 'ph-fill ph-info',
+                error: 'ph-fill ph-warning-circle'
+            };
+            const colors = {
+                success: 'var(--success)',
+                info: 'var(--info)',
+                error: 'var(--danger)'
+            };
+
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.innerHTML = `
+                <i class="${icons[type] || icons.success}" style="color:${colors[type] || colors.success};font-size:1.2rem;"></i>
+                <div>
+                    <div>${title}</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">${msg}</div>
+                </div>
+            `;
+
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                el.style.transition = 'all 0.25s ease';
+                setTimeout(() => el.remove(), 250);
+            }, 3200);
+        }
+
+        // ============================
+        // BUYER BUSINESS PROFILE MANAGEMENT
+        // ============================
+        const LS_BUYER_PROFILE = 'agripulse_buyer_profile';
+
+        const DEFAULT_BUYER_PROFILE = {
+            name: 'Verified Agro Buyer',
+            email: 'buyer@agripulse.com',
+            phone: '+91 98765 43210',
+            tier: 'Tier 1 Verified Wholesaler',
+            gstin: '27AAACR5124A1Z9',
+            fssai: '11521018000412',
+            address: 'Indore Wholesale Mandi, Madhya Pradesh',
+            bank: 'HDFC Bank (Mandi Escrow Linked)'
+        };
+
+        function getBuyerProfile() {
+            try {
+                const stored = localStorage.getItem(LS_BUYER_PROFILE);
+                if (stored) return JSON.parse(stored);
+
+                const user = JSON.parse(localStorage.getItem(LS_USER) || '{}');
+                return {
+                    name: user.name || DEFAULT_BUYER_PROFILE.name,
+                    email: user.email || DEFAULT_BUYER_PROFILE.email,
+                    phone: user.phone || DEFAULT_BUYER_PROFILE.phone,
+                    tier: user.tier || DEFAULT_BUYER_PROFILE.tier,
+                    gstin: user.gstin || DEFAULT_BUYER_PROFILE.gstin,
+                    fssai: user.fssai || DEFAULT_BUYER_PROFILE.fssai,
+                    address: user.address || DEFAULT_BUYER_PROFILE.address,
+                    bank: user.bank || DEFAULT_BUYER_PROFILE.bank
+                };
+            } catch (e) {
+                return DEFAULT_BUYER_PROFILE;
+            }
+        }
+
+        function renderBuyerProfile() {
+            const profile = getBuyerProfile();
+
+            const bizName = document.getElementById('profile-biz-name');
+            if (bizName) bizName.textContent = profile.name || 'Verified Agro Buyer';
+
+            const email = document.getElementById('profile-email');
+            if (email) email.textContent = profile.email || 'buyer@agripulse.com';
+
+            const phone = document.getElementById('profile-phone');
+            if (phone) phone.textContent = profile.phone || '+91 98765 43210';
+
+            const tier = document.getElementById('profile-tier');
+            if (tier) tier.textContent = profile.tier || 'Tier 1 Verified Wholesaler';
+
+            const gstin = document.getElementById('profile-gstin');
+            if (gstin) gstin.textContent = profile.gstin || '27AAACR5124A1Z9';
+
+            const fssai = document.getElementById('profile-fssai');
+            if (fssai) fssai.textContent = profile.fssai || '11521018000412';
+
+            const addr = document.getElementById('profile-address');
+            if (addr) addr.textContent = profile.address || 'Indore Wholesale Mandi, Madhya Pradesh';
+
+            const bank = document.getElementById('profile-bank');
+            if (bank) bank.textContent = profile.bank || 'HDFC Bank (Mandi Escrow Linked)';
+
+            // Topbar header identity sync
+            const topUserName = document.getElementById('top-user-name');
+            if (topUserName) topUserName.textContent = profile.name || 'Verified Buyer';
+
+            const topAvatar = document.getElementById('top-user-avatar');
+            if (topAvatar) topAvatar.textContent = (profile.name || 'V').charAt(0).toUpperCase();
+
+            // Topbar user dropdown identity sync
+            const dropName = document.getElementById('dropdown-user-name');
+            if (dropName) dropName.textContent = profile.name || 'Verified Agro Buyer';
+
+            const dropEmail = document.getElementById('dropdown-user-email');
+            if (dropEmail) dropEmail.textContent = profile.email || 'buyer@agripulse.com';
+
+            const dropTier = document.getElementById('dropdown-user-tier');
+            if (dropTier) dropTier.textContent = profile.tier || 'Tier 1 Verified Wholesaler';
+        }
+
+        function openEditProfileModal() {
+            const profile = getBuyerProfile();
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val;
+            };
+
+            setVal('edit-biz-name', profile.name || '');
+            setVal('edit-biz-type', profile.tier || 'Tier 1 Verified Wholesaler');
+            setVal('edit-biz-email', profile.email || '');
+            setVal('edit-biz-phone', profile.phone || '');
+            setVal('edit-biz-gstin', profile.gstin || '');
+            setVal('edit-biz-fssai', profile.fssai || '');
+            setVal('edit-biz-hub', profile.address || '');
+            setVal('edit-biz-bank', profile.bank || '');
+
+            const modal = document.getElementById('edit-profile-modal');
+            if (modal) {
+                modal.classList.add('open');
+                modal.classList.add('active');
+            }
+        }
+
+        function closeEditProfileModal() {
+            const modal = document.getElementById('edit-profile-modal');
+            if (modal) {
+                modal.classList.remove('open');
+                modal.classList.remove('active');
+            }
+        }
+
+        function fillSampleBuyerProfile() {
+            document.getElementById('edit-biz-name').value = 'Kisan Mandi Traders Pvt Ltd';
+            document.getElementById('edit-biz-type').value = 'Food Processing Industry';
+            document.getElementById('edit-biz-email').value = 'procurement@kisanmandi.in';
+            document.getElementById('edit-biz-phone').value = '+91 94250 88910';
+            document.getElementById('edit-biz-gstin').value = '23AABCK8901D1Z4';
+            document.getElementById('edit-biz-fssai').value = '10018022007890';
+            document.getElementById('edit-biz-hub').value = 'Ujjain Grain Mandi & Logistics Terminal, MP';
+            document.getElementById('edit-biz-bank').value = 'State Bank of India (A/C: ****8812, Mandi Escrow Linked)';
+            showToast('Sample Loaded', 'Demo business credentials populated into form.', 'info');
+        }
+
+        function saveBuyerProfile() {
+            const name = document.getElementById('edit-biz-name').value.trim();
+            const tier = document.getElementById('edit-biz-type').value;
+            const email = document.getElementById('edit-biz-email').value.trim();
+            const phone = document.getElementById('edit-biz-phone').value.trim();
+            const gstin = document.getElementById('edit-biz-gstin').value.trim();
+            const fssai = document.getElementById('edit-biz-fssai').value.trim();
+            const address = document.getElementById('edit-biz-hub').value.trim();
+            const bank = document.getElementById('edit-biz-bank').value.trim();
+
+            if (!name) {
+                showToast('Validation Error', 'Company or Buyer Name is required.', 'error');
+                return;
+            }
+            if (!email) {
+                showToast('Validation Error', 'Official email address is required.', 'error');
+                return;
+            }
+
+            const updatedProfile = {
+                name,
+                tier,
+                email,
+                phone: phone || '+91 98765 43210',
+                gstin: gstin || '27AAACR5124A1Z9',
+                fssai: fssai || '11521018000412',
+                address: address || 'Indore Wholesale Mandi, Madhya Pradesh',
+                bank: bank || 'HDFC Bank (Mandi Escrow Linked)'
+            };
+
+            localStorage.setItem(LS_BUYER_PROFILE, JSON.stringify(updatedProfile));
+
+            // Sync with agripulse_user session
+            try {
+                const currentUser = JSON.parse(localStorage.getItem(LS_USER) || '{}');
+                currentUser.name = name;
+                currentUser.email = email;
+                currentUser.phone = updatedProfile.phone;
+                currentUser.address = updatedProfile.address;
+                currentUser.role = 'buyer';
+                localStorage.setItem(LS_USER, JSON.stringify(currentUser));
+            } catch (e) {}
+
+            renderBuyerProfile();
+            closeEditProfileModal();
+            showToast('Profile Updated', 'Buyer business details & credentials have been saved successfully.', 'success');
+        }
+
+        // ============================
+        // SESSION & AUTH
+        // ============================
+        function initSession() {
+            const savedTheme = localStorage.getItem('agripulse_theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                document.getElementById('theme-icon').className = savedTheme === 'light' ? 'ph ph-moon' : 'ph ph-sun';
+            }
+
+            // Load buyer profile credentials
+            renderBuyerProfile();
+        }
+
+        function logoutBuyer() {
+            localStorage.removeItem('agripulse_token');
+            localStorage.removeItem('agripulse_user');
+            window.location.replace('market-login.html');
+        }
+
+        function _getBrowserCoords() {
+            return new Promise((resolve) => {
+                if (!navigator.geolocation) return resolve(null);
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+                    () => resolve(null),
+                    { enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 }
+                );
+            });
+        }
+
+        function _mapBackendListing(item, apiBase) {
+            const locText = item.location || 'Verified Farm';
+            const distSuffix = (item.distance_km !== null && item.distance_km !== undefined) ? ` (${item.distance_km} km)` : '';
+            const photo = item.photo_url
+                ? (item.photo_url.startsWith('http') ? item.photo_url : `${apiBase}${item.photo_url}`)
+                : 'farming_wheat_harvest.png';
+            return {
+                id: String(item.id),
+                crop: item.crop_name,
+                variety: item.variety || '',
+                price: item.price_per_unit,
+                qty: item.quantity,
+                unit: item.unit || 'Quintal',
+                location: `${locText}${distSuffix}`,
+                latitude: item.latitude,
+                longitude: item.longitude,
+                distance_km: item.distance_km,
+                farmer: item.farmer_name || 'Verified Farmer',
+                phone: item.contact_phone || '',
+                image: photo,
+                status: item.status === 'available' ? 'active' : (item.status || 'active'),
+                verified: !!item.is_verified_cultivation,
+                delivery: item.delivery_options || 'Farm Pickup / Local Delivery'
+            };
+        }
+
+        async function syncBuyerFromBackend() {
+            const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+            try {
+                const coords = await _getBrowserCoords();
+                const qs = coords ? `?lat=${coords.lat}&lon=${coords.lon}` : '';
+                const lRes = await fetch(`${apiBase}/marketplace/listings${qs}`);
+                if (lRes.ok) {
+                    const rawListings = await lRes.json();
+                    if (Array.isArray(rawListings) && rawListings.length > 0) {
+                        const mapped = rawListings.map(item => _mapBackendListing(item, apiBase));
+                        saveListings(mapped);
+                        loadListings();
+                    }
+                }
+            } catch (err) {
+                console.warn('Buyer backend offline, using localStorage:', err);
+            }
+        }
+
+        // ============================
+        // INITIALIZATION ON DOM READY
+        // ============================
+        document.addEventListener('DOMContentLoaded', () => {
+            initSession();
+            updateCartCounter();
+            loadListings();
+            renderBuyerOrders();
+            renderRFQs();
+            syncBuyerFromBackend();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <script src="theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPulse | Unified Portal Access</title>
+    <meta name="description" content="Secure portal access for AgriPulse Smart Farming Ecosystem. Select Farmer, Buyer, or Admin tabs for customized tools.">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700;1,9..144,900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        :root {
+            /* General Variables */
+            --bg-main: hsl(140, 20%, 97%);
+            --surface: hsla(0, 0%, 100%, 0.88);
+            --surface-hover: hsl(140, 10%, 96%);
+            --input-bg: hsla(220, 20%, 98%, 0.95);
+            --input-border: hsla(220, 20%, 30%, 0.16);
+            --segment-bg: hsla(220, 10%, 15%, 0.05);
+            --text-main: hsl(220, 30%, 15%);
+            --text-muted: hsl(215, 18%, 45%);
+            --border: hsla(150, 20%, 40%, 0.15);
+            --danger: hsl(348, 83%, 47%);
+            --danger-bg: hsla(348, 83%, 47%, 0.08);
+            --danger-border: hsla(348, 83%, 47%, 0.25);
+            --danger-text: hsl(348, 83%, 42%);
+            --success-bg: hsla(150, 78%, 40%, 0.08);
+            --success-border: hsla(150, 78%, 40%, 0.25);
+            --success-text: hsl(150, 78%, 30%);
+            --font-heading: 'Fraunces', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-ui: 'Space Grotesk', sans-serif;
+            --radius-sm: 0.375rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-2xl: 2rem;
+            --radius-full: 9999px;
+            --shadow-card: 0 10px 40px hsla(220, 20%, 20%, 0.06);
+            --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: hsl(220, 25%, 10%);
+            --surface: hsla(220, 25%, 14%, 0.9);
+            --surface-hover: hsl(220, 25%, 20%);
+            --input-bg: hsla(220, 25%, 9%, 0.85);
+            --input-border: hsla(210, 30%, 75%, 0.18);
+            --segment-bg: hsla(220, 25%, 6%, 0.5);
+            --text-main: hsl(210, 40%, 98%);
+            --text-muted: hsl(215, 20%, 76%);
+            --border: hsla(210, 30%, 80%, 0.14);
+            --shadow-card: 0 15px 50px rgba(0, 0, 0, 0.4);
+            --danger-bg: hsla(348, 83%, 47%, 0.15);
+            --danger-border: hsla(348, 83%, 47%, 0.35);
+            --danger-text: hsl(348, 90%, 72%);
+            --success-bg: hsla(150, 78%, 40%, 0.15);
+            --success-border: hsla(150, 78%, 40%, 0.35);
+            --success-text: hsl(150, 78%, 68%);
+        }
+
+        /* ===== TEXT TRANSITION STYLES ===== */
+        .animate-text {
+            transition: opacity 0.22s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            will-change: opacity, transform;
+        }
+        
+        .text-fade-out {
+            opacity: 0 !important;
+            transform: translateY(8px);
+        }
+
+        /* ===== ROLE SPECIFIC ACCENTS (SMOOTH THEME SWAP) ===== */
+        .theme-farmer {
+            --primary: hsl(150, 78%, 38%);
+            --primary-hover: hsl(150, 78%, 32%);
+            --primary-glow: hsla(150, 78%, 40%, 0.15);
+            --primary-light: hsl(150, 78%, 45%);
+            --accent-gradient: linear-gradient(135deg, var(--primary) 0%, hsl(120, 70%, 35%) 100%);
+            --bg-glow: 
+                radial-gradient(ellipse 600px 600px at 15% 20%, hsla(150, 78%, 50%, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 85% 75%, hsla(120, 60%, 50%, 0.08) 0%, transparent 70%);
+        }
+
+        .theme-buyer {
+            --primary: hsl(210, 90%, 48%);
+            --primary-hover: hsl(210, 90%, 40%);
+            --primary-glow: hsla(210, 90%, 55%, 0.15);
+            --primary-light: hsl(210, 90%, 55%);
+            --accent-gradient: linear-gradient(135deg, var(--primary) 0%, hsl(230, 80%, 40%) 100%);
+            --bg-glow: 
+                radial-gradient(ellipse 600px 600px at 15% 20%, hsla(210, 90%, 55%, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 85% 75%, hsla(230, 80%, 50%, 0.08) 0%, transparent 70%);
+        }
+
+        .theme-admin {
+            --primary: hsl(35, 92%, 50%);
+            --primary-hover: hsl(35, 92%, 44%);
+            --primary-glow: hsla(35, 92%, 55%, 0.15);
+            --primary-light: hsl(35, 92%, 58%);
+            --accent-gradient: linear-gradient(135deg, var(--primary) 0%, hsl(20, 90%, 45%) 100%);
+            --bg-glow: 
+                radial-gradient(ellipse 600px 600px at 15% 20%, hsla(35, 92%, 60%, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 500px at 85% 75%, hsla(45, 90%, 50%, 0.08) 0%, transparent 70%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow: hidden;
+            transition: background-color var(--transition);
+        }
+
+        /* ===== ANIMATED BACKGROUNDS ===== */
+        .bg-canvas {
+            position: fixed; inset: 0; z-index: 0; overflow: hidden;
+            background: var(--bg-glow);
+            transition: background var(--transition);
+        }
+        
+        .bg-grid {
+            position: fixed; inset: 0; z-index: 0;
+            background-image: 
+                linear-gradient(hsla(220, 20%, 40%, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, hsla(220, 20%, 40%, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* Orbs for dynamic blur glow */
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(90px); opacity: 0.65;
+            transition: background var(--transition), transform 10s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 320px; height: 320px; top: 10%; right: 15%; background: var(--primary-glow); }
+        .orb-2 { width: 260px; height: 260px; bottom: 20%; left: 10%; background: var(--primary-glow); }
+
+        /* Floating dynamic icons */
+        .floating-element {
+            position: absolute; z-index: 0;
+            font-size: 1.6rem; opacity: 0;
+            color: var(--primary);
+            animation: elementFloat linear infinite;
+            transition: color var(--transition);
+        }
+        @keyframes elementFloat {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== BACK TO HOME BUTTON ===== */
+        .back-btn {
+            position: fixed; top: 1.75rem; left: 2.25rem; z-index: 100;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.55rem 1.15rem; border-radius: var(--radius-full);
+            background: var(--surface); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border); color: var(--text-muted);
+            font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600;
+            text-decoration: none; transition: all var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        .back-btn i {
+            font-size: 1rem;
+            transition: transform 0.25s ease;
+        }
+        .back-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            transform: translateY(-1px);
+        }
+        .back-btn:hover i {
+            transform: translateX(-3px);
+        }
+
+        /* ===== SPLIT LAYOUT WRAPPER ===== */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Left Branding Panel */
+        .brand-panel {
+            padding: 3.5rem 3.5rem 3.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            background: transparent;
+        }
+
+        .brand-content {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 1.75rem;
+            letter-spacing: -0.03em;
+        }
+        .brand-logo i {
+            font-size: 2.25rem;
+            color: var(--primary);
+            transition: color var(--transition);
+        }
+        .brand-logo span {
+            color: var(--primary);
+            transition: color var(--transition);
+        }
+
+        .brand-title {
+            font-family: var(--font-heading);
+            font-size: 2.75rem;
+            line-height: 1.18;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.15rem;
+            letter-spacing: -0.025em;
+        }
+        .brand-title span {
+            color: var(--primary);
+            transition: color var(--transition);
+        }
+
+        .brand-desc {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin-bottom: 2.25rem;
+        }
+
+        /* Features stack */
+        .features-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            width: 100%;
+        }
+
+        .feature-row {
+            display: flex;
+            gap: 1.15rem;
+            align-items: center;
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-lg);
+            background: hsla(220, 20%, 15%, 0.03);
+            border: 1px solid transparent;
+            transition: all 0.35s ease;
+        }
+        [data-theme="dark"] .feature-row {
+            background: hsla(220, 25%, 16%, 0.4);
+        }
+        .feature-row:hover, .feature-row:not(.inactive) {
+            background: var(--surface);
+            border-color: var(--border);
+            box-shadow: 0 4px 20px hsla(220, 20%, 10%, 0.06);
+            transform: translateX(4px);
+        }
+        .feature-row.inactive {
+            opacity: 0.45;
+            transform: none;
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        .feature-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--primary-glow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background var(--transition), border var(--transition);
+        }
+        .feature-icon-box i {
+            font-size: 1.4rem;
+            color: var(--primary);
+            transition: color var(--transition);
+        }
+
+        .feature-texts h4 {
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+        .feature-texts p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Right Form Panel */
+        .login-panel {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2.5rem 2.5rem 2.5rem 3.5rem;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .login-card {
+            width: 440px;
+            max-width: 100%;
+            flex-shrink: 0;
+            background: var(--surface);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-2xl);
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: var(--shadow-card);
+            animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: background var(--transition), border var(--transition), box-shadow var(--transition);
+        }
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .login-card::before {
+            content: ''; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px;
+            border-radius: var(--radius-2xl);
+            background: linear-gradient(135deg, var(--primary-glow), transparent 50%, var(--primary-glow));
+            z-index: -1; transition: opacity 0.5s ease; opacity: 0.5;
+        }
+
+        /* Card Header */
+        .login-header {
+            text-align: center; margin-bottom: 1.5rem;
+        }
+        .security-badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.4rem 0.9rem; border-radius: var(--radius-full);
+            background: var(--primary-glow);
+            border: 1px solid hsla(0,0%,0%,0.04);
+            color: var(--primary); font-size: 0.75rem; font-weight: 600;
+            font-family: var(--font-ui); text-transform: uppercase;
+            letter-spacing: 0.05em; margin-bottom: 1rem;
+            transition: all var(--transition);
+        }
+        .login-header h1 {
+            font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700;
+            margin-bottom: 0.5rem; letter-spacing: -0.02em;
+        }
+        .login-header h1 span {
+            color: var(--primary);
+            transition: color var(--transition);
+        }
+        .login-header p {
+            color: var(--text-muted); font-size: 0.88rem; line-height: 1.5;
+        }
+
+        /* ===== SEGMENT PORTAL SWITCHER ===== */
+        .segment-container {
+            display: flex;
+            background: var(--segment-bg);
+            padding: 0.3rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+            position: relative;
+            border: 1px solid var(--border);
+            transition: background var(--transition), border var(--transition);
+        }
+        .segment-btn {
+            flex: 1;
+            padding: 0.6rem 0.5rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .segment-btn i { font-size: 1rem; }
+        .segment-btn.active {
+            color: #ffffff;
+            background: var(--primary);
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+
+        /* Form inputs styling */
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            opacity: 0.92;
+            margin-bottom: 0.45rem;
+            font-family: var(--font-ui);
+            letter-spacing: 0.02em;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            transition: color var(--transition), transform var(--transition);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.85rem;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            border-radius: var(--radius-lg);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            outline: none;
+        }
+        .form-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.65;
+        }
+        .form-input:hover:not(:focus) {
+            border-color: hsla(210, 30%, 60%, 0.35);
+            background: var(--surface);
+        }
+        .form-input:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3.5px var(--primary-glow), 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .input-wrapper:focus-within i.input-icon {
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            cursor: pointer;
+            padding: 0.35rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition), background var(--transition);
+            z-index: 2;
+        }
+        .password-toggle:hover {
+            color: var(--primary);
+            background: var(--primary-glow);
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.3rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            cursor: pointer;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            user-select: none;
+            transition: color var(--transition);
+        }
+        .remember-me:hover {
+            color: var(--text-main);
+        }
+        .remember-me input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 17px;
+            height: 17px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--input-border);
+            background: var(--input-bg);
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+        }
+        .remember-me input[type="checkbox"]:hover {
+            border-color: var(--primary);
+        }
+        .remember-me input[type="checkbox"]:checked {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px var(--primary-glow);
+        }
+        .remember-me input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #fff;
+            font-weight: 700;
+        }
+        .forgot-link {
+            font-size: 0.86rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition);
+        }
+        .forgot-link:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        /* Submit button */
+        .btn-login {
+            width: 100%; padding: 0.9rem;
+            background: var(--accent-gradient);
+            color: #fff; border: none; border-radius: var(--radius-lg);
+            font-family: var(--font-ui); font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; position: relative; overflow: hidden;
+            transition: all var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+            letter-spacing: 0.02em;
+        }
+        .btn-login::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.15));
+            opacity: 0; transition: opacity var(--transition);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--primary-glow);
+        }
+        .btn-login:hover::before { opacity: 1; }
+        .btn-login:active { transform: translateY(0); }
+
+        .btn-login.loading { pointer-events: none; opacity: 0.85; }
+        .btn-login.loading .btn-text { opacity: 0; }
+        .btn-login.loading .spinner { display: block; }
+        .spinner {
+            display: none; width: 20px; height: 20px;
+            border: 2.5px solid rgba(255,255,255,0.3);
+            border-top-color: #fff; border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            position: absolute;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .signup-link-section {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: 0.88rem;
+        }
+        .signup-link-section p {
+            color: var(--text-muted);
+        }
+        .signup-link-section a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 0.3rem;
+            transition: color var(--transition);
+        }
+        .signup-link-section a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        /* ===== ONE-CLICK DEMO PILL ===== */
+        .demo-pill-card {
+            margin-top: 1.25rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-lg);
+            background: var(--segment-bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            user-select: none;
+            overflow: hidden;
+        }
+        .demo-pill-card:hover {
+            border-color: var(--primary);
+            background: var(--primary-glow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+        .demo-pill-card:active {
+            transform: translateY(0);
+        }
+        .demo-pill-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: var(--font-ui);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+            transition: color var(--transition);
+        }
+        .demo-pill-credentials {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .demo-pill-credentials span {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .demo-filled-toast {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: var(--font-ui);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            transform: scale(0.95);
+        }
+        .demo-filled-toast.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== ALERTS & SHAKES ===== */
+        .status-msg {
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.86rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            animation: msgSlide 0.3s ease;
+        }
+        @keyframes msgSlide { from { opacity: 0; transform: translateY(-8px); } }
+        .status-msg.error {
+            display: flex;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+        }
+        .status-msg.success {
+            display: flex;
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 1024px) {
+            body {
+                overflow-y: auto;
+            }
+            .split-container {
+                grid-template-columns: 1fr;
+                height: auto;
+                min-height: 100vh;
+                overflow: visible;
+            }
+            .brand-panel {
+                display: none !important; /* Hide left column on tablets and mobiles */
+            }
+            .login-panel {
+                padding: 1.5rem;
+                overflow-y: visible;
+                height: auto;
+            }
+        }
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+            .back-btn {
+                top: 1rem; left: 1rem;
+            }
+        }
+
+        /* ===== NEUMORPHISM / SOFT UI OVERRIDES ===== */
+        :root {
+            --bg-main: #e8edf5;
+            --surface: #e8edf5;
+            --surface-hover: #f0f4fb;
+            --input-bg: #e8edf5;
+            --segment-bg: #e8edf5;
+            --border: rgba(255, 255, 255, 0.7);
+            --nm-shadow-dark: rgba(160, 175, 195, 0.38);
+            --nm-shadow-light: rgba(255, 255, 255, 0.65);
+            --nm-raised: 6px 6px 14px var(--nm-shadow-dark), -5px -5px 12px var(--nm-shadow-light);
+            --nm-subtle: 3px 3px 7px var(--nm-shadow-dark), -2px -2px 6px var(--nm-shadow-light);
+            --nm-inset: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
+        }
+        [data-theme="dark"] {
+            --bg-main: #181d26;
+            --surface: #181d26;
+            --surface-hover: #1e2430;
+            --input-bg: #181d26;
+            --segment-bg: #181d26;
+            --border: rgba(255, 255, 255, 0.07);
+            --nm-shadow-dark: rgba(9, 12, 17, 0.7);
+            --nm-shadow-light: rgba(36, 45, 60, 0.35);
+        }
+        body {
+            background: var(--bg-main) !important;
+        }
+        .login-card {
+            background: var(--surface) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: 1px solid var(--border) !important;
+            box-shadow: var(--nm-raised) !important;
+        }
+        .segment-container {
+            background: var(--segment-bg) !important;
+            box-shadow: var(--nm-inset) !important;
+            border: 1px solid var(--border) !important;
+        }
+        .segment-btn.active {
+            background: var(--surface) !important;
+            box-shadow: var(--nm-subtle) !important;
+        }
+        .form-input {
+            background: var(--input-bg) !important;
+            box-shadow: var(--nm-inset) !important;
+        }
+        .form-input:focus {
+            box-shadow: var(--nm-inset), 0 0 0 2px hsla(150, 78%, 40%, 0.2) !important;
+        }
+        .back-btn {
+            background: var(--surface) !important;
+            box-shadow: var(--nm-subtle) !important;
+            border: 1px solid var(--border) !important;
+        }
+        .back-btn:active {
+            box-shadow: var(--nm-inset) !important;
+        }
+    </style>
+</head>
+<body class="theme-farmer">
+
+    <!-- Dynamic Animated Background Canvas -->
+    <div class="bg-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div id="floating-elements-container"></div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation Back Button -->
+    <a href="index.html" class="back-btn">
+        <i class="ph ph-arrow-left"></i> Back to Home
+    </a>
+
+    <!-- Unified Split Container -->
+    <div class="split-container">
+        
+        <!-- Left Panel: Branding and Feature Strengths -->
+        <div class="brand-panel">
+            <div class="brand-content">
+                <div class="brand-logo animate-text" id="logo-branding">
+                    <i class="ph-fill ph-plant"></i> <span>Agri<span>Pulse</span></span>
+                </div>
+                
+                <h1 class="brand-title animate-text" id="title-branding">
+                    Cultivating smart <br>farming <span>innovation</span>.
+                </h1>
+                
+                <p class="brand-desc animate-text" id="desc-branding">
+                    A digital ecosystem bridging the agricultural lifecycle. Unlock data insights, verify lands via satellite mapping, trade with zero commission, and secure harvest insurance.
+                </p>
+                
+                <!-- Dynamic Interactive Feature Rows -->
+                <div class="features-stack">
+                    <div class="feature-row" id="row-farmer">
+                        <div class="feature-icon-box">
+                            <i class="ph-fill ph-leaf"></i>
+                        </div>
+                        <div class="feature-texts">
+                            <h4>AI Farming Diagnostics</h4>
+                            <p>Get soil-chemical crop compatibility matrix and real-time foliage disease scans.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-row inactive" id="row-buyer">
+                        <div class="feature-icon-box">
+                            <i class="ph-fill ph-storefront"></i>
+                        </div>
+                        <div class="feature-texts">
+                            <h4>Direct Yield Trading</h4>
+                            <p>Buy fresh crops straight from verified farm plots, skipping traditional middle agents.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-row inactive" id="row-admin">
+                        <div class="feature-icon-box">
+                            <i class="ph-fill ph-shield-check"></i>
+                        </div>
+                        <div class="feature-texts">
+                            <h4>GPS Plot Verifications</h4>
+                            <p>Cross-validate registered lands against physical property records using satellite geofencing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Unified Credentials Form -->
+        <div class="login-panel">
+            <div class="login-card" id="login-card">
+
+                <!-- Portal Header -->
+                <div class="login-header">
+                    <div class="security-badge animate-text" id="badge-title">
+                        <i class="ph-fill ph-plant"></i> Farmer Access
+                    </div>
+                    <h1 id="header-title" class="animate-text">Farmer <span>Portal</span></h1>
+                    <p id="header-subtitle" class="animate-text">Sign in to access AI crop recommendations, disease detection, marketplace, and more.</p>
+                </div>
+
+                <!-- Tab Segment Portal Switches -->
+                <div class="segment-container">
+                    <button class="segment-btn active" onclick="switchPortal('farmer')" id="tab-farmer">
+                        <i class="ph ph-plant"></i> Farmer
+                    </button>
+                    <button class="segment-btn" onclick="switchPortal('buyer')" id="tab-buyer">
+                        <i class="ph ph-shopping-bag"></i> Buyer
+                    </button>
+                    <button class="segment-btn" onclick="switchPortal('admin')" id="tab-admin">
+                        <i class="ph ph-shield-check"></i> Admin
+                    </button>
+                </div>
+
+                <!-- Status indicator notices -->
+                <div class="status-msg" id="status-msg">
+                    <i class="ph-fill ph-warning-circle"></i>
+                    <span id="status-text">Invalid credentials</span>
+                </div>
+
+                <!-- Credential Submit Form -->
+                <form id="unified-login-form" onsubmit="handleLogin(event)">
+                    
+                    <!-- Username text field -->
+                    <div class="form-group">
+                        <label for="login-username" id="label-username" class="animate-text">Aadhaar or Mobile Number</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-identification-card input-icon animate-text" id="icon-username"></i>
+                            <input 
+                                type="text" 
+                                id="login-username" 
+                                class="form-input" 
+                                placeholder="Enter 12-digit Aadhaar or 10-digit mobile"
+                                autocomplete="username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Password field -->
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-lock input-icon"></i>
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                class="form-input" 
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword()" id="pwd-toggle">
+                                <i class="ph ph-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Layout Options -->
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember-me"> Remember me
+                        </label>
+                        <a href="farmer-forgot.html" class="forgot-link" id="link-forgot">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit action button -->
+                    <button type="submit" class="btn-login" id="btn-login">
+                        <div class="spinner"></div>
+                        <span class="btn-text animate-text" id="btn-text-label">
+                            <i class="ph ph-sign-in"></i> Sign In to Portal
+                        </span>
+                    </button>
+                </form>
+
+                <!-- Portal registration link -->
+                <div class="signup-link-section animate-text" id="signup-section">
+                    <p>New farmer? <a href="farmer-register.html" id="link-signup">Create an account</a></p>
+                </div>
+
+                <!-- One-click Demo Credentials Pill -->
+                <div class="demo-pill-card animate-text" id="demo-pill" onclick="fillDemoCredentials()" title="Click to auto-fill credentials">
+                    <div class="demo-filled-toast" id="demo-toast">
+                        <i class="ph-bold ph-check"></i> Credentials Auto-Filled!
+                    </div>
+                    <div class="demo-pill-header">
+                        <i class="ph-fill ph-lightning"></i> Auto-fill Demo Account
+                    </div>
+                    <div class="demo-pill-credentials" id="demo-info">
+                        Aadhaar: <span>9999 9999 9999</span> &bull; Pass: <span>farmer123</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        let currentRole = 'farmer';
+
+        // ===== THEME CONFIG SETS FOR SWITCHES =====
+        const portals = {
+            farmer: {
+                theme: 'theme-farmer',
+                badgeText: '<i class="ph-fill ph-plant"></i> Farmer Access',
+                headerSpan: 'Portal',
+                subtitle: 'Sign in to access AI crop recommendations, disease detection, marketplace, and more.',
+                userLabel: 'Aadhaar or Mobile Number',
+                userPlaceholder: 'Enter 12-digit Aadhaar or 10-digit mobile',
+                userIcon: 'ph ph-identification-card',
+                btnLabel: '<i class="ph ph-sign-in"></i> Sign In to Portal',
+                forgotLink: 'farmer-forgot.html',
+                signupText: 'New farmer? <a href="farmer-register.html">Create an account</a>',
+                demoUser: '999999999999',
+                demoPass: 'farmer123',
+                demoInfo: 'Aadhaar: <span>9999 9999 9999</span> &bull; Pass: <span>farmer123</span>',
+                bgIcon: 'ph-fill ph-leaf',
+                logoIconClass: 'ph-fill ph-plant',
+                brandTitle: 'Cultivating smart <br>farming <span>innovation</span>.',
+                brandDesc: 'A digital ecosystem bridging the agricultural lifecycle. Unlock data insights, verify lands via satellite mapping, trade with zero commission, and secure harvest insurance.'
+            },
+            buyer: {
+                theme: 'theme-buyer',
+                badgeText: '<i class="ph-fill ph-shopping-bag"></i> Buyer Marketplace',
+                headerSpan: 'Marketplace',
+                subtitle: 'Sign in with your mobile number to browse fresh crop yields, follow farmers, and buy produce directly.',
+                userLabel: 'Registered Mobile Number',
+                userPlaceholder: 'Enter your 10-digit mobile number',
+                userIcon: 'ph ph-phone',
+                btnLabel: '<i class="ph ph-shopping-cart"></i> Access Marketplace',
+                forgotLink: 'market-forgot.html',
+                signupText: 'New buyer? <a href="buyer-register.html">Create an account</a>',
+                demoUser: '9999999997',
+                demoPass: 'buyer123',
+                demoInfo: 'Mobile: <span>9999999997</span> &bull; Password: <span>buyer123</span>',
+                bgIcon: 'ph-fill ph-shopping-bag',
+                logoIconClass: 'ph-fill ph-shopping-cart',
+                brandTitle: 'Connecting buyers <br>to the <span>harvest</span>.',
+                brandDesc: 'Browse and purchase premium, quality-tested crops directly from verified farms. View geolocation mapping coordinates and crop treatment logs for full transparency.'
+            },
+            admin: {
+                theme: 'theme-admin',
+                badgeText: '<i class="ph-fill ph-shield-check"></i> System Administrator',
+                headerSpan: 'Pulse',
+                subtitle: 'Sign in with your official Admin ID to verify farmer cadastral plots and evaluate insurance claims.',
+                userLabel: 'Official Admin ID',
+                userPlaceholder: 'Enter your Admin ID (e.g. AGRI-ADM-01)',
+                userIcon: 'ph ph-identification-badge',
+                btnLabel: '<i class="ph ph-shield-check"></i> Admin Dashboard',
+                forgotLink: 'admin-forgot.html',
+                signupText: '<span style="color: var(--text-muted); font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem;"><i class="ph ph-shield-check"></i> Administrator portal &mdash; Restricted access</span>',
+                demoUser: 'AGRI-ADM-01',
+                demoPass: 'admin123',
+                demoInfo: 'Admin ID: <span>AGRI-ADM-01</span> &bull; Password: <span>admin123</span>',
+                bgIcon: 'ph-fill ph-lock',
+                logoIconClass: 'ph-fill ph-shield-check',
+                brandTitle: 'Unified administrative <br>crop <span>oversight</span>.',
+                brandDesc: 'Inspect physical farm coordinates via integrated Leaflet geolocations, evaluate flag analytics, manage credit ratings, and approve crop subsidy packages.'
+            }
+        };
+
+        // ===== ONE-CLICK AUTO FILL DEMO =====
+        function fillDemoCredentials() {
+            const config = portals[currentRole];
+            if (!config) return;
+
+            const usernameInput = document.getElementById('login-username');
+            const passwordInput = document.getElementById('login-password');
+
+            usernameInput.value = config.demoUser;
+            passwordInput.value = config.demoPass;
+
+            // Flash toast on the pill
+            const toast = document.getElementById('demo-toast');
+            if (toast) {
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 1000);
+            }
+
+            hideStatus();
+        }
+
+        // ===== ACTION PORTAL SWITCH =====
+        function switchPortal(role) {
+            if (role === currentRole && document.body.className === portals[role].theme) return;
+
+            // Trigger text animation fade-out
+            const animElements = document.querySelectorAll('.animate-text');
+            animElements.forEach(el => el.classList.add('text-fade-out'));
+
+            // Toggle active tabs immediately
+            document.querySelectorAll('.segment-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${role}`).classList.add('active');
+
+            // Swap theme accents on root body
+            document.body.className = portals[role].theme;
+
+            // Opacity shift the rows to highlight active role's strengths
+            document.querySelectorAll('.feature-row').forEach(row => row.classList.add('inactive'));
+            document.getElementById(`row-${role}`).classList.remove('inactive');
+
+            // Delayed DOM swapping
+            setTimeout(() => {
+                currentRole = role;
+                const config = portals[role];
+                if (!config) return;
+
+                document.getElementById('label-username').textContent = config.userLabel;
+                const usernameInput = document.getElementById('login-username');
+                usernameInput.placeholder = config.userPlaceholder;
+                usernameInput.value = "";
+                document.getElementById('icon-username').className = config.userIcon + ' input-icon';
+                document.getElementById('demo-info').innerHTML = config.demoInfo;
+
+                // Swap card texts
+                document.getElementById('badge-title').innerHTML = config.badgeText;
+                document.getElementById('header-title').innerHTML = `${role.charAt(0).toUpperCase() + role.slice(1)} <span>${config.headerSpan}</span>`;
+                document.getElementById('header-subtitle').textContent = config.subtitle;
+                document.getElementById('login-password').value = "";
+                document.getElementById('btn-text-label').innerHTML = config.btnLabel;
+                
+                const linkForgot = document.getElementById('link-forgot');
+                linkForgot.href = config.forgotLink;
+
+                const signupSec = document.getElementById('signup-section');
+                if (config.signupText) {
+                    signupSec.innerHTML = `<p>${config.signupText}</p>`;
+                    signupSec.style.display = 'block';
+                } else {
+                    signupSec.style.display = 'none';
+                }
+
+                // Swap Left Panel branding
+                document.getElementById('logo-branding').innerHTML = `<i class="${config.logoIconClass}"></i> <span>Agri<span>Pulse</span></span>`;
+                document.getElementById('title-branding').innerHTML = config.brandTitle;
+                document.getElementById('desc-branding').textContent = config.brandDesc;
+
+                // Background canvas floating icons update
+                generateFloatingElements(config.bgIcon);
+                hideStatus();
+
+                // Trigger text animation fade-in
+                animElements.forEach(el => el.classList.remove('text-fade-out'));
+            }, 220);
+        }
+
+        // ===== FLOATING ELEMENTS =====
+        function generateFloatingElements(iconClass) {
+            const container = document.getElementById('floating-elements-container');
+            container.innerHTML = "";
+            
+            const count = window.innerWidth < 768 ? 4 : 5;
+            for (let i = 0; i < count; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerHTML = `<i class="${iconClass}"></i>`;
+                element.style.left = `${Math.random() * 95}%`;
+                element.style.animationDuration = `${12 + Math.random() * 12}s`;
+                element.style.animationDelay = `${Math.random() * 8}s`;
+                element.style.fontSize = `${1.2 + Math.random() * 0.8}rem`;
+                container.appendChild(element);
+            }
+        }
+
+        // ===== PASSWORD EYE =====
+        function togglePassword() {
+            const pwdInput = document.getElementById('login-password');
+            const toggleIcon = document.querySelector('#pwd-toggle i');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                toggleIcon.className = 'ph ph-eye-slash';
+            } else {
+                pwdInput.type = 'password';
+                toggleIcon.className = 'ph ph-eye';
+            }
+        }
+
+        // ===== RESPONSE STATES =====
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('status-msg');
+            const textEl = document.getElementById('status-text');
+            const iconEl = statusEl.querySelector('i');
+
+            statusEl.className = 'status-msg ' + type;
+            textEl.textContent = message;
+            iconEl.className = type === 'error'
+                ? 'ph-fill ph-warning-circle'
+                : 'ph-fill ph-check-circle';
+        }
+
+        function hideStatus() {
+            document.getElementById('status-msg').className = 'status-msg';
+        }
+
+        function shakeCard() {
+            const card = document.getElementById('login-card');
+            card.style.animation = 'none';
+            card.offsetHeight; // Reflow
+            card.style.animation = 'shake 0.5s ease';
+        }
+
+        // ===== AUTHENTICATE AJAX API =====
+        async function handleLogin(e) {
+            e.preventDefault();
+            hideStatus();
+
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const btnLogin = document.getElementById('btn-login');
+
+            if (!username || !password) {
+                showStatus('Please fill in all fields.', 'error');
+                return;
+            }
+
+            btnLogin.classList.add('loading');
+
+            let url = `${window.AGRIPULSE_API}/auth/farmer/login`;
+            let body = { identifier: username, phone: username, password: password };
+
+            if (currentRole === 'buyer') {
+                url = `${window.AGRIPULSE_API}/auth/buyer/login`;
+                body = { phone: username, identifier: username, password: password };
+            } else if (currentRole === 'admin') {
+                url = `${window.AGRIPULSE_API}/auth/admin/login`;
+                body = { admin_id: username, password: password };
+            }
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    btnLogin.classList.remove('loading');
+                    showStatus(data.detail || 'Authentication failed. Please try again.', 'error');
+                    shakeCard();
+                    return;
+                }
+
+                localStorage.setItem('agripulse_token', data.access_token);
+                localStorage.setItem('agripulse_user', JSON.stringify({
+                    name: data.name, role: data.role, loginTime: new Date().toISOString()
+                }));
+                
+                showStatus('Welcome back, ' + data.name + '! Redirecting…', 'success');
+                setTimeout(() => { window.location.href = 'app.html'; }, 900);
+            } catch (err) {
+                btnLogin.classList.remove('loading');
+                showStatus('Unable to reach server. Is the backend running on ' + window.AGRIPULSE_API + '?', 'error');
+                shakeCard();
+            }
+        }
+
+        // Shake keyframes
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-8px); }
+                40% { transform: translateX(8px); }
+                60% { transform: translateX(-4px); }
+                80% { transform: translateX(4px); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // ===== INITIALIZATION =====
+        window.addEventListener('load', () => {
+            const params = new URLSearchParams(window.location.search);
+            const roleParam = params.get('role');
+            
+            if (roleParam && ['farmer', 'buyer', 'admin'].includes(roleParam.toLowerCase())) {
+                switchPortal(roleParam.toLowerCase());
+            } else {
+                switchPortal('farmer');
+            }
+            
+            setTimeout(() => {
+                document.getElementById('login-username').focus();
+            }, 600);
+        });
+
+        // Esc goes home
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
