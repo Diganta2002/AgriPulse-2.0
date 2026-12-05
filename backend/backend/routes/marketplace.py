@@ -1,11 +1,12 @@
+import json
 import math
 import os
 import uuid
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, Header, UploadFile, File, Query
+from fastapi import APIRouter, Body, Depends, HTTPException, Header, UploadFile, File, Query
 from sqlalchemy.orm import Session
 from backend.database import get_db
-from backend.db_models import MarketListing, Farmer, FarmParcel, CropCycle, CropTimelineLog
+from backend.db_models import MarketListing, MarketOrder, Farmer, FarmParcel, CropCycle, CropTimelineLog
 from backend.schemas import (
     MarketListingCreate,
     MarketListingResponse,
@@ -245,3 +246,74 @@ def update_listing_status(
     resp.farmer_name = farmer.name if farmer else "Verified Producer"
     resp.is_verified_cultivation = bool(listing.crop_cycle_id)
     return resp
+
+
+@router.post("/orders", status_code=201)
+def create_market_order(payload: dict = Body(...), db: Session = Depends(get_db)):
+    """Record a buyer order so it appears in both buyer and market order records."""
+    order_code = str(payload.get("order_code") or payload.get("id") or f"ORD-{uuid.uuid4().hex[:6].upper()}")
+    existing = db.query(MarketOrder).filter(MarketOrder.order_code == order_code).first()
+    if existing:
+        return {"id": existing.id, "order_code": existing.order_code, "status": existing.status}
+
+    items = payload.get("items") or []
+    order = MarketOrder(
+        order_code=order_code,
+        buyer_name=str(payload.get("buyer_name") or "Buyer"),
+        buyer_phone=payload.get("buyer_phone"),
+        buyer_hub=payload.get("buyer_hub"),
+        items_json=json.dumps(items),
+        total=float(payload.get("total") or 0),
+        status=str(payload.get("status") or "confirmed"),
+    )
+    db.add(order)
+    db.commit()
+    db.refresh(order)
+    return {
+        "id": order.order_code,
+        "order_code": order.order_code,
+        "buyer_name": order.buyer_name,
+        "buyer_phone": order.buyer_phone,
+        "buyer_hub": order.buyer_hub,
+        "items": items,
+        "total": order.total,
+        "status": order.status,
+        "created_at": order.created_at,
+    }
+
+
+@router.get("/orders")
+def list_market_orders(db: Session = Depends(get_db)):
+    """Fetch all marketplace orders for display in market.html & buyer.html."""
+    orders = db.query(MarketOrder).order_by(MarketOrder.created_at.desc()).all()
+    results = []
+    for o in orders:
+        try:
+            items = json.loads(o.items_json or "[]")
+        except Exception:
+            items = []
+        results.append({
+            "id": o.order_code,
+            "order_code": o.order_code,
+            "buyer_name": o.buyer_name,
+            "buyer_phone": o.buyer_phone,
+            "buyer_hub": o.buyer_hub,
+            "items": items,
+            "total": o.total,
+            "status": o.status,
+            "created_at": o.created_at,
+        })
+    return results
+
+
+@router.patch("/orders/{order_code}/status")
+def update_market_order_status(order_code: str, payload: dict = Body(...), db: Session = Depends(get_db)):
+    """Update order status (e.g. confirm order received / delivered)."""
+    order = db.query(MarketOrder).filter(MarketOrder.order_code == order_code).first()
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found")
+    new_status = str(payload.get("status") or "delivered").lower()
+    order.status = new_status
+    db.commit()
+    db.refresh(order)
+    return {"id": order.order_code, "order_code": order.order_code, "status": order.status}

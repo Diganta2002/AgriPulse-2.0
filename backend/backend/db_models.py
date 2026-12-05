@@ -133,3 +133,17 @@ class MarketListing(Base):
     status           = Column(String, default="available")  # available, sold, delisted
     created_at       = Column(DateTime(timezone=True), server_default=func.now())
 
+
+class MarketOrder(Base):
+    __tablename__ = "market_orders"
+
+    id          = Column(Integer, primary_key=True, index=True)
+    order_code  = Column(String, unique=True, nullable=False, index=True)
+    buyer_name  = Column(String, nullable=False)
+    buyer_phone = Column(String, nullable=True)
+    buyer_hub   = Column(String, nullable=True)
+    items_json  = Column(Text, nullable=False)
+    total       = Column(Float, nullable=False)
+    status      = Column(String, default="confirmed")
+    created_at  = Column(DateTime(timezone=True), server_default=func.now())
+

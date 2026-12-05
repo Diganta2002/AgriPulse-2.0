@@ -282,15 +282,23 @@ def delete_crop_cycle(
     """
     user = extract_user_from_auth_header(authorization)
     is_admin = (user and user.get("role") == "admin") or (x_user_role == "admin")
-    if not is_admin:
-        raise HTTPException(
-            status_code=403,
-            detail="Forbidden: Only authorized administrators or insurance auditors have deletion privileges. Cultivation timelines are immutable for farmers.",
-        )
 
     cycle = db.query(CropCycle).filter(CropCycle.id == cycle_id).first()
     if not cycle:
         return {"message": f"Crop cycle #{cycle_id} already deleted or does not exist."}
+
+    is_owner_farmer = (
+        user
+        and user.get("role") == "farmer"
+        and user.get("sub") is not None
+        and str(cycle.farmer_id) == str(user.get("sub"))
+    )
+
+    if not is_admin and not is_owner_farmer:
+        raise HTTPException(
+            status_code=403,
+            detail="Forbidden: You can only cancel your own crop cycles or act as an administrator.",
+        )
 
     # 1. Nullify foreign key references in claims and marketplace listings
     db.query(Claim).filter(Claim.crop_cycle_id == cycle_id).update({"crop_cycle_id": None})

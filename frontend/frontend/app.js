@@ -526,11 +526,11 @@ const farmerViews = {
         <div class="registration-layout" style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem;">
             <!-- Left: Soil & Climate Input Cards -->
             <div class="form-section glass-panel" style="padding: 2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <div class="rec-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
                     <h3 style="margin: 0; font-family: var(--font-heading); font-size: 1.2rem;">
                         <i class="ph ph-flask" style="color: var(--primary);"></i> ${t('recProfileHeading', 'Soil Profile & Environment')}
                     </h3>
-                    <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.35rem;" onclick="autoFillWeatherParams()">
+                    <button type="button" class="btn btn-outline" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.35rem; white-space: nowrap;" onclick="autoFillWeatherParams()">
                         <i class="ph ph-cloud-sun"></i> ${t('recAutoWeather', 'Auto-fill Weather')}
                     </button>
                 </div>
@@ -539,7 +539,7 @@ const farmerViews = {
                 <div style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.75rem;">
                     ${t('recSec1Title', '1. Soil Nutrients (NPK & pH)')}
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="rec-nutrients-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <!-- Nitrogen -->
                     <div class="form-group" style="margin: 0;">
                         <label style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
@@ -581,7 +581,7 @@ const farmerViews = {
                 <div style="font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.75rem;">
                     ${t('recSec2Title', '2. Local Climate & Environment')}
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="rec-climate-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <!-- Temperature -->
                     <div class="form-group" style="margin: 0;">
                         <label style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
@@ -624,7 +624,192 @@ const farmerViews = {
         </div>
         `;
     },
-    lifecycle: () => getUnderDevelopmentView('CropCycle'),
+    lifecycle: () => `
+        <div id="lifecycle-overview-section">
+            <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 class="page-title" style="margin: 0;">CropCycle Monitoring</h2>
+            </div>
+
+            <!-- Green Hero Banner -->
+            <div style="background: linear-gradient(135deg, #1b6b33 0%, #247a3d 100%); color: #ffffff; border-radius: var(--radius-xl); padding: 1.5rem 1.75rem; margin-bottom: 1.75rem; box-shadow: var(--nm-subtle); position: relative;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                    <span style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255, 255, 255, 0.16); padding: 0.3rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600;">
+                        <i class="ph-fill ph-shield-check"></i> Anti-Fraud Geotagged Audits
+                    </span>
+                    <i class="ph-fill ph-camera" style="font-size: 1.35rem; opacity: 0.85;"></i>
+                </div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.45rem; margin: 0 0 0.4rem 0; color: #ffffff;">Farm Crop Timelines</h3>
+                <p style="font-size: 0.88rem; opacity: 0.92; margin: 0; line-height: 1.5; max-width: 620px;">
+                    Select an ongoing crop timeline to log weekly field photos, or start a new cycle from Week 1.
+                </p>
+            </div>
+
+            <!-- Active Timelines Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.15rem; margin: 0; color: var(--text-main);">Active Timelines</h3>
+                <span id="lifecycle-active-count" style="font-size: 0.85rem; font-weight: 600; color: var(--primary);">0 Active</span>
+            </div>
+
+            <!-- Active Cycle Cards -->
+            <div id="lifecycle-active-cards" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem;">
+                <div style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.25rem; text-align: center; color: var(--text-muted);">
+                    Loading crop timelines...
+                </div>
+            </div>
+
+            <!-- Start New Crop Cycle Card -->
+            <div onclick="openNewCropCycleModal()" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.15rem 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; margin-bottom: 1.75rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;">
+                        <i class="ph ph-plus"></i>
+                    </div>
+                    <div>
+                        <strong style="display: block; font-size: 1rem; color: var(--text-main); margin-bottom: 0.2rem;">Start New Crop Cycle</strong>
+                        <span style="font-size: 0.83rem; color: var(--text-muted);">Choose Paddy, Wheat, Tomato, or Potato to launch a verified cycle starting at Week 1.</span>
+                    </div>
+                </div>
+                <i class="ph ph-caret-right" style="font-size: 1.15rem; color: var(--text-muted); flex-shrink: 0;"></i>
+            </div>
+        </div>
+
+        <!-- Crop Monitoring Detail View (Shown when clicking Open) -->
+        <div id="lifecycle-detail-panel" style="display: none; margin-bottom: 2rem;">
+            <!-- Clean Neumorphic Header Bar -->
+            <div class="cm-header-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem;">
+                <button type="button" onclick="closeCropCycleDetail()" style="display: inline-flex; align-items: center; gap: 0.45rem; background: var(--surface); color: var(--text-main); border: 1px solid var(--border); box-shadow: var(--nm-subtle); padding: 0.45rem 0.95rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; cursor: pointer; flex-shrink: 0;">
+                    <i class="ph ph-caret-left"></i> Back
+                </button>
+                <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin: 0; color: var(--text-main); white-space: nowrap;">Crop Monitoring</h3>
+                <div class="cm-header-spacer" style="width: 78px;"></div>
+            </div>
+
+            <!-- Farm & Crop Summary Card -->
+            <div style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.15rem 1.35rem; margin-bottom: 1rem; position: relative; z-index: 20;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem;">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div style="width: 42px; height: 42px; border-radius: 50%; background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;">
+                            <i class="ph-fill ph-barn"></i>
+                        </div>
+                        <div>
+                            <strong id="cm-farm-title" style="font-size: 1.05rem; color: var(--text-main); display: block;">My Farm</strong>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">Active Crop Cycle</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Themed Timeline Switcher -->
+                    <div class="cm-timeline-dropdown-wrap" style="position: relative;">
+                        <select id="lifecycle-cycle-select" style="display: none;" onchange="handleCycleChange(this.value)"></select>
+                        <button type="button" id="cm-timeline-trigger" onclick="toggleCropTimelineMenu(event)" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.95rem; font-size: 0.82rem; font-weight: 600; border-radius: var(--radius-full); background: var(--surface); color: var(--primary); border: 1px solid var(--primary-border); box-shadow: var(--nm-subtle); cursor: pointer;">
+                            <i class="ph ph-plant"></i>
+                            <span id="cm-timeline-trigger-label">Timelines</span>
+                            <i class="ph ph-caret-down" style="font-size: 0.85rem;"></i>
+                        </button>
+                        <div id="cm-timeline-menu" style="display: none; position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 250px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-raised); border-radius: var(--radius-lg); padding: 0.4rem; z-index: 100;"></div>
+                    </div>
+                </div>
+                <div class="cm-summary-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle); font-size: 0.82rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="ph ph-plant" style="color: var(--primary); font-size: 1.05rem;"></i>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">Crop</span>
+                            <strong id="cm-crop-name" style="color: var(--text-main); font-weight: 600;">—</strong>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="ph ph-calendar" style="color: var(--text-muted); font-size: 1.05rem;"></i>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">Sowing Date</span>
+                            <strong id="cm-sowing-date" style="color: var(--text-main); font-weight: 600;">—</strong>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="ph ph-map-pin" style="color: var(--text-muted); font-size: 1.05rem;"></i>
+                        <div>
+                            <span style="color: var(--text-muted); display: block; font-size: 0.72rem;">Location</span>
+                            <strong id="cm-location" style="color: var(--text-main); font-weight: 600;">25.61°N, 85.14°E</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Week Stepper Card -->
+            <div style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.15rem 1.25rem; margin-bottom: 1rem;">
+                <div id="cm-week-stepper" style="display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.75rem;"></div>
+                <div style="display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid var(--border-subtle); font-size: 0.75rem; color: var(--text-muted);">
+                    <span><i class="ph-fill ph-check-circle" style="color: var(--primary);"></i> Completed</span>
+                    <span><i class="ph-fill ph-circle" style="color: #ea580c;"></i> Current</span>
+                    <span><i class="ph-fill ph-circle" style="color: var(--text-muted); opacity: 0.5;"></i> Pending</span>
+                    <span style="cursor: pointer; color: var(--primary); font-weight: 600;" onclick="addCropMonitoringWeek()"><i class="ph ph-plus-circle"></i> + Week</span>
+                </div>
+            </div>
+
+            <!-- Weekly Cards List -->
+            <div id="cm-weeks-list" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;"></div>
+
+            <!-- Photo Capture / Week Viewer Drawer -->
+            <div id="cm-capture-drawer" style="display: none; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.35rem; margin-bottom: 1rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
+                    <strong id="cm-drawer-title" style="font-size: 0.95rem; color: var(--text-main); white-space: nowrap; flex-shrink: 0;">Week 1 — Capture Geotagged Photo</strong>
+                    <div style="display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 0;">
+                        <div style="display: flex; align-items: center; gap: 0.35rem; flex: 1; min-width: 115px;">
+                            <label style="margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Day</label>
+                            <select id="timeline-week-select" class="form-control" style="padding: 0.32rem 0.55rem; font-size: 0.8rem; flex: 1; min-width: 75px;">
+                                <option value="1" selected>Day 1</option>
+                                <option value="2">Day 2</option>
+                                <option value="3">Day 3</option>
+                                <option value="4">Day 4</option>
+                                <option value="5">Day 5</option>
+                                <option value="6">Day 6</option>
+                                <option value="7">Day 7</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.35rem; flex: 1.1; min-width: 140px;">
+                            <label style="margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Stage</label>
+                            <select id="timeline-stage-select" class="form-control" style="padding: 0.32rem 0.55rem; font-size: 0.8rem; flex: 1; min-width: 95px;">
+                                <option value="Sowing">Sowing</option>
+                                <option value="Germination">Germination</option>
+                                <option value="Vegetative" selected>Vegetative</option>
+                                <option value="Flowering">Flowering</option>
+                                <option value="Maturity">Maturity</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.35rem; flex: 1; min-width: 130px;">
+                            <label style="margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Health</label>
+                            <select id="timeline-health-select" class="form-control" style="padding: 0.32rem 0.55rem; font-size: 0.8rem; flex: 1; min-width: 85px;">
+                                <option value="healthy" selected>Healthy</option>
+                                <option value="mild_stress">Mild Stress</option>
+                                <option value="diseased">Diseased</option>
+                                <option value="damaged">Damaged</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.35rem; flex: 1.1; min-width: 155px;">
+                            <label style="margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">GPS</label>
+                            <input type="text" id="timeline-gps-input" class="form-control" value="25.6110, 85.1440" style="padding: 0.32rem 0.55rem; font-size: 0.8rem; flex: 1; min-width: 110px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap;">
+                    <label style="margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); white-space: nowrap;">Field Notes</label>
+                    <input type="text" id="timeline-notes-input" class="form-control" placeholder="Observations, irrigation, or fertilizer notes..." style="flex: 1; min-width: 220px; padding: 0.45rem 0.75rem; font-size: 0.85rem;">
+                    <button id="btn-save-timeline" class="btn btn-primary" onclick="submitTimelineLog()" style="padding: 0.48rem 1rem; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;">
+                        <i class="ph ph-check-circle"></i> Log Geotagged Photo
+                    </button>
+                </div>
+
+                <div class="file-upload" onclick="document.getElementById('timeline-photo-input').click()" style="padding: 0.9rem; margin-bottom: 0;">
+                    <input type="file" id="timeline-photo-input" accept="image/*" style="display: none;" onchange="handleTimelinePhotoSelect(event)">
+                    <i class="ph ph-camera" style="font-size: 1.5rem;"></i>
+                    <p id="timeline-upload-prompt" style="margin: 0.3rem 0 0 0; font-size: 0.85rem;">Tap to Snap / Upload On-Field Crop Photo</p>
+                    <div id="timeline-photo-preview-container" style="display: none; margin-top: 0.75rem;">
+                        <img id="timeline-photo-preview" src="" alt="Preview" style="max-height: 140px; border-radius: var(--radius-md);">
+                    </div>
+                </div>
+
+                <div id="lifecycle-timeline-stream" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;"></div>
+            </div>
+        </div>
+    `,
     cropcycle: () => getUnderDevelopmentView('CropCycle'),
     'marketplace-upload': () => getUnderDevelopmentView('Marketplace'),
     marketplace: () => getUnderDevelopmentView('Marketplace'),
@@ -872,6 +1057,8 @@ function switchFarmerTab(tab) {
         setTimeout(initLiveWeatherStation, 50);
     } else if (canonicalTab === 'recommendation') {
         setTimeout(initRecommendationSliders, 50);
+    } else if (canonicalTab === 'lifecycle') {
+        setTimeout(initCropLifecycleTab, 50);
     }
 }
 
@@ -998,6 +1185,404 @@ async function initCropLifecycleTab() {
     await fetchFarmerCropCycles();
 }
 
+function renderActiveCropCycleCards(cycles) {
+    const cardsEl = document.getElementById('lifecycle-active-cards');
+    const countEl = document.getElementById('lifecycle-active-count');
+    if (countEl) countEl.textContent = `${cycles.length} Active`;
+    if (!cardsEl) return;
+
+    if (!cycles || cycles.length === 0) {
+        cardsEl.innerHTML = `
+            <div style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; color: var(--text-muted);">
+                No active crop timelines yet. Click <strong>Start New Crop Cycle</strong> below to begin Week 1 tracking.
+            </div>
+        `;
+        return;
+    }
+
+    cardsEl.innerHTML = cycles.map(c => {
+        const logs = c.timeline_logs || [];
+        const maxWeek = logs.length > 0 ? Math.max(...logs.map(l => Number(l.week_number) || 0), 1) : 1;
+        const title = c.variety ? `${c.crop_name} (${c.variety})` : c.crop_name;
+        const sub = `${c.season || 'Rabi'} Season • ${c.area_sown} Acres`;
+        return `
+            <div class="cm-cycle-card" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-xl); padding: 1.15rem 1.35rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: flex-start; gap: 0.9rem; flex: 1; min-width: 0;">
+                        <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
+                            <i class="ph-fill ph-plant"></i>
+                        </div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+                                <strong style="font-size: 1.05rem; color: var(--text-main);">${title}</strong>
+                                <span style="background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--text-muted); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: var(--radius-sm); letter-spacing: 0.03em;">WEEK ${maxWeek}</span>
+                            </div>
+                            <span style="font-size: 0.83rem; color: var(--text-muted);">${sub}</span>
+                        </div>
+                    </div>
+                    <div class="cm-cycle-actions" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <button class="btn btn-outline btn-sm" onclick="cancelCropCycle(${c.id}, '${String(c.crop_name).replace(/'/g, "\\'")}')" style="padding: 0.42rem 0.85rem; font-size: 0.82rem; color: var(--danger); box-shadow: var(--nm-subtle);">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="openCropCycleDetail(${c.id})" style="padding: 0.42rem 0.95rem; font-size: 0.82rem; box-shadow: var(--nm-subtle);">
+                            Open <i class="ph ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="cm-cycle-meta" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted);">
+                    <span><i class="ph ph-calendar"></i> Sown: ${c.sowing_date}</span>
+                    <span><i class="ph ph-camera"></i> <strong style="color: var(--text-main);">${logs.length} Camera Photos</strong></span>
+                    <span style="color: var(--primary); font-weight: 600;"><i class="ph ph-shield-check"></i> PMFBY Active</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function cancelCropCycle(cycleId, cropName) {
+    if (!confirm(`Cancel and remove the crop cycle "${cropName}"?`)) return;
+    const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+    const token = localStorage.getItem('agripulse_token');
+    try {
+        const res = await fetch(`${apiBase}/crops/cycles/${cycleId}`, {
+            method: 'DELETE',
+            headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || 'Could not cancel crop cycle');
+        if (String(window.selectedCropCycleId) === String(cycleId)) {
+            window.selectedCropCycleId = null;
+            const panel = document.getElementById('lifecycle-detail-panel');
+            if (panel) panel.style.display = 'none';
+        }
+        await fetchFarmerCropCycles();
+    } catch (e) {
+        alert('Failed to cancel crop cycle: ' + e.message);
+    }
+}
+
+window.cropMonitoringTotalWeeks = 7;
+
+function openCropCycleDetail(cycleId) {
+    const overview = document.getElementById('lifecycle-overview-section');
+    const panel = document.getElementById('lifecycle-detail-panel');
+    if (overview) overview.style.display = 'none';
+    if (panel) {
+        panel.style.display = 'block';
+        handleCycleChange(cycleId);
+        const sel = document.getElementById('lifecycle-cycle-select');
+        if (sel) sel.value = String(cycleId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function closeCropCycleDetail() {
+    const overview = document.getElementById('lifecycle-overview-section');
+    const panel = document.getElementById('lifecycle-detail-panel');
+    if (panel) panel.style.display = 'none';
+    if (overview) overview.style.display = 'block';
+}
+
+function addCropMonitoringWeek() {
+    window.cropMonitoringTotalWeeks = (window.cropMonitoringTotalWeeks || 7) + 1;
+    handleCycleChange(window.selectedCropCycleId);
+}
+
+function closeWeekCaptureDrawer() {
+    const drawer = document.getElementById('cm-capture-drawer');
+    if (drawer) drawer.style.display = 'none';
+    document.querySelectorAll('[id^="cm-week-close-"]').forEach(el => {
+        el.style.display = 'none';
+    });
+}
+
+function openWeekCaptureDrawer(weekNum, mode = 'capture') {
+    const drawer = document.getElementById('cm-capture-drawer');
+    const slot = document.getElementById(`cm-week-slot-${weekNum}`);
+    const titleEl = document.getElementById('cm-drawer-title');
+    const weekSel = document.getElementById('timeline-week-select');
+
+    if (!drawer) return;
+
+    // Toggle closed if already open inside this exact week
+    if (slot && drawer.parentElement === slot && drawer.style.display === 'block') {
+        closeWeekCaptureDrawer();
+        return;
+    }
+
+    document.querySelectorAll('[id^="cm-week-close-"]').forEach(el => {
+        el.style.display = 'none';
+    });
+    const closeBtn = document.getElementById(`cm-week-close-${weekNum}`);
+    if (closeBtn) closeBtn.style.display = 'inline-flex';
+
+    if (slot) {
+        slot.appendChild(drawer);
+    }
+
+    window.activeCaptureWeek = Number(weekNum) || 1;
+    if (weekSel) {
+        weekSel.value = "1";
+    }
+    if (titleEl) {
+        titleEl.textContent = mode === 'view'
+            ? `Week ${weekNum} — Logged Photos & Add More`
+            : `Week ${weekNum} — Capture Geotagged Photo`;
+    }
+
+    // Show photos for this week in the inline stream
+    const cycle = (window.currentCropCycles || []).find(c => String(c.id) === String(window.selectedCropCycleId));
+    const weekLogs = cycle
+        ? (cycle.timeline_logs || []).filter(l => Math.max(1, Number(l.week_number) || 1) === Number(weekNum))
+        : [];
+    renderTimelineStream(weekLogs);
+
+    drawer.style.display = 'block';
+    drawer.style.margin = '0.5rem 0 0 0';
+    drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function _formatWeekRange(sowingDateStr, weekNum) {
+    const base = new Date(sowingDateStr || Date.now());
+    if (isNaN(base.getTime())) return `Week ${weekNum}`;
+    const start = new Date(base);
+    start.setDate(base.getDate() + (weekNum - 1) * 7);
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+    const fmt = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+    const yr = end.getFullYear();
+    return `${fmt(start)} - ${fmt(end)} ${yr}`;
+}
+
+function _formatAvailableDate(sowingDateStr, weekNum) {
+    const base = new Date(sowingDateStr || Date.now());
+    if (isNaN(base.getTime())) return 'Upcoming';
+    const d = new Date(base);
+    d.setDate(base.getDate() + (weekNum - 1) * 7);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function toggleCropTimelineMenu(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('cm-timeline-menu');
+    if (!menu) return;
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('cm-timeline-menu');
+    const trigger = document.getElementById('cm-timeline-trigger');
+    if (menu && menu.style.display === 'block' && !menu.contains(e.target) && (!trigger || !trigger.contains(e.target))) {
+        menu.style.display = 'none';
+    }
+});
+
+function renderCropTimelineMenu(cycles, activeId) {
+    const menu = document.getElementById('cm-timeline-menu');
+    const label = document.getElementById('cm-timeline-trigger-label');
+    const active = (cycles || []).find(c => String(c.id) === String(activeId));
+    if (label && active) {
+        label.textContent = `${active.crop_name} • ${active.sowing_date}`;
+    }
+    if (!menu) return;
+    menu.innerHTML = (cycles || []).map(c => {
+        const isCurrent = String(c.id) === String(activeId);
+        const title = c.variety ? `${c.crop_name} (${c.variety})` : c.crop_name;
+        return `
+            <div onclick="selectCropTimelineFromMenu(${c.id})" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-md); cursor: pointer; font-size: 0.82rem; ${isCurrent ? 'background: var(--primary-soft); color: var(--primary); font-weight: 600;' : 'color: var(--text-main);'}">
+                <span>${title}</span>
+                <span style="font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0;">${c.sowing_date}</span>
+            </div>
+        `;
+    }).join('');
+}
+
+function selectCropTimelineFromMenu(cycleId) {
+    const menu = document.getElementById('cm-timeline-menu');
+    if (menu) menu.style.display = 'none';
+    const sel = document.getElementById('lifecycle-cycle-select');
+    if (sel) sel.value = String(cycleId);
+    handleCycleChange(cycleId);
+}
+
+function renderCropMonitoringDetail(cycle) {
+    if (!cycle) return;
+    renderCropTimelineMenu(window.currentCropCycles || [], cycle.id);
+    const logs = cycle.timeline_logs || [];
+    const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+
+    const farmTitle = document.getElementById('cm-farm-title');
+    const cropName = document.getElementById('cm-crop-name');
+    const sowingDate = document.getElementById('cm-sowing-date');
+    const locEl = document.getElementById('cm-location');
+    if (farmTitle) farmTitle.textContent = `${cycle.season || 'Rabi'} Farm • ${cycle.area_sown} Acres`;
+    if (cropName) cropName.textContent = cycle.variety ? `${cycle.crop_name} (${cycle.variety})` : cycle.crop_name;
+    if (sowingDate) sowingDate.textContent = cycle.sowing_date || '—';
+    if (locEl && logs.length > 0 && logs[0].latitude) {
+        locEl.textContent = `${Number(logs[0].latitude).toFixed(2)}°N, ${Number(logs[0].longitude).toFixed(2)}°E`;
+    }
+
+    // Group logs by week (map week 0 to week 1 for display)
+    const logsByWeek = {};
+    logs.forEach(l => {
+        const w = Math.max(1, Number(l.week_number) || 1);
+        if (!logsByWeek[w]) logsByWeek[w] = [];
+        logsByWeek[w].push(l);
+    });
+    const completedWeeks = Object.keys(logsByWeek).map(Number);
+    const maxCompleted = completedWeeks.length > 0 ? Math.max(...completedWeeks) : 0;
+    const currentWeek = maxCompleted + 1;
+    const totalWeeks = Math.max(window.cropMonitoringTotalWeeks || 7, currentWeek + 2);
+
+    // Render horizontal stepper
+    const stepperEl = document.getElementById('cm-week-stepper');
+    if (stepperEl) {
+        let html = '';
+        for (let w = 1; w <= totalWeeks; w++) {
+            const isDone = logsByWeek[w] && logsByWeek[w].length > 0;
+            const isCurrent = !isDone && w === currentWeek;
+            const circleStyle = isDone
+                ? 'background: var(--primary); color: #ffffff;'
+                : isCurrent
+                    ? 'background: var(--surface); color: #ea580c; border: 2px solid #ea580c;'
+                    : 'background: var(--surface); color: var(--text-muted); box-shadow: var(--nm-inset-sm);';
+            const subIcon = isDone
+                ? '<i class="ph-fill ph-check-circle" style="color: var(--primary); font-size: 0.78rem;"></i>'
+                : isCurrent
+                    ? '<span style="width: 6px; height: 6px; border-radius: 50%; background: #ea580c; display: inline-block;"></span>'
+                    : '<span style="height: 10px; display: inline-block;"></span>';
+            const labelColor = isCurrent ? 'color: #ea580c; font-weight: 700;' : 'color: var(--text-muted);';
+
+            html += `
+                <div onclick="openWeekCaptureDrawer(${w}, '${isDone ? 'view' : 'capture'}')" style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; cursor: pointer; min-width: 44px;">
+                    <div style="width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; ${circleStyle}">${w}</div>
+                    ${subIcon}
+                    <span style="font-size: 0.68rem; white-space: nowrap; ${labelColor}">Week ${w}</span>
+                </div>
+            `;
+            if (w < totalWeeks) {
+                html += `<div style="flex: 1; height: 2px; min-width: 10px; background: ${isDone ? 'var(--primary)' : 'var(--border-subtle)'}; margin-bottom: 1.1rem;"></div>`;
+            }
+        }
+        html += `
+            <div style="flex: 1; height: 2px; min-width: 10px; background: var(--border-subtle); margin-bottom: 1.1rem;"></div>
+            <div onclick="addCropMonitoringWeek()" style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem; cursor: pointer; min-width: 44px;">
+                <div style="width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; background: var(--surface); color: var(--text-muted); box-shadow: var(--nm-subtle);"><i class="ph ph-plus"></i></div>
+                <span style="height: 10px; display: inline-block;"></span>
+                <span style="font-size: 0.68rem; white-space: nowrap; color: var(--text-muted);">+ Week</span>
+            </div>
+        `;
+        stepperEl.innerHTML = html;
+    }
+
+    // Preserve drawer before re-rendering weeks list
+    const detailPanel = document.getElementById('lifecycle-detail-panel');
+    const drawerEl = document.getElementById('cm-capture-drawer');
+    if (detailPanel && drawerEl && drawerEl.parentElement !== detailPanel) {
+        drawerEl.style.display = 'none';
+        detailPanel.appendChild(drawerEl);
+    }
+
+    // Render weekly cards
+    const weeksListEl = document.getElementById('cm-weeks-list');
+    if (weeksListEl) {
+        let cardsHtml = '';
+        for (let w = 1; w <= totalWeeks; w++) {
+            const wLogs = logsByWeek[w] || [];
+            const isDone = wLogs.length > 0;
+            const isCurrent = !isDone && w === currentWeek;
+            const rangeText = _formatWeekRange(cycle.sowing_date, w);
+
+            if (isDone) {
+                const thumbs = wLogs.slice(0, 3).map(l => {
+                    const src = (l.photo_url && l.photo_url.startsWith('/')) ? `${apiBase}${l.photo_url}` : (l.photo_url || 'hero_bg.png');
+                    return `<img src="${src}" alt="Week ${w}" style="width: 30px; height: 30px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border);" onerror="this.src='hero_bg.png'">`;
+                }).join('');
+
+                cardsHtml += `
+                    <div style="display: flex; flex-direction: column;">
+                        <div onclick="openWeekCaptureDrawer(${w}, 'view')" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-lg); padding: 0.9rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; cursor: pointer;">
+                            <div style="display: flex; align-items: center; gap: 0.85rem;">
+                                <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="ph ph-check"></i>
+                                </div>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <strong style="font-size: 0.95rem; color: var(--text-main);">Week ${w}</strong>
+                                        <span style="background: var(--primary-soft); color: var(--primary); font-size: 0.65rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: var(--radius-sm);">COMPLETED</span>
+                                    </div>
+                                    <span style="font-size: 0.76rem; color: var(--text-muted);"><i class="ph ph-calendar"></i> ${rangeText}</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="display: flex; gap: 0.25rem;">${thumbs}</div>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); openWeekCaptureDrawer(${w}, 'view')" style="padding: 0.32rem 0.75rem; font-size: 0.78rem; box-shadow: var(--nm-subtle);">
+                                    <i class="ph ph-eye"></i> ${wLogs.length} View
+                                </button>
+                                <button type="button" id="cm-week-close-${w}" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); closeWeekCaptureDrawer()" style="display: none; padding: 0.32rem 0.7rem; font-size: 0.78rem; box-shadow: var(--nm-subtle);">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cm-week-slot-${w}"></div>
+                    </div>
+                `;
+            } else if (isCurrent) {
+                cardsHtml += `
+                    <div style="display: flex; flex-direction: column;">
+                        <div onclick="openWeekCaptureDrawer(${w}, 'capture')" style="background: var(--surface); border: 1px solid rgba(234, 88, 12, 0.35); box-shadow: var(--nm-subtle); border-radius: var(--radius-lg); padding: 0.95rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; cursor: pointer;">
+                            <div style="display: flex; align-items: center; gap: 0.85rem;">
+                                <div style="width: 34px; height: 34px; border-radius: 50%; background: #ea580c; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="ph ph-clock"></i>
+                                </div>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <strong style="font-size: 0.95rem; color: var(--text-main);">Week ${w}</strong>
+                                        <span style="background: hsla(24, 95%, 50%, 0.14); color: #ea580c; font-size: 0.65rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: var(--radius-sm);">CURRENT</span>
+                                    </div>
+                                    <span style="font-size: 0.76rem; color: var(--text-muted);"><i class="ph ph-calendar"></i> ${rangeText}</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button type="button" id="cm-week-close-${w}" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); closeWeekCaptureDrawer()" style="display: none; padding: 0.38rem 0.7rem; font-size: 0.8rem; box-shadow: var(--nm-subtle);">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cm-week-slot-${w}"></div>
+                    </div>
+                `;
+            } else {
+                cardsHtml += `
+                    <div style="display: flex; flex-direction: column;">
+                        <div onclick="openWeekCaptureDrawer(${w}, 'capture')" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--nm-subtle); border-radius: var(--radius-lg); padding: 0.9rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; cursor: pointer;">
+                            <div style="display: flex; align-items: center; gap: 0.85rem;">
+                                <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">
+                                    <i class="ph ph-clock"></i>
+                                </div>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <strong style="font-size: 0.95rem; color: var(--text-main);">Week ${w}</strong>
+                                        <span style="background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--text-muted); font-size: 0.65rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: var(--radius-sm);">UPCOMING</span>
+                                    </div>
+                                    <span style="font-size: 0.76rem; color: var(--text-muted);"><i class="ph ph-calendar"></i> ${rangeText}</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <button type="button" id="cm-week-close-${w}" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); closeWeekCaptureDrawer()" style="display: none; padding: 0.32rem 0.7rem; font-size: 0.76rem; box-shadow: var(--nm-subtle);">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                        <div id="cm-week-slot-${w}"></div>
+                    </div>
+                `;
+            }
+        }
+        weeksListEl.innerHTML = cardsHtml;
+    }
+}
+
 async function fetchFarmerCropCycles() {
     const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
     let farmerId = 1;
@@ -1013,6 +1598,7 @@ async function fetchFarmerCropCycles() {
         if (!res.ok) throw new Error("Could not fetch cycles");
         const cycles = await res.json();
         window.currentCropCycles = Array.isArray(cycles) ? cycles : [];
+        renderActiveCropCycleCards(window.currentCropCycles);
 
         if (window.currentCropCycles.length === 0) {
             if (selectEl) {
@@ -1050,6 +1636,7 @@ async function fetchFarmerCropCycles() {
 
     } catch (e) {
         console.warn("Failed fetching crop cycles from backend, fallback:", e);
+        renderActiveCropCycleCards(window.currentCropCycles || []);
         if (selectEl) {
             selectEl.innerHTML = '<option value="1">Wheat (Sharbati) • Sown 2026-07-15</option>';
             window.selectedCropCycleId = 1;
@@ -1070,14 +1657,7 @@ function handleCycleChange(cycleId) {
     const infoEl = document.getElementById('lifecycle-cycle-info');
 
     if (cycle) {
-        if (infoEl) {
-            infoEl.innerHTML = `
-                <span class="badge badge-success"><i class="ph-fill ph-check-circle"></i> ${cycle.status.toUpperCase()}</span>
-                <span class="badge" style="background: var(--surface-hover); border: 1px solid var(--border);">${cycle.area_sown} Acres</span>
-                <span class="badge" style="background: var(--surface-hover); border: 1px solid var(--border);">Season: ${cycle.season || 'Rabi'}</span>
-                <span class="badge" style="background: var(--surface-hover); border: 1px solid var(--border); font-family: monospace;">Sown: ${cycle.sowing_date}</span>
-            `;
-        }
+        renderCropMonitoringDetail(cycle);
         renderTimelineStream(cycle.timeline_logs || []);
     }
 }
@@ -1087,15 +1667,13 @@ function renderTimelineStream(logs) {
     if (!timelineGrid) return;
 
     if (!logs || logs.length === 0) {
-        timelineGrid.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); background: var(--surface-hover); border-radius: var(--radius-md); border: 1px dashed var(--border);">
-                <i class="ph ph-camera" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
-                <h4>No Weekly Photos Logged Yet for this Cycle</h4>
-                <p style="font-size: 0.85rem; margin-top: 0.25rem;">Use the logger above to submit Week 0 (Sowing) or Week 1 photos with GPS stamps.</p>
-            </div>
-        `;
+        timelineGrid.innerHTML = '';
+        timelineGrid.style.display = 'none';
         return;
     }
+
+    timelineGrid.style.display = 'grid';
+    timelineGrid.style.marginTop = '1.25rem';
 
     const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
 
@@ -1356,15 +1934,17 @@ async function submitTimelineLog() {
         const lng = coords[1] || 85.1440;
 
         // Step 3: Append Log
+        const selectedDay = parseInt(document.getElementById('timeline-week-select').value) || 1;
+        const rawNotes = document.getElementById('timeline-notes-input').value.trim();
         const logPayload = {
-            week_number: parseInt(document.getElementById('timeline-week-select').value) || 0,
+            week_number: window.activeCaptureWeek || selectedDay,
             growth_stage: document.getElementById('timeline-stage-select').value,
             photo_url: uploadData.photo_url,
             photo_hash: uploadData.photo_hash,
             latitude: lat,
             longitude: lng,
             health_status: document.getElementById('timeline-health-select').value,
-            notes: document.getElementById('timeline-notes-input').value.trim() || null
+            notes: rawNotes ? `Day ${selectedDay} — ${rawNotes}` : `Day ${selectedDay}`
         };
 
         const logRes = await fetch(`${apiBase}/crops/cycles/${window.selectedCropCycleId}/logs`, {
@@ -3837,7 +4417,7 @@ function renderWizardStep(step) {
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="rec-climate-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-ui);">Village *</label>
                         <input type="text" id="wizard-village" class="form-control" value="${window.claimData.village}" style="width: 100%; padding: 0.85rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;" required>

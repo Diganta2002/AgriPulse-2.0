@@ -797,6 +797,35 @@
         .segment-btn.active {
             background: var(--surface) !important;
             box-shadow: var(--nm-subtle) !important;
+            color: var(--primary) !important;
+        }
+        .login-card::before {
+            display: none !important;
+        }
+        @media (max-width: 1024px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            .login-panel {
+                justify-content: center !important;
+                padding: 4.5rem 1rem 1.5rem !important;
+                width: 100% !important;
+            }
+            .login-card {
+                width: 100% !important;
+                max-width: 440px !important;
+                flex-shrink: 1 !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 1.5rem 1.15rem !important;
+            }
+            .segment-btn {
+                padding: 0.5rem 0.35rem !important;
+                font-size: 0.8rem !important;
+            }
         }
         .form-input {
             background: var(--input-bg) !important;
@@ -1248,7 +1277,8 @@
                 }));
                 
                 showStatus('Welcome back, ' + data.name + '! Redirecting…', 'success');
-                setTimeout(() => { window.location.href = 'app.html'; }, 900);
+                const dest = (data.role === 'buyer' || currentRole === 'buyer') ? 'buyer.html' : 'app.html';
+                setTimeout(() => { window.location.href = dest; }, 900);
             } catch (err) {
                 btnLogin.classList.remove('loading');
                 showStatus('Unable to reach server. Is the backend running on ' + window.AGRIPULSE_API + '?', 'error');

@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriPulse | Buyer Procurement Portal</title>
-    <meta name="description" content="Professional B2B agricultural procurement portal for verified wholesalers, food processors, and retail buyers. Direct farmer sourcing, live mandi pricing, and shipment tracking.">
-    
+    <meta name="description"
+        content="Professional B2B agricultural procurement portal for verified wholesalers, food processors, and retail buyers. Direct farmer sourcing, live mandi pricing, and shipment tracking.">
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
+
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Config -->
     <script src="config.js"></script>
     <link rel="stylesheet" href="theme.css">
@@ -23,40 +27,40 @@
             --primary-hover: hsl(215, 84%, 40%);
             --primary-soft: hsla(215, 84%, 48%, 0.12);
             --primary-border: hsla(215, 84%, 48%, 0.28);
-            
+
             --secondary: hsl(38, 92%, 50%);
             --secondary-soft: hsla(38, 92%, 50%, 0.12);
-            
+
             --accent-blue: hsl(212, 90%, 52%);
             --accent-blue-soft: hsla(212, 90%, 52%, 0.1);
             --accent-purple: hsl(265, 70%, 54%);
             --accent-purple-soft: hsla(265, 70%, 54%, 0.1);
-            
+
             /* Neumorphic base surface: soft cool-slate neutral */
             --bg-main: #e8edf5;
             --surface: #e8edf5;
             --surface-hover: #f0f4fb;
             --surface-alt: #dfe5ef;
-            
+
             --text-main: hsl(220, 24%, 14%);
             --text-muted: hsl(215, 16%, 45%);
             --border: rgba(255, 255, 255, 0.7);
             --border-subtle: rgba(185, 198, 215, 0.45);
-            
+
             --success: hsl(150, 75%, 38%);
             --warning: hsl(38, 92%, 50%);
             --danger: hsl(350, 84%, 48%);
             --info: hsl(210, 90%, 52%);
-            
+
             --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             --font-ui: 'Space Grotesk', system-ui, sans-serif;
-            
+
             --radius-sm: 0.375rem;
             --radius-md: 0.625rem;
             --radius-lg: 1rem;
             --radius-xl: 1.25rem;
             --radius-full: 9999px;
-            
+
             /* Neumorphism Shadow Tokens (Light Mode) - Gentle, Quiet, Zero-Glow */
             --nm-shadow-dark: rgba(160, 175, 195, 0.38);
             --nm-shadow-light: rgba(255, 255, 255, 0.6);
@@ -67,12 +71,12 @@
             --nm-inset: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
             --nm-inset-sm: inset 1px 1px 3px var(--nm-shadow-dark), inset -1px -1px 3px var(--nm-shadow-light);
             --nm-pressed: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
-            
+
             --shadow-xs: var(--nm-subtle);
             --shadow-sm: var(--nm-subtle);
             --shadow-md: var(--nm-raised);
             --shadow-lg: var(--nm-raised-hover);
-            
+
             --sidebar-width: 260px;
             --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -83,12 +87,12 @@
             --surface: #181d26;
             --surface-hover: #1e2430;
             --surface-alt: #13171f;
-            
+
             --text-main: hsl(218, 15%, 92%);
             --text-muted: hsl(218, 10%, 60%);
             --border: rgba(255, 255, 255, 0.07);
             --border-subtle: rgba(255, 255, 255, 0.04);
-            
+
             --primary-soft: hsla(215, 84%, 55%, 0.18);
             --primary-border: hsla(215, 84%, 55%, 0.4);
 
@@ -102,14 +106,16 @@
             --nm-inset: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
             --nm-inset-sm: inset 1px 1px 3px var(--nm-shadow-dark), inset -1px -1px 3px var(--nm-shadow-light);
             --nm-pressed: inset 2px 2px 5px var(--nm-shadow-dark), inset -2px -2px 5px var(--nm-shadow-light);
-            
+
             --shadow-xs: var(--nm-subtle);
             --shadow-sm: var(--nm-subtle);
             --shadow-md: var(--nm-raised);
             --shadow-lg: var(--nm-raised-hover);
         }
 
-        *, *::before, *::after {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -132,7 +138,7 @@
             min-height: 100vh;
         }
 
-                /* ===== SIDEBAR & MOBILE DRAWER ===== */
+        /* ===== SIDEBAR & MOBILE DRAWER ===== */
         .sidebar-backdrop {
             position: fixed;
             inset: 0;
@@ -143,6 +149,7 @@
             pointer-events: none;
             transition: opacity var(--transition);
         }
+
         .sidebar-backdrop.active {
             opacity: 1;
             pointer-events: auto;
@@ -163,6 +170,7 @@
             transform: translateX(-100%);
             transition: transform var(--transition);
         }
+
         .sidebar.open {
             transform: translateX(0);
         }
@@ -385,6 +393,7 @@
             padding: 0.25rem 0;
             scrollbar-width: none;
         }
+
         .topbar-nav::-webkit-scrollbar {
             display: none;
         }
@@ -548,7 +557,7 @@
             align-items: center;
             justify-content: center;
             border: 2px solid var(--surface);
-            box-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
         }
 
         /* User Menu Wrapper & Dropdown */
@@ -634,8 +643,15 @@
         }
 
         @keyframes dropdownIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .dropdown-user-header {
@@ -750,8 +766,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ===== TYPOGRAPHY & HEADERS ===== */
@@ -848,9 +871,17 @@
             gap: 0.25rem;
         }
 
-        .trend-up { color: var(--success); }
-        .trend-down { color: var(--danger); }
-        .trend-neutral { color: var(--text-muted); }
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        .trend-neutral {
+            color: var(--text-muted);
+        }
 
         /* ===== BUTTONS ===== */
         .btn {
@@ -1198,19 +1229,22 @@
             box-shadow: var(--nm-inset-sm);
         }
 
-        .status-badge.placed, .status-badge.pending {
+        .status-badge.placed,
+        .status-badge.pending {
             background: var(--surface);
             color: var(--secondary);
             border: 1px solid hsla(38, 92%, 50%, 0.3);
         }
 
-        .status-badge.dispatched, .status-badge.in-transit {
+        .status-badge.dispatched,
+        .status-badge.in-transit {
             background: var(--surface);
             color: var(--accent-blue);
             border: 1px solid hsla(212, 90%, 52%, 0.3);
         }
 
-        .status-badge.delivered, .status-badge.completed {
+        .status-badge.delivered,
+        .status-badge.completed {
             background: var(--surface);
             color: var(--success);
             border: 1px solid hsla(150, 75%, 38%, 0.3);
@@ -1225,7 +1259,10 @@
         /* ===== MODAL ===== */
         .modal-backdrop {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: rgba(15, 23, 42, 0.65);
             z-index: 100;
             display: none;
@@ -1254,8 +1291,15 @@
         }
 
         @keyframes modalPop {
-            from { transform: scale(0.96); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from {
+                transform: scale(0.96);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .modal-header {
@@ -1442,8 +1486,15 @@
         }
 
         @keyframes toastIn {
-            from { transform: translateY(12px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+            from {
+                transform: translateY(12px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         /* ===== RESPONSIVE ===== */
@@ -1451,6 +1502,7 @@
             .mobile-menu-btn {
                 display: none !important;
             }
+
             .sidebar {
                 display: none;
             }
@@ -1460,6 +1512,7 @@
             .search-container {
                 width: 150px;
             }
+
             .search-container:focus-within {
                 width: 190px;
             }
@@ -1469,35 +1522,226 @@
             .topbar-nav {
                 display: none;
             }
+
             .mobile-menu-btn {
                 display: flex !important;
             }
+
             .search-container {
                 width: 180px;
             }
         }
 
         @media (max-width: 640px) {
-            .topbar {
-                padding: 0.5rem 1rem;
-                gap: 0.5rem;
+
+            html,
+            body {
+                max-width: 100%;
+                overflow-x: hidden;
             }
+
+            .main-wrapper {
+                min-width: 0 !important;
+                width: 100% !important;
+            }
+
+            .topbar {
+                padding: 0.45rem 0.6rem !important;
+                gap: 0.35rem !important;
+            }
+
+            .topbar-left {
+                gap: 0.4rem !important;
+                min-width: 0;
+            }
+
+            .topbar-brand {
+                gap: 0.4rem !important;
+            }
+
+            .topbar-brand-icon {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 0.95rem !important;
+            }
+
+            .topbar-brand-title {
+                font-size: 0.92rem !important;
+            }
+
+            .topbar-brand-sub,
+            .b2b-badge {
+                display: none !important;
+            }
+
+            .topbar-right {
+                gap: 0.25rem !important;
+                flex-shrink: 0;
+            }
+
+            .topbar-btn,
+            .mobile-menu-btn {
+                width: 32px !important;
+                height: 32px !important;
+                padding: 0 !important;
+            }
+
             .search-container {
                 display: none;
             }
+
+            .user-chip {
+                padding: 0.16rem 0.35rem 0.16rem 0.16rem !important;
+                gap: 0.2rem !important;
+            }
+
+            .user-chip .user-avatar {
+                width: 26px !important;
+                height: 26px !important;
+                font-size: 0.7rem !important;
+            }
+
             .user-chip .user-name {
                 display: none;
             }
+
+            .user-dropdown {
+                right: 0 !important;
+                left: auto !important;
+                width: 245px !important;
+                max-width: calc(100vw - 1.25rem) !important;
+            }
+
             .content-body {
-                padding: 1.25rem 1rem;
+                padding: 1rem !important;
+            }
+
+            .catalog-grid,
+            .metrics-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .section-header {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.75rem !important;
+            }
+
+            .table-card,
+            .table-responsive {
+                overflow-x: visible !important;
+                max-width: 100%;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+
+            .table-card table {
+                min-width: 0 !important;
+                width: 100%;
+                display: block;
+            }
+
+            .table-card thead {
+                display: none;
+            }
+
+            #orders-table-body {
+                display: flex;
+                flex-direction: column;
+                gap: 0.85rem;
+            }
+
+            #orders-table-body tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 0.45rem 0.75rem;
+                padding: 1rem;
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                border: 1px solid var(--border);
+                box-shadow: var(--nm-subtle);
+                align-items: center;
+            }
+
+            #orders-table-body td {
+                display: block;
+                padding: 0 !important;
+                border: none !important;
+                white-space: normal !important;
+                text-align: left !important;
+            }
+
+            #orders-table-body td:nth-child(1) {
+                grid-column: 1 / 2;
+            }
+
+            #orders-table-body td:nth-child(8) {
+                grid-column: 2 / 3;
+                justify-self: end;
+            }
+
+            #orders-table-body td:nth-child(2) {
+                grid-column: 1 / -1;
+            }
+
+            #orders-table-body td:nth-child(3) {
+                grid-column: 1 / -1;
+                font-size: 0.82rem;
+                color: var(--text-muted);
+            }
+
+            #orders-table-body td:nth-child(4) {
+                grid-column: 1 / 2;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            #orders-table-body td:nth-child(5) {
+                grid-column: 2 / 3;
+                justify-self: end;
+                font-size: 0.82rem;
+            }
+
+            #orders-table-body td:nth-child(6) {
+                grid-column: 1 / 2;
+                font-size: 1.05rem;
+            }
+
+            #orders-table-body td:nth-child(7) {
+                grid-column: 2 / 3;
+                justify-self: end;
+            }
+
+            #orders-table-body td:nth-child(9) {
+                grid-column: 1 / -1;
+                padding-top: 0.55rem !important;
+                margin-top: 0.25rem;
+                border-top: 1px solid var(--border-subtle) !important;
+            }
+
+            #orders-table-body td:nth-child(9) .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            #panel-profile [style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            #panel-profile>div>div {
+                padding: 1.15rem !important;
+                min-width: 0;
             }
         }
     </style>
 </head>
+
 <body>
 
     <div class="portal-layout">
-        
+
         <!-- Mobile Drawer Backdrop -->
         <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
 
@@ -1524,9 +1768,6 @@
                     <i class="ph ph-clipboard-text"></i> Procurement Orders
                     <span class="nav-badge" id="nav-badge-orders" style="display:none;">0</span>
                 </div>
-                <div class="nav-link" onclick="switchBuyerPanel('rfq')" id="nav-rfq">
-                    <i class="ph ph-file-plus"></i> Bulk Demand / RFQ
-                </div>
 
                 <div class="nav-category">Facilities & Mandis</div>
                 <div class="nav-link" onclick="switchBuyerPanel('mandis')" id="nav-mandis">
@@ -1543,7 +1784,9 @@
                 <a href="index.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:flex-start;">
                     <i class="ph ph-arrow-left"></i> AgriPulse Home
                 </a>
-                <button class="btn btn-outline btn-sm" style="width:100%;justify-content:flex-start;color:var(--danger);border-color:var(--danger);" onclick="logoutBuyer()">
+                <button class="btn btn-outline btn-sm"
+                    style="width:100%;justify-content:flex-start;color:var(--danger);border-color:var(--danger);"
+                    onclick="logoutBuyer()">
                     <i class="ph ph-sign-out"></i> Logout
                 </button>
             </div>
@@ -1551,7 +1794,7 @@
 
         <!-- ===== MAIN CONTENT ===== -->
         <main class="main-workspace">
-            
+
             <!-- Topbar Header / Navigation Bar -->
             <header class="topbar">
                 <div class="topbar-left">
@@ -1575,25 +1818,25 @@
 
                 <!-- Navigation Tabs in the Top Nav Bar -->
                 <nav class="topbar-nav" id="topbar-nav" aria-label="Buyer Navigation">
-                    <button class="top-nav-link active" onclick="switchBuyerPanel('catalog')" id="top-nav-catalog" title="Live Market Produce">
+                    <button class="top-nav-link active" onclick="switchBuyerPanel('catalog')" id="top-nav-catalog"
+                        title="Live Market Produce">
                         <i class="ph ph-shopping-bag-open"></i>
                         <span>Produce</span>
                         <span class="top-nav-badge" id="top-nav-badge-catalog">0</span>
                     </button>
-                    <button class="top-nav-link" onclick="switchBuyerPanel('orders')" id="top-nav-orders" title="Procurement Orders">
+                    <button class="top-nav-link" onclick="switchBuyerPanel('orders')" id="top-nav-orders"
+                        title="Procurement Orders">
                         <i class="ph ph-clipboard-text"></i>
                         <span>Orders</span>
                         <span class="top-nav-badge" id="top-nav-badge-orders" style="display:none;">0</span>
                     </button>
-                    <button class="top-nav-link" onclick="switchBuyerPanel('rfq')" id="top-nav-rfq" title="Bulk Demand / RFQ Desk">
-                        <i class="ph ph-file-plus"></i>
-                        <span>Bulk RFQ</span>
-                    </button>
-                    <button class="top-nav-link" onclick="switchBuyerPanel('mandis')" id="top-nav-mandis" title="Nearby Mandis & Storage Warehouses">
+                    <button class="top-nav-link" onclick="switchBuyerPanel('mandis')" id="top-nav-mandis"
+                        title="Nearby Mandis & Storage Warehouses">
                         <i class="ph ph-buildings"></i>
                         <span>Mandis</span>
                     </button>
-                    <button class="top-nav-link" onclick="switchBuyerPanel('profile')" id="top-nav-profile" title="Business Verification & Profile Details">
+                    <button class="top-nav-link" onclick="switchBuyerPanel('profile')" id="top-nav-profile"
+                        title="Business Verification & Profile Details">
                         <i class="ph ph-shield-check"></i>
                         <span>Verification</span>
                     </button>
@@ -1602,7 +1845,8 @@
                 <div class="topbar-right">
                     <div class="search-container">
                         <i class="ph ph-magnifying-glass"></i>
-                        <input type="text" id="global-search" placeholder="Search produce, mandis…" oninput="handleSearch(this.value)">
+                        <input type="text" id="global-search" placeholder="Search produce, mandis…"
+                            oninput="handleSearch(this.value)">
                     </div>
 
                     <button class="action-icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
@@ -1616,7 +1860,8 @@
 
                     <!-- User Profile Menu with Dropdown -->
                     <div class="user-menu-wrapper" id="user-menu-wrapper">
-                        <button class="user-chip" id="user-chip-btn" onclick="toggleUserDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Account Menu">
+                        <button class="user-chip" id="user-chip-btn" onclick="toggleUserDropdown(event)"
+                            aria-expanded="false" aria-haspopup="true" title="Account Menu">
                             <div class="user-avatar" id="top-user-avatar">B</div>
                             <span class="user-name" id="top-user-name">Verified Buyer</span>
                             <i class="ph ph-caret-down user-caret"></i>
@@ -1627,7 +1872,8 @@
                                 <div class="dropdown-user-name" id="dropdown-user-name">Verified Agro Buyer</div>
                                 <div class="dropdown-user-email" id="dropdown-user-email">buyer@agripulse.com</div>
                                 <span class="dropdown-user-badge">
-                                    <i class="ph-fill ph-seal-check"></i> <span id="dropdown-user-tier">Tier 1 Verified Wholesaler</span>
+                                    <i class="ph-fill ph-seal-check"></i> <span id="dropdown-user-tier">Tier 1 Verified
+                                        Wholesaler</span>
                                 </span>
                             </div>
                             <button class="dropdown-item" onclick="switchBuyerPanel('profile'); closeUserDropdown();">
@@ -1666,14 +1912,12 @@
                     <div class="section-header">
                         <div>
                             <h1 class="section-title">Direct Farm Produce</h1>
-                            <p class="section-desc">Source authenticated harvest batches straight from verified agricultural producers.</p>
+                            <p class="section-desc">Source authenticated harvest batches straight from verified
+                                agricultural producers.</p>
                         </div>
                         <div style="display:flex;gap:0.5rem;">
                             <button class="btn btn-outline" onclick="loadListings()">
                                 <i class="ph ph-arrows-clockwise"></i> Refresh
-                            </button>
-                            <button class="btn btn-primary" onclick="switchBuyerPanel('rfq')">
-                                <i class="ph ph-plus-circle"></i> Post Bulk RFQ
                             </button>
                         </div>
                     </div>
@@ -1683,15 +1927,20 @@
                         <div class="metric-card">
                             <div class="metric-header">
                                 <span class="metric-label">Active Lots</span>
-                                <div class="metric-icon-box" style="background:var(--primary-soft);color:var(--primary);"><i class="ph-fill ph-plant"></i></div>
+                                <div class="metric-icon-box"
+                                    style="background:var(--primary-soft);color:var(--primary);"><i
+                                        class="ph-fill ph-plant"></i></div>
                             </div>
                             <div class="metric-val" id="metric-total-crops">--</div>
-                            <span class="metric-trend trend-up"><i class="ph ph-trend-up"></i> Verified quality lots</span>
+                            <span class="metric-trend trend-up"><i class="ph ph-trend-up"></i> Verified quality
+                                lots</span>
                         </div>
                         <div class="metric-card">
                             <div class="metric-header">
                                 <span class="metric-label">Average Rate</span>
-                                <div class="metric-icon-box" style="background:var(--accent-blue-soft);color:var(--accent-blue);"><i class="ph-fill ph-currency-inr"></i></div>
+                                <div class="metric-icon-box"
+                                    style="background:var(--accent-blue-soft);color:var(--accent-blue);"><i
+                                        class="ph-fill ph-currency-inr"></i></div>
                             </div>
                             <div class="metric-val" id="metric-avg-rate">₹2,450</div>
                             <span class="metric-trend trend-neutral">Fair MSP Benchmarked</span>
@@ -1699,7 +1948,9 @@
                         <div class="metric-card">
                             <div class="metric-header">
                                 <span class="metric-label">Delivery Network</span>
-                                <div class="metric-icon-box" style="background:var(--secondary-soft);color:var(--secondary);"><i class="ph-fill ph-truck"></i></div>
+                                <div class="metric-icon-box"
+                                    style="background:var(--secondary-soft);color:var(--secondary);"><i
+                                        class="ph-fill ph-truck"></i></div>
                             </div>
                             <div class="metric-val">100% Mandi Covered</div>
                             <span class="metric-trend trend-up"><i class="ph ph-shield-check"></i> Escrow Secured</span>
@@ -1739,7 +1990,8 @@
                     <div class="section-header">
                         <div>
                             <h1 class="section-title">Procurement Orders</h1>
-                            <p class="section-desc">Track active shipments, order history, gate passes, and download tax invoices.</p>
+                            <p class="section-desc">Track active shipments, order history, gate passes, and download tax
+                                invoices.</p>
                         </div>
                         <button class="btn btn-outline" onclick="renderBuyerOrders()">
                             <i class="ph ph-arrows-clockwise"></i> Refresh Orders
@@ -1772,84 +2024,6 @@
                 </section>
 
                 <!-- ══════════════════════════════════════════════════ -->
-                <!-- PANEL 3: REQUEST FOR QUOTATION (RFQ)              -->
-                <!-- ══════════════════════════════════════════════════ -->
-                <section class="panel" id="panel-rfq">
-                    <div class="section-header">
-                        <div>
-                            <h1 class="section-title">Bulk Procurement Desk (RFQ)</h1>
-                            <p class="section-desc">Broadcast high-volume purchase tenders directly to verified regional farming clusters.</p>
-                        </div>
-                    </div>
-
-                    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;align-items:start;">
-                        <!-- RFQ Form Card -->
-                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-xs);">
-                            <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.25rem;">Create New Purchase Requirement</h3>
-                            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.25rem;">Farmers within your destination radius will be alerted instantly.</p>
-
-                            <form id="rfq-form" onsubmit="submitRFQ(event)">
-                                <div class="form-group" style="margin-bottom:1rem;">
-                                    <label class="form-label">Commodity / Crop</label>
-                                    <input type="text" class="form-input" id="rfq-crop" placeholder="e.g. Sharbati Wheat, Basmati Rice" required>
-                                </div>
-
-                                <div class="form-row" style="margin-bottom:1rem;">
-                                    <div class="form-group">
-                                        <label class="form-label">Target Quantity</label>
-                                        <input type="number" class="form-input" id="rfq-qty" placeholder="e.g. 50" min="1" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Unit</label>
-                                        <select class="form-input" id="rfq-unit">
-                                            <option value="Quintals">Quintals</option>
-                                            <option value="Metric Tonnes">Metric Tonnes</option>
-                                            <option value="Kilograms">Kilograms</option>
-                                            <option value="Crates">Crates</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="form-row" style="margin-bottom:1rem;">
-                                    <div class="form-group">
-                                        <label class="form-label">Max Target Rate (₹/Unit)</label>
-                                        <input type="number" class="form-input" id="rfq-rate" placeholder="e.g. 2300" min="1" required>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="form-label">Required By Date</label>
-                                        <input type="date" class="form-input" id="rfq-date" required>
-                                    </div>
-                                </div>
-
-                                <div class="form-group" style="margin-bottom:1rem;">
-                                    <label class="form-label">Delivery Mandi / Warehouse Hub</label>
-                                    <input type="text" class="form-input" id="rfq-dest" placeholder="e.g. Azadpur Mandi, Delhi or Vashi APMC" required>
-                                </div>
-
-                                <div class="form-group" style="margin-bottom:1.25rem;">
-                                    <label class="form-label">Specifications & Quality Criteria</label>
-                                    <textarea class="form-input" id="rfq-notes" placeholder="e.g. Moisture content < 12%, pesticide residue free, clean sorted batch."></textarea>
-                                </div>
-
-                                <button type="submit" class="btn btn-primary" style="width:100%;">
-                                    <i class="ph ph-paper-plane-tilt"></i> Broadcast Purchase Demand
-                                </button>
-                            </form>
-                        </div>
-
-                        <!-- Active RFQs List -->
-                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-xs);">
-                            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
-                                <h3 style="font-size:1.1rem;font-weight:700;">Active Tender Demands</h3>
-                                <span class="status-pill"><i class="ph ph-broadcast"></i> Live Dispatch</span>
-                            </div>
-                            <div id="rfq-list-container" style="display:flex;flex-direction:column;gap:0.75rem;">
-                                <!-- Dynamic RFQ cards -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- ══════════════════════════════════════════════════ -->
                 <!-- PANEL 4: MANDIS & WAREHOUSES                      -->
                 <!-- ══════════════════════════════════════════════════ -->
@@ -1857,7 +2031,8 @@
                     <div class="section-header">
                         <div>
                             <h1 class="section-title">Regional Storage & APMC Mandis</h1>
-                            <p class="section-desc">Locate affiliated cold storage hubs, government warehouses, and market yards.</p>
+                            <p class="section-desc">Locate affiliated cold storage hubs, government warehouses, and
+                                market yards.</p>
                         </div>
                     </div>
 
@@ -1873,7 +2048,8 @@
                     <div class="section-header">
                         <div>
                             <h1 class="section-title">Business Verification & Account</h1>
-                            <p class="section-desc">Manage verified credentials, trade licenses, delivery addresses, and banking info.</p>
+                            <p class="section-desc">Manage verified credentials, trade licenses, delivery addresses, and
+                                banking info.</p>
                         </div>
                         <div>
                             <button class="btn btn-primary" onclick="openEditProfileModal()">
@@ -1884,93 +2060,131 @@
 
                     <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:1.5rem;">
                         <!-- Buyer Verified Credentials Card -->
-                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
-                            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                        <div
+                            style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
+                            <div
+                                style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
                                 <div style="display:flex;align-items:center;gap:1rem;">
-                                    <div style="width:64px;height:64px;border-radius:var(--radius-md);background:linear-gradient(145deg, hsl(215,84%,52%), hsl(215,84%,42%));color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;box-shadow:var(--nm-subtle);flex-shrink:0;">
+                                    <div
+                                        style="width:64px;height:64px;border-radius:var(--radius-md);background:linear-gradient(145deg, hsl(215,84%,52%), hsl(215,84%,42%));color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;box-shadow:var(--nm-subtle);flex-shrink:0;">
                                         <i class="ph-fill ph-check-circle"></i>
                                     </div>
                                     <div>
-                                        <h2 id="profile-biz-name" style="font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;">Verified Agro Buyer</h2>
-                                        <p style="font-size:0.85rem;color:var(--text-muted);" id="profile-email">buyer@agripulse.com</p>
-                                        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.35rem;flex-wrap:wrap;">
+                                        <h2 id="profile-biz-name"
+                                            style="font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;">Verified
+                                            Agro Buyer</h2>
+                                        <p style="font-size:0.85rem;color:var(--text-muted);" id="profile-email">
+                                            buyer@agripulse.com</p>
+                                        <div
+                                            style="display:flex;align-items:center;gap:0.5rem;margin-top:0.35rem;flex-wrap:wrap;">
                                             <span class="status-pill" id="profile-tier-pill">
-                                                <i class="ph ph-shield-check"></i> <span id="profile-tier">Tier 1 Verified Wholesaler</span>
+                                                <i class="ph ph-shield-check"></i> <span id="profile-tier">Tier 1
+                                                    Verified Wholesaler</span>
                                             </span>
                                             <span style="font-size:0.75rem;color:var(--text-muted);font-weight:500;">
-                                                <i class="ph ph-phone"></i> <span id="profile-phone">+91 98765 43210</span>
+                                                <i class="ph ph-phone"></i> <span id="profile-phone">+91 98765
+                                                    43210</span>
                                             </span>
                                         </div>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary btn-sm" onclick="openEditProfileModal()" title="Edit Buyer Details">
+                                <button class="btn btn-primary btn-sm" onclick="openEditProfileModal()"
+                                    title="Edit Buyer Details">
                                     <i class="ph ph-pencil-simple"></i> Edit Details
                                 </button>
                             </div>
-                            
+
                             <hr style="border:none;border-top:1px solid var(--border-subtle);">
 
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;font-size:0.875rem;">
-                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit GSTIN">
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);"
+                                    onclick="openEditProfileModal()" title="Click to edit GSTIN">
                                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">GSTIN Identification</span>
-                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                        <span
+                                            style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">GSTIN
+                                            Identification</span>
+                                        <i class="ph ph-pencil-simple"
+                                            style="color:var(--primary);font-size:0.85rem;"></i>
                                     </div>
-                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;" id="profile-gstin">27AAACR5124A1Z9</div>
+                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;"
+                                        id="profile-gstin">27AAACR5124A1Z9</div>
                                 </div>
-                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit FSSAI License">
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);cursor:pointer;transition:all var(--transition);"
+                                    onclick="openEditProfileModal()" title="Click to edit FSSAI License">
                                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">FSSAI Trade License</span>
-                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                        <span
+                                            style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">FSSAI
+                                            Trade License</span>
+                                        <i class="ph ph-pencil-simple"
+                                            style="color:var(--primary);font-size:0.85rem;"></i>
                                     </div>
-                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;" id="profile-fssai">11521018000412</div>
+                                    <div style="font-family:var(--font-ui);font-weight:700;font-size:0.95rem;color:var(--text-main);margin-top:0.25rem;"
+                                        id="profile-fssai">11521018000412</div>
                                 </div>
-                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit Delivery Hub">
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);"
+                                    onclick="openEditProfileModal()" title="Click to edit Delivery Hub">
                                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Primary Delivery Hub & Mandi Yard</span>
-                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                        <span
+                                            style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Primary
+                                            Delivery Hub & Mandi Yard</span>
+                                        <i class="ph ph-pencil-simple"
+                                            style="color:var(--primary);font-size:0.85rem;"></i>
                                     </div>
-                                    <div style="font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;" id="profile-address">Indore Wholesale Mandi, Madhya Pradesh</div>
+                                    <div style="font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;"
+                                        id="profile-address">Indore Wholesale Mandi, Madhya Pradesh</div>
                                 </div>
-                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);" onclick="openEditProfileModal()" title="Click to edit Settlement Bank">
+                                <div style="background:var(--surface);padding:0.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);box-shadow:var(--nm-subtle);grid-column:1 / -1;cursor:pointer;transition:all var(--transition);"
+                                    onclick="openEditProfileModal()" title="Click to edit Settlement Bank">
                                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Settlement Account & Escrow</span>
-                                        <i class="ph ph-pencil-simple" style="color:var(--primary);font-size:0.85rem;"></i>
+                                        <span
+                                            style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:0.04em;">Settlement
+                                            Account & Escrow</span>
+                                        <i class="ph ph-pencil-simple"
+                                            style="color:var(--primary);font-size:0.85rem;"></i>
                                     </div>
-                                    <div style="font-family:var(--font-ui);font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;" id="profile-bank">HDFC Bank (Mandi Escrow Linked)</div>
+                                    <div style="font-family:var(--font-ui);font-weight:600;font-size:0.9rem;color:var(--text-main);margin-top:0.25rem;"
+                                        id="profile-bank">HDFC Bank (Mandi Escrow Linked)</div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Platform Security & Session Controls -->
-                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
+                        <div
+                            style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;box-shadow:var(--nm-raised);">
                             <div>
-                                <h3 style="font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;">Platform Security & Governance</h3>
-                                <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;">Trade settlements, Mandi e-invoicing, and escrow protection protocols.</p>
+                                <h3 style="font-size:1.15rem;font-weight:700;letter-spacing:-0.02em;">Platform Security
+                                    & Governance</h3>
+                                <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;">Trade
+                                    settlements, Mandi e-invoicing, and escrow protection protocols.</p>
                             </div>
 
                             <div style="display:flex;flex-direction:column;gap:0.75rem;">
                                 <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;">
-                                    <i class="ph-fill ph-shield-check" style="color:var(--success);font-size:1.25rem;"></i>
+                                    <i class="ph-fill ph-shield-check"
+                                        style="color:var(--success);font-size:1.25rem;"></i>
                                     <div>
                                         <strong>Mandi Trade Escrow:</strong>
-                                        <div style="color:var(--text-muted);font-size:0.78rem;">Settlement funds disbursed only upon digital lot weighment verification.</div>
+                                        <div style="color:var(--text-muted);font-size:0.78rem;">Settlement funds
+                                            disbursed only upon digital lot weighment verification.</div>
                                     </div>
                                 </div>
                                 <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;">
-                                    <i class="ph-fill ph-file-lock" style="color:var(--accent-blue);font-size:1.25rem;"></i>
+                                    <i class="ph-fill ph-file-lock"
+                                        style="color:var(--accent-blue);font-size:1.25rem;"></i>
                                     <div>
                                         <strong>GSTIN Compliance:</strong>
-                                        <div style="color:var(--text-muted);font-size:0.78rem;">Automated e-Way bills generated for interstate logistics routes.</div>
+                                        <div style="color:var(--text-muted);font-size:0.78rem;">Automated e-Way bills
+                                            generated for interstate logistics routes.</div>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:auto;">
                                 <button class="btn btn-outline" onclick="openEditProfileModal()">
                                     <i class="ph ph-gear"></i> Update Credentials & Hub
                                 </button>
-                                <button class="btn btn-outline" onclick="showToast('Security Key Verified', 'Digital mandi trade certificate 256-bit signature active.', 'info')">
+                                <button class="btn btn-outline"
+                                    onclick="showToast('Security Key Verified', 'Digital mandi trade certificate 256-bit signature active.', 'info')">
                                     <i class="ph ph-lock-key"></i> Verify Security Keys
                                 </button>
                                 <button class="btn btn-danger" onclick="logoutBuyer()">
@@ -2018,7 +2232,8 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" onclick="closeInvoiceModal()">Close</button>
-                <button class="btn btn-primary" onclick="window.print()"><i class="ph ph-printer"></i> Print Receipt</button>
+                <button class="btn btn-primary" onclick="window.print()"><i class="ph ph-printer"></i> Print
+                    Receipt</button>
             </div>
         </div>
     </div>
@@ -2051,15 +2266,18 @@
                 <button class="modal-close-btn" onclick="closeEditProfileModal()"><i class="ph ph-x"></i></button>
             </div>
             <div class="modal-body" style="padding:1.5rem;display:flex;flex-direction:column;gap:1.15rem;">
-                <div style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:var(--radius-md);padding:0.75rem 1rem;font-size:0.8rem;color:var(--text-main);display:flex;align-items:center;gap:0.6rem;">
+                <div
+                    style="background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:var(--radius-md);padding:0.75rem 1rem;font-size:0.8rem;color:var(--text-main);display:flex;align-items:center;gap:0.6rem;">
                     <i class="ph ph-info" style="color:var(--primary);font-size:1.25rem;flex-shrink:0;"></i>
-                    <span><strong>Buyer Onboarding & Profile Setup:</strong> Edit your official trade credentials below. Updated details automatically sync with invoices, gate passes, and wholesale RFQs.</span>
+                    <span><strong>Buyer Onboarding & Profile Setup:</strong> Edit your official trade credentials below.
+                        Updated details automatically sync with invoices, gate passes, and wholesale RFQs.</span>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
                     <div>
                         <label class="form-label" for="edit-biz-name">Company / Buyer Name *</label>
-                        <input type="text" class="form-input" id="edit-biz-name" placeholder="e.g. Kisan Mandi Traders Pvt Ltd" required>
+                        <input type="text" class="form-input" id="edit-biz-name"
+                            placeholder="e.g. Kisan Mandi Traders Pvt Ltd" required>
                     </div>
                     <div>
                         <label class="form-label" for="edit-biz-type">Buyer Category / Party *</label>
@@ -2077,7 +2295,8 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
                     <div>
                         <label class="form-label" for="edit-biz-email">Official Email Address *</label>
-                        <input type="email" class="form-input" id="edit-biz-email" placeholder="e.g. procurement@company.com" required>
+                        <input type="email" class="form-input" id="edit-biz-email"
+                            placeholder="e.g. procurement@company.com" required>
                     </div>
                     <div>
                         <label class="form-label" for="edit-biz-phone">Contact Phone / WhatsApp *</label>
@@ -2088,34 +2307,41 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
                     <div>
                         <label class="form-label" for="edit-biz-gstin">GSTIN Identification No. *</label>
-                        <input type="text" class="form-input" id="edit-biz-gstin" placeholder="e.g. 27AAACR5124A1Z9" style="font-family:var(--font-ui);text-transform:uppercase;">
+                        <input type="text" class="form-input" id="edit-biz-gstin" placeholder="e.g. 27AAACR5124A1Z9"
+                            style="font-family:var(--font-ui);text-transform:uppercase;">
                     </div>
                     <div>
                         <label class="form-label" for="edit-biz-fssai">FSSAI Trade License *</label>
-                        <input type="text" class="form-input" id="edit-biz-fssai" placeholder="e.g. 11521018000412" style="font-family:var(--font-ui);">
+                        <input type="text" class="form-input" id="edit-biz-fssai" placeholder="e.g. 11521018000412"
+                            style="font-family:var(--font-ui);">
                     </div>
                 </div>
 
                 <div>
                     <label class="form-label" for="edit-biz-hub">Primary Delivery Hub / Mandi Yard *</label>
-                    <input type="text" class="form-input" id="edit-biz-hub" placeholder="e.g. Indore Wholesale Mandi, Madhya Pradesh">
+                    <input type="text" class="form-input" id="edit-biz-hub"
+                        placeholder="e.g. Indore Wholesale Mandi, Madhya Pradesh">
                 </div>
 
                 <div>
                     <label class="form-label" for="edit-biz-bank">Settlement Bank & Escrow Account *</label>
-                    <input type="text" class="form-input" id="edit-biz-bank" placeholder="e.g. HDFC Bank (A/C: ****5412, Mandi Escrow Linked)">
+                    <input type="text" class="form-input" id="edit-biz-bank"
+                        placeholder="e.g. HDFC Bank (A/C: ****5412, Mandi Escrow Linked)">
                 </div>
 
                 <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.25rem;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="fillSampleBuyerProfile()" title="Pre-fill with standard demo credentials">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="fillSampleBuyerProfile()"
+                        title="Pre-fill with standard demo credentials">
                         <i class="ph ph-magic-wand"></i> Fill Sample Details
                     </button>
                     <span style="font-size:0.75rem;color:var(--text-muted);">All changes persist to local session</span>
                 </div>
             </div>
-            <div class="modal-footer" style="padding:1rem 1.5rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:flex-end;gap:0.75rem;">
+            <div class="modal-footer"
+                style="padding:1rem 1.5rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:flex-end;gap:0.75rem;">
                 <button class="btn btn-outline" onclick="closeEditProfileModal()">Cancel</button>
-                <button class="btn btn-primary" onclick="saveBuyerProfile()"><i class="ph ph-check-circle"></i> Save Business Details</button>
+                <button class="btn btn-primary" onclick="saveBuyerProfile()"><i class="ph ph-check-circle"></i> Save
+                    Business Details</button>
             </div>
         </div>
     </div>
@@ -2316,15 +2542,15 @@
         function loadListings() {
             const listings = getListings().filter(l => l.status === 'active');
             const container = document.getElementById('catalog-container');
-            
+
             // Apply category filter
-            let filtered = currentCategory === 'All' 
-                ? listings 
+            let filtered = currentCategory === 'All'
+                ? listings
                 : listings.filter(l => (l.category || '').toLowerCase() === currentCategory.toLowerCase());
 
             // Apply search filter
             if (searchQuery) {
-                filtered = filtered.filter(l => 
+                filtered = filtered.filter(l =>
                     (l.crop || '').toLowerCase().includes(searchQuery) ||
                     (l.farmer || '').toLowerCase().includes(searchQuery) ||
                     (l.location || '').toLowerCase().includes(searchQuery)
@@ -2332,10 +2558,10 @@
             }
 
             // Apply sort
-            if (currentSort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
-            if (currentSort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
-            if (currentSort === 'qty-desc') filtered.sort((a,b) => (b.qty || 0) - (a.qty || 0));
-            if (currentSort === 'latest') filtered.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (currentSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (currentSort === 'qty-desc') filtered.sort((a, b) => (b.qty || 0) - (a.qty || 0));
+            if (currentSort === 'latest') filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
             // Metrics update
             document.getElementById('metric-total-crops').textContent = filtered.length;
@@ -2549,7 +2775,7 @@
                 buyerHub: profile.address || 'Indore Wholesale Mandi, Madhya Pradesh',
                 buyerGstin: profile.gstin || '27AAACR5124A1Z9',
                 buyerPhone: profile.phone || '+91 98765 43210',
-                qty: cart.reduce((a,c) => a + (c.qty || 1), 0),
+                qty: cart.reduce((a, c) => a + (c.qty || 1), 0),
                 total: grandTotal,
                 date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
                 status: 'Dispatched',
@@ -2562,10 +2788,18 @@
             saveOrders(existingOrders);
 
             const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
-            fetch(`${apiBase}/market/orders`, {
+            fetch(`${apiBase}/marketplace/orders`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: newOrder.id, buyer_name: buyerName, items: cart, total: grandTotal, status: newOrder.payment || 'Escrow Paid' })
+                body: JSON.stringify({
+                    order_code: newOrder.id,
+                    buyer_name: buyerName,
+                    buyer_phone: newOrder.buyerPhone,
+                    buyer_hub: newOrder.buyerHub,
+                    items: cart,
+                    total: grandTotal,
+                    status: 'confirmed'
+                })
             }).catch(err => console.warn('Backend buyer order sync skipped:', err));
 
             // Empty cart
@@ -3055,7 +3289,7 @@
                 currentUser.address = updatedProfile.address;
                 currentUser.role = 'buyer';
                 localStorage.setItem(LS_USER, JSON.stringify(currentUser));
-            } catch (e) {}
+            } catch (e) { }
 
             renderBuyerProfile();
             closeEditProfileModal();
@@ -3102,6 +3336,7 @@
             return {
                 id: String(item.id),
                 crop: item.crop_name,
+                category: item.variety || 'Grains',
                 variety: item.variety || '',
                 price: item.price_per_unit,
                 qty: item.quantity,
@@ -3112,10 +3347,12 @@
                 distance_km: item.distance_km,
                 farmer: item.farmer_name || 'Verified Farmer',
                 phone: item.contact_phone || '',
+                desc: item.description || '',
                 image: photo,
                 status: item.status === 'available' ? 'active' : (item.status || 'active'),
                 verified: !!item.is_verified_cultivation,
-                delivery: item.delivery_options || 'Farm Pickup / Local Delivery'
+                delivery: item.delivery_options || 'Farm Pickup / Local Delivery',
+                createdAt: item.created_at ? new Date(item.created_at).getTime() : Date.now()
             };
         }
 
@@ -3151,4 +3388,5 @@
         });
     </script>
 </body>
+
 </html>

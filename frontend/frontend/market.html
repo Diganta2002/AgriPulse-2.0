@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgriPulse | Market Intelligence Dashboard</title>
-    <meta name="description" content="AgriPulse Market Intelligence Dashboard — real-time crop pricing, nearby market/warehouse analysis, travel cost optimization, and smart selling channel recommendations for farmers and buyers.">
+    <meta name="description"
+        content="AgriPulse Market Intelligence Dashboard — real-time crop pricing, nearby market/warehouse analysis, travel cost optimization, and smart selling channel recommendations for farmers and buyers.">
     <script src="config.js"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <style>
         /* ===== TOKENS ===== */
         :root {
-            --primary: hsl(24, 95%, 48%);
-            --primary-hover: hsl(24, 95%, 40%);
-            --primary-soft: hsla(24, 95%, 48%, 0.12);
-            --primary-border: hsla(24, 95%, 48%, 0.28);
+            --primary: hsl(150, 78%, 40%);
+            --primary-hover: hsl(150, 78%, 35%);
+            --primary-soft: hsla(150, 78%, 40%, 0.12);
+            --primary-border: hsla(150, 78%, 40%, 0.28);
             --secondary: hsl(38, 92%, 50%);
             --secondary-hover: hsl(38, 92%, 44%);
             --secondary-soft: hsla(38, 92%, 50%, 0.12);
@@ -64,6 +68,7 @@
             --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             --sidebar-width: 270px;
         }
+
         [data-theme='dark'] {
             /* Neumorphic base: deep warm obsidian */
             --background: #171513;
@@ -96,8 +101,18 @@
         }
 
         /* ===== RESET ===== */
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: var(--font-body);
             background: var(--background);
@@ -106,8 +121,20 @@
             overflow-x: hidden;
             transition: background-color var(--transition), color var(--transition);
         }
-        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; }
-        a { text-decoration: none; color: inherit; }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
         /* ===== LAYOUT ===== */
         .dashboard-layout {
@@ -130,6 +157,7 @@
             z-index: 100;
             transition: transform var(--transition);
         }
+
         .sidebar-logo {
             padding: 1.5rem 1.75rem;
             font-family: var(--font-heading);
@@ -140,8 +168,25 @@
             gap: 0.6rem;
             border-bottom: 1px solid var(--border-subtle);
         }
-        .sidebar-logo i { color: var(--primary); font-size: 1.75rem; filter: drop-shadow(2px 2px 4px var(--nm-shadow-dark)); }
-        .sidebar-logo span { font-size: 0.7rem; font-family: var(--font-ui); color: var(--accent-blue); background: var(--surface); box-shadow: var(--nm-inset-sm); border: 1px solid hsla(210,90%,55%,0.2); padding: 0.15rem 0.5rem; border-radius: var(--radius-full); font-weight: 600; margin-left: 0.35rem; }
+
+        .sidebar-logo i {
+            color: var(--primary);
+            font-size: 1.75rem;
+            filter: drop-shadow(2px 2px 4px var(--nm-shadow-dark));
+        }
+
+        .sidebar-logo span {
+            font-size: 0.7rem;
+            font-family: var(--font-ui);
+            color: var(--accent-blue);
+            background: var(--surface);
+            box-shadow: var(--nm-inset-sm);
+            border: 1px solid hsla(210, 90%, 55%, 0.2);
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            margin-left: 0.35rem;
+        }
 
         .nav-menu {
             flex: 1;
@@ -151,6 +196,7 @@
             gap: 0.35rem;
             overflow-y: auto;
         }
+
         .nav-section-label {
             font-family: var(--font-ui);
             font-size: 0.7rem;
@@ -160,6 +206,7 @@
             color: var(--text-muted);
             padding: 1.25rem 1rem 0.5rem;
         }
+
         .nav-item {
             display: flex;
             align-items: center;
@@ -174,8 +221,17 @@
             position: relative;
             border: 1px solid transparent;
         }
-        .nav-item i { font-size: 1.25rem; }
-        .nav-item:hover { background: var(--surface); color: var(--text-main); box-shadow: var(--nm-subtle); }
+
+        .nav-item i {
+            font-size: 1.25rem;
+        }
+
+        .nav-item:hover {
+            background: var(--surface);
+            color: var(--text-main);
+            box-shadow: var(--nm-subtle);
+        }
+
         .nav-item.active {
             background: var(--surface);
             color: var(--primary);
@@ -183,6 +239,7 @@
             box-shadow: var(--nm-inset);
             border-color: var(--primary-border);
         }
+
         .nav-item.active::before {
             content: '';
             position: absolute;
@@ -194,6 +251,7 @@
             background: var(--primary);
             border-radius: 0 3px 3px 0;
         }
+
         .nav-item .badge-count {
             margin-left: auto;
             background: var(--danger);
@@ -202,7 +260,7 @@
             padding: 0.1rem 0.45rem;
             border-radius: var(--radius-full);
             font-weight: 700;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
         }
 
         /* ===== MAIN AREA ===== */
@@ -249,7 +307,7 @@
             width: 36px;
             height: 36px;
             border-radius: var(--radius-md);
-            background: linear-gradient(145deg, hsl(24, 95%, 52%), hsl(24, 95%, 42%));
+            background: linear-gradient(145deg, hsl(150, 78%, 42%), hsl(150, 78%, 34%));
             color: #fff;
             display: flex;
             align-items: center;
@@ -297,6 +355,7 @@
             padding: 0.25rem 0;
             scrollbar-width: none;
         }
+
         .topbar-nav::-webkit-scrollbar {
             display: none;
         }
@@ -511,8 +570,15 @@
         }
 
         @keyframes dropdownIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .dropdown-user-header {
@@ -628,6 +694,7 @@
             pointer-events: none;
             transition: opacity var(--transition);
         }
+
         .sidebar-backdrop.active {
             opacity: 1;
             pointer-events: auto;
@@ -643,7 +710,10 @@
         }
 
         /* ===== PAGE HEADER ===== */
-        .page-header { margin-bottom: 2rem; }
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
         .page-header h1 {
             font-family: var(--font-heading);
             font-size: 1.85rem;
@@ -652,48 +722,114 @@
             letter-spacing: -0.02em;
             margin-bottom: 0.25rem;
         }
-        .page-header p { color: var(--text-muted); font-size: 0.95rem; }
-        .page-header-actions { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .page-header-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
 
         /* ===== BUTTONS ===== */
         .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-            padding: 0.65rem 1.25rem; border-radius: var(--radius-md);
-            font-family: var(--font-ui); font-weight: 600; font-size: 0.85rem;
-            border: 1px solid transparent; cursor: pointer; transition: all var(--transition);
-            text-decoration: none; box-shadow: var(--nm-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+            box-shadow: var(--nm-subtle);
         }
+
         .btn-primary {
             background: var(--primary);
             color: #fff;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
             border: 1px solid var(--primary-hover);
         }
+
         .btn-primary:hover {
             background: var(--primary-hover);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
             transform: translateY(-1px);
         }
-        .btn-primary:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); transform: translateY(0); }
+
+        .btn-primary:active {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+        }
+
         .btn-secondary {
             background: var(--secondary);
             color: #fff;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
             border: 1px solid var(--secondary-hover);
         }
+
         .btn-secondary:hover {
             background: var(--secondary-hover);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
             transform: translateY(-1px);
         }
-        .btn-secondary:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); transform: translateY(0); }
-        .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text-main); box-shadow: var(--nm-subtle); }
-        .btn-outline:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--nm-raised); transform: translateY(-1px); }
-        .btn-outline:active { box-shadow: var(--nm-pressed); transform: translateY(0); }
-        .btn-ghost { background: var(--surface); color: var(--text-muted); border: 1px solid transparent; }
-        .btn-ghost:hover { color: var(--text-main); box-shadow: var(--nm-subtle); }
-        .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.8rem; }
-        .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: var(--radius-md); }
+
+        .btn-secondary:active {
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            box-shadow: var(--nm-subtle);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: var(--nm-raised);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline:active {
+            box-shadow: var(--nm-pressed);
+            transform: translateY(0);
+        }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+
+        .btn-ghost:hover {
+            color: var(--text-main);
+            box-shadow: var(--nm-subtle);
+        }
+
+        .btn-sm {
+            padding: 0.45rem 0.85rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: var(--radius-md);
+        }
 
         /* ===== CARDS ===== */
         .card {
@@ -706,7 +842,11 @@
             overflow: hidden;
             box-shadow: var(--nm-raised);
         }
-        .card:hover { box-shadow: var(--nm-raised-hover); transform: translateY(-2px); }
+
+        .card:hover {
+            box-shadow: var(--nm-raised-hover);
+            transform: translateY(-2px);
+        }
 
         /* ===== STAT CARDS ===== */
         .stats-row {
@@ -715,6 +855,7 @@
             gap: 1.25rem;
             margin-bottom: 1.75rem;
         }
+
         .stat-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -725,23 +866,36 @@
             box-shadow: var(--nm-raised);
             transition: all var(--transition);
         }
+
         .stat-card::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             height: 3px;
             background: var(--stat-accent, var(--primary));
             opacity: 0;
             transition: opacity var(--transition);
         }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--nm-raised-hover); border-color: var(--primary-border); }
-        .stat-card:hover::before { opacity: 1; }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--nm-raised-hover);
+            border-color: var(--primary-border);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
         .stat-card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 1rem;
         }
+
         .stat-card-header span {
             font-size: 0.8rem;
             font-weight: 600;
@@ -750,8 +904,10 @@
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
+
         .stat-icon-box {
-            width: 42px; height: 42px;
+            width: 42px;
+            height: 42px;
             border-radius: var(--radius-lg);
             background: var(--surface);
             border: 1px solid var(--border);
@@ -761,6 +917,7 @@
             justify-content: center;
             font-size: 1.25rem;
         }
+
         .stat-value {
             font-family: var(--font-heading);
             font-size: 2rem;
@@ -768,6 +925,7 @@
             line-height: 1;
             margin-bottom: 0.35rem;
         }
+
         .stat-change {
             display: inline-flex;
             align-items: center;
@@ -779,8 +937,18 @@
             border-radius: var(--radius-full);
             box-shadow: var(--nm-inset-sm);
         }
-        .stat-change.positive { background: var(--surface); color: var(--success); border: 1px solid hsla(150,78%,40%,0.3); }
-        .stat-change.negative { background: var(--surface); color: var(--danger); border: 1px solid hsla(348,83%,47%,0.3); }
+
+        .stat-change.positive {
+            background: var(--surface);
+            color: var(--success);
+            border: 1px solid hsla(150, 78%, 40%, 0.3);
+        }
+
+        .stat-change.negative {
+            background: var(--surface);
+            color: var(--danger);
+            border: 1px solid hsla(348, 83%, 47%, 0.3);
+        }
 
         /* ===== CHART CONTAINERS ===== */
         .charts-row {
@@ -789,6 +957,7 @@
             gap: 1.25rem;
             margin-bottom: 1.75rem;
         }
+
         .chart-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -796,15 +965,27 @@
             padding: 1.5rem;
             box-shadow: var(--nm-raised);
         }
+
         .chart-card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 1.25rem;
         }
-        .chart-card-header h3 { font-size: 1rem; font-family: var(--font-ui); font-weight: 600; }
-        .chart-wrapper { position: relative; }
-        .chart-wrapper canvas { max-height: 300px; }
+
+        .chart-card-header h3 {
+            font-size: 1rem;
+            font-family: var(--font-ui);
+            font-weight: 600;
+        }
+
+        .chart-wrapper {
+            position: relative;
+        }
+
+        .chart-wrapper canvas {
+            max-height: 300px;
+        }
 
         /* ===== FLOW DIAGRAM ===== */
         .flow-section {
@@ -815,13 +996,20 @@
             margin-bottom: 1.75rem;
             box-shadow: var(--nm-raised);
         }
+
         .flow-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 2rem;
         }
-        .flow-header h3 { font-size: 1rem; font-family: var(--font-ui); font-weight: 600; }
+
+        .flow-header h3 {
+            font-size: 1rem;
+            font-family: var(--font-ui);
+            font-weight: 600;
+        }
+
         .flow-pipeline {
             display: flex;
             align-items: center;
@@ -830,6 +1018,7 @@
             flex-wrap: wrap;
             padding: 1rem 0;
         }
+
         .flow-node {
             display: flex;
             flex-direction: column;
@@ -846,13 +1035,16 @@
             cursor: default;
             position: relative;
         }
+
         .flow-node:hover {
             transform: translateY(-2px);
             box-shadow: var(--nm-raised);
             border-color: var(--primary-border);
         }
+
         .flow-node-icon {
-            width: 44px; height: 44px;
+            width: 44px;
+            height: 44px;
             border-radius: var(--radius-lg);
             display: flex;
             align-items: center;
@@ -862,6 +1054,7 @@
             color: #fff;
             box-shadow: 2px 2px 6px var(--nm-shadow-dark);
         }
+
         .flow-node-label {
             font-size: 0.78rem;
             font-weight: 600;
@@ -869,10 +1062,12 @@
             color: var(--text-main);
             line-height: 1.3;
         }
+
         .flow-node-sub {
             font-size: 0.65rem;
             color: var(--text-muted);
         }
+
         .flow-arrow {
             display: flex;
             align-items: center;
@@ -881,17 +1076,32 @@
             padding: 0 0.4rem;
             opacity: 0.5;
         }
-        .flow-arrow i { animation: arrowPulse 2s ease-in-out infinite; }
-        @keyframes arrowPulse {
-            0%, 100% { opacity: 0.4; transform: translateX(0); }
-            50% { opacity: 1; transform: translateX(3px); }
+
+        .flow-arrow i {
+            animation: arrowPulse 2s ease-in-out infinite;
         }
+
+        @keyframes arrowPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: translateX(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(3px);
+            }
+        }
+
         .flow-fork {
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
             align-items: center;
         }
+
         .flow-fork-label {
             font-size: 0.65rem;
             color: var(--text-muted);
@@ -900,6 +1110,7 @@
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
+
         .flow-fork-branches {
             display: flex;
             gap: 1rem;
@@ -914,6 +1125,7 @@
             box-shadow: var(--nm-raised);
             margin-bottom: 1.75rem;
         }
+
         .table-header {
             display: flex;
             align-items: center;
@@ -921,11 +1133,18 @@
             padding: 1.25rem 1.5rem;
             border-bottom: 1px solid var(--border-subtle);
         }
-        .table-header h3 { font-size: 1rem; font-family: var(--font-ui); font-weight: 600; }
+
+        .table-header h3 {
+            font-size: 1rem;
+            font-family: var(--font-ui);
+            font-weight: 600;
+        }
+
         .table-filters {
             display: flex;
             gap: 0.5rem;
         }
+
         .filter-chip {
             padding: 0.4rem 0.9rem;
             border-radius: var(--radius-full);
@@ -939,11 +1158,13 @@
             cursor: pointer;
             transition: all var(--transition);
         }
+
         .filter-chip:hover {
             box-shadow: var(--nm-raised);
             transform: translateY(-1px);
             color: var(--text-main);
         }
+
         .filter-chip.active {
             background: var(--surface);
             border-color: var(--primary);
@@ -951,11 +1172,16 @@
             box-shadow: var(--nm-inset);
             transform: translateY(0);
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
         }
-        thead { background: var(--surface-alt); }
+
+        thead {
+            background: var(--surface-alt);
+        }
+
         th {
             text-align: left;
             padding: 0.85rem 1.5rem;
@@ -966,14 +1192,21 @@
             letter-spacing: 0.06em;
             color: var(--text-muted);
         }
+
         td {
             padding: 1rem 1.5rem;
             font-size: 0.875rem;
             border-top: 1px solid var(--border-subtle);
             vertical-align: middle;
         }
-        tr { transition: background var(--transition); }
-        tbody tr:hover { background: var(--surface-hover); }
+
+        tr {
+            transition: background var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--surface-hover);
+        }
 
         /* ===== BADGES ===== */
         .badge {
@@ -987,11 +1220,36 @@
             font-family: var(--font-ui);
             box-shadow: var(--nm-inset-sm);
         }
-        .badge-success { background: var(--surface); color: var(--success); border: 1px solid hsla(150,78%,40%,0.3); }
-        .badge-warning { background: var(--surface); color: var(--secondary); border: 1px solid hsla(35,92%,55%,0.3); }
-        .badge-danger { background: var(--surface); color: var(--danger); border: 1px solid hsla(348,83%,47%,0.3); }
-        .badge-info { background: var(--surface); color: var(--accent-blue); border: 1px solid hsla(210,90%,55%,0.3); }
-        .badge-purple { background: var(--surface); color: var(--accent-purple); border: 1px solid hsla(270,67%,55%,0.3); }
+
+        .badge-success {
+            background: var(--surface);
+            color: var(--success);
+            border: 1px solid hsla(150, 78%, 40%, 0.3);
+        }
+
+        .badge-warning {
+            background: var(--surface);
+            color: var(--secondary);
+            border: 1px solid hsla(35, 92%, 55%, 0.3);
+        }
+
+        .badge-danger {
+            background: var(--surface);
+            color: var(--danger);
+            border: 1px solid hsla(348, 83%, 47%, 0.3);
+        }
+
+        .badge-info {
+            background: var(--surface);
+            color: var(--accent-blue);
+            border: 1px solid hsla(210, 90%, 55%, 0.3);
+        }
+
+        .badge-purple {
+            background: var(--surface);
+            color: var(--accent-purple);
+            border: 1px solid hsla(270, 67%, 55%, 0.3);
+        }
 
         /* ===== LOCATION CARDS ===== */
         .locations-grid {
@@ -1000,6 +1258,7 @@
             gap: 1.25rem;
             margin-bottom: 1.75rem;
         }
+
         .location-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -1008,23 +1267,31 @@
             box-shadow: var(--nm-raised);
             transition: all var(--transition);
         }
-        .location-card:hover { transform: translateY(-3px); box-shadow: var(--nm-raised-hover); }
+
+        .location-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--nm-raised-hover);
+        }
+
         .location-card-top {
             display: flex;
             align-items: start;
             justify-content: space-between;
             margin-bottom: 1rem;
         }
+
         .location-name {
             font-family: var(--font-ui);
             font-size: 0.95rem;
             font-weight: 700;
             margin-bottom: 0.2rem;
         }
+
         .location-dist {
             font-size: 0.78rem;
             color: var(--text-muted);
         }
+
         .location-price-row {
             display: flex;
             justify-content: space-between;
@@ -1032,29 +1299,67 @@
             padding: 0.6rem 0;
             border-top: 1px solid var(--border-subtle);
         }
-        .location-price-row:first-of-type { border-top: none; padding-top: 0; }
-        .location-price-label { font-size: 0.78rem; color: var(--text-muted); }
-        .location-price-value { font-weight: 700; font-family: var(--font-ui); font-size: 0.9rem; }
+
+        .location-price-row:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .location-price-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .location-price-value {
+            font-weight: 700;
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+        }
 
         /* ===== SECTION PANELS ===== */
-        .section-panel { display: none; }
-        .section-panel.active { display: block; animation: fadeUp 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+            animation: fadeUp 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ===== LIVE INDICATOR ===== */
         .live-dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             background: var(--success);
             border-radius: 50%;
             display: inline-block;
             animation: livePulse 2s infinite;
         }
+
         @keyframes livePulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 hsla(150,78%,40%,0.4); }
-            50% { opacity: 0.8; box-shadow: 0 0 0 6px hsla(150,78%,40%,0); }
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 hsla(150, 78%, 40%, 0.4);
+            }
+
+            50% {
+                opacity: 0.8;
+                box-shadow: 0 0 0 6px hsla(150, 78%, 40%, 0);
+            }
         }
 
         /* ===== SEASONAL SEARCH ===== */
@@ -1064,6 +1369,7 @@
             flex-wrap: wrap;
             margin-top: 1rem;
         }
+
         .season-tag {
             padding: 0.5rem 1rem;
             border-radius: var(--radius-full);
@@ -1079,10 +1385,12 @@
             align-items: center;
             gap: 0.4rem;
         }
+
         .season-tag:hover {
             box-shadow: var(--nm-raised);
             transform: translateY(-1px);
         }
+
         .season-tag.active {
             border-color: var(--primary);
             background: var(--surface);
@@ -1090,10 +1398,16 @@
             box-shadow: var(--nm-inset);
             transform: translateY(0);
         }
-        .season-tag i { font-size: 1rem; }
+
+        .season-tag i {
+            font-size: 1rem;
+        }
 
         /* ===== FORM STYLES ===== */
-        .form-group { margin-bottom: 1.25rem; }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
         .form-group label {
             display: block;
             font-size: 0.82rem;
@@ -1102,6 +1416,7 @@
             color: var(--text-main);
             margin-bottom: 0.4rem;
         }
+
         .form-control {
             width: 100%;
             padding: 0.75rem 1rem;
@@ -1115,15 +1430,42 @@
             transition: all var(--transition);
             outline: none;
         }
+
         .form-control:focus {
             border-color: var(--primary);
             box-shadow: var(--nm-inset), 0 0 0 2px var(--primary-border);
         }
-        .form-control::placeholder { color: var(--text-muted); opacity: 0.7; }
-        select.form-control { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
-        textarea.form-control { resize: vertical; min-height: 80px; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
 
         /* ===== IMAGE UPLOAD ===== */
         .img-upload-zone {
@@ -1137,17 +1479,35 @@
             box-shadow: var(--nm-inset);
             position: relative;
         }
+
         .img-upload-zone:hover {
             border-color: var(--primary);
         }
+
         .img-upload-zone.has-image {
             padding: 0.75rem;
             border-style: solid;
             border-color: var(--primary);
         }
-        .img-upload-zone i { font-size: 2.5rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-        .img-upload-zone p { font-size: 0.82rem; color: var(--text-muted); }
-        .img-upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+        .img-upload-zone i {
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .img-upload-zone p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .img-upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
         .img-preview {
             width: 100%;
             max-height: 220px;
@@ -1161,6 +1521,7 @@
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.35rem;
         }
+
         .product-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -1171,10 +1532,12 @@
             display: flex;
             flex-direction: column;
         }
+
         .product-card:hover {
             transform: translateY(-4px);
             box-shadow: var(--nm-raised-hover);
         }
+
         .product-card-img {
             width: 100%;
             height: 180px;
@@ -1183,30 +1546,35 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: inset 0 2px 6px rgba(0,0,0,0.06);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
         }
+
         .product-card-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+
         .product-card-img .placeholder-icon {
             font-size: 3.5rem;
             color: var(--text-muted);
             opacity: 0.4;
         }
+
         .product-card-body {
             padding: 1.25rem;
             flex: 1;
             display: flex;
             flex-direction: column;
         }
+
         .product-card-title {
             font-family: var(--font-ui);
             font-weight: 700;
             font-size: 1rem;
             margin-bottom: 0.35rem;
         }
+
         .product-card-farmer {
             font-size: 0.78rem;
             color: var(--text-muted);
@@ -1215,12 +1583,14 @@
             gap: 0.35rem;
             margin-bottom: 0.75rem;
         }
+
         .product-card-details {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
             margin-bottom: 1rem;
         }
+
         .product-detail-chip {
             font-size: 0.7rem;
             padding: 0.25rem 0.6rem;
@@ -1235,6 +1605,7 @@
             align-items: center;
             gap: 0.25rem;
         }
+
         .product-card-footer {
             display: flex;
             align-items: center;
@@ -1243,12 +1614,14 @@
             padding-top: 1rem;
             border-top: 1px solid var(--border-subtle);
         }
+
         .product-price {
             font-family: var(--font-heading);
             font-size: 1.3rem;
             font-weight: 800;
             color: var(--primary);
         }
+
         .product-unit {
             font-size: 0.7rem;
             color: var(--text-muted);
@@ -1257,7 +1630,8 @@
 
         /* ===== MY LISTINGS TABLE ===== */
         .listing-status-dot {
-            width: 8px; height: 8px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             display: inline-block;
             margin-right: 0.35rem;
@@ -1273,7 +1647,11 @@
             align-items: center;
             justify-content: center;
         }
-        .modal-overlay.open { display: flex; }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
         .modal-content {
             background: var(--surface);
             border: 1px solid var(--border-subtle);
@@ -1286,15 +1664,22 @@
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.28), 0 4px 10px -3px rgba(0, 0, 0, 0.15);
             animation: fadeUp 0.35s ease-out;
         }
+
         .modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 1.5rem;
         }
-        .modal-header h2 { font-size: 1.25rem; font-family: var(--font-ui); }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-family: var(--font-ui);
+        }
+
         .modal-close {
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             border-radius: var(--radius-full);
             border: 1px solid var(--border);
             background: var(--surface);
@@ -1307,6 +1692,7 @@
             justify-content: center;
             transition: all var(--transition);
         }
+
         .modal-close:hover {
             box-shadow: var(--nm-raised);
             color: var(--danger);
@@ -1324,18 +1710,38 @@
             box-shadow: var(--nm-subtle);
             align-items: center;
         }
+
         .cart-item-img {
-            width: 56px; height: 56px;
+            width: 56px;
+            height: 56px;
             border-radius: var(--radius-md);
             object-fit: cover;
             background: var(--surface-alt);
             flex-shrink: 0;
             box-shadow: var(--nm-inset-sm);
         }
-        .cart-item-info { flex: 1; }
-        .cart-item-title { font-size: 0.9rem; font-weight: 600; font-family: var(--font-ui); }
-        .cart-item-meta { font-size: 0.75rem; color: var(--text-muted); }
-        .cart-item-price { font-weight: 700; font-family: var(--font-ui); white-space: nowrap; }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: var(--font-ui);
+        }
+
+        .cart-item-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            font-family: var(--font-ui);
+            white-space: nowrap;
+        }
+
         .cart-item-remove {
             background: none;
             border: none;
@@ -1345,7 +1751,11 @@
             padding: 0.25rem;
             transition: all var(--transition);
         }
-        .cart-item-remove:hover { transform: scale(1.2); }
+
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+
         .cart-total {
             display: flex;
             justify-content: space-between;
@@ -1354,8 +1764,19 @@
             margin-top: 0.5rem;
             border-top: 1px solid var(--border-subtle);
         }
-        .cart-total-label { font-family: var(--font-ui); font-weight: 600; font-size: 0.95rem; }
-        .cart-total-value { font-family: var(--font-heading); font-weight: 800; font-size: 1.5rem; color: var(--primary); }
+
+        .cart-total-label {
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cart-total-value {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
 
         /* ===== TOAST ===== */
         .toast-container {
@@ -1367,6 +1788,7 @@
             flex-direction: column;
             gap: 0.65rem;
         }
+
         .toast {
             display: flex;
             align-items: center;
@@ -1380,17 +1802,59 @@
             min-width: 280px;
             max-width: 400px;
         }
-            animation: toastIn 0.35s ease-out;
-            min-width: 280px;
-            max-width: 400px;
+
+        animation: toastIn 0.35s ease-out;
+        min-width: 280px;
+        max-width: 400px;
         }
-        .toast.leaving { animation: toastOut 0.3s ease-in forwards; }
-        .toast-icon { font-size: 1.35rem; flex-shrink: 0; }
-        .toast-body { flex: 1; }
-        .toast-title { font-size: 0.82rem; font-weight: 700; font-family: var(--font-ui); }
-        .toast-msg { font-size: 0.75rem; color: var(--text-muted); }
-        @keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+        .toast.leaving {
+            animation: toastOut 0.3s ease-in forwards;
+        }
+
+        .toast-icon {
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .toast-body {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            font-family: var(--font-ui);
+        }
+
+        .toast-msg {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
 
         /* ===== EMPTY STATE ===== */
         .empty-state {
@@ -1398,9 +1862,23 @@
             padding: 4rem 2rem;
             color: var(--text-muted);
         }
-        .empty-state i { font-size: 4rem; margin-bottom: 1rem; opacity: 0.3; }
-        .empty-state h3 { font-family: var(--font-ui); font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-main); }
-        .empty-state p { font-size: 0.85rem; }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-ui);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .empty-state p {
+            font-size: 0.85rem;
+        }
 
         /* ===== ORDER CARD ===== */
         .order-card {
@@ -1411,20 +1889,35 @@
             margin-bottom: 1rem;
             transition: all var(--transition);
         }
-        .order-card:hover { box-shadow: var(--shadow-md); }
+
+        .order-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
         .order-card-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 1rem;
         }
-        .order-id { font-family: var(--font-ui); font-weight: 700; font-size: 0.85rem; }
-        .order-date { font-size: 0.75rem; color: var(--text-muted); }
+
+        .order-id {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .order-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
         .order-items-list {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
+
         .order-item-row {
             display: flex;
             align-items: center;
@@ -1440,6 +1933,7 @@
             position: relative;
             max-width: 400px;
         }
+
         .search-bar input {
             width: 100%;
             padding: 0.7rem 1rem 0.7rem 2.75rem;
@@ -1452,7 +1946,12 @@
             outline: none;
             transition: all var(--transition);
         }
-        .search-bar input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
         .search-bar i {
             position: absolute;
             left: 1rem;
@@ -1471,8 +1970,10 @@
             border-radius: var(--radius-md);
             overflow: hidden;
         }
+
         .qty-stepper button {
-            width: 32px; height: 32px;
+            width: 32px;
+            height: 32px;
             border: none;
             background: var(--surface-hover);
             color: var(--text-main);
@@ -1483,7 +1984,12 @@
             justify-content: center;
             transition: background var(--transition);
         }
-        .qty-stepper button:hover { background: var(--primary-soft); color: var(--primary); }
+
+        .qty-stepper button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
         .qty-stepper span {
             width: 36px;
             text-align: center;
@@ -1501,6 +2007,7 @@
             padding: 0.25rem;
             width: fit-content;
         }
+
         .tab-btn {
             padding: 0.5rem 1.25rem;
             border-radius: var(--radius-full);
@@ -1513,6 +2020,7 @@
             cursor: pointer;
             transition: all var(--transition);
         }
+
         .tab-btn.active {
             background: var(--surface);
             color: var(--primary);
@@ -1520,46 +2028,353 @@
         }
 
         /* ===== SCROLLBAR ===== */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
 
         /* ===== RESPONSIVE ===== */
         @media (min-width: 1081px) {
-            .sidebar { display: none !important; }
-            .mobile-toggle { display: none !important; }
-            .main-content { margin-left: 0 !important; }
+            .sidebar {
+                display: none !important;
+            }
+
+            .mobile-toggle {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+            }
         }
+
         @media (max-width: 1200px) {
-            .stats-row { grid-template-columns: repeat(2, 1fr); }
-            .charts-row { grid-template-columns: 1fr; }
-            .locations-grid { grid-template-columns: repeat(2, 1fr); }
-            .marketplace-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+
+            .locations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .marketplace-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
+
         @media (max-width: 1080px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); }
-            .main-content { margin-left: 0; }
-            .topbar-nav { display: none; }
-            .mobile-toggle { display: flex !important; }
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar-nav {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex !important;
+            }
         }
+
         @media (max-width: 768px) {
-            .stats-row { grid-template-columns: 1fr; }
-            .locations-grid { grid-template-columns: 1fr; }
-            .marketplace-grid { grid-template-columns: 1fr; }
-            .flow-pipeline { flex-direction: column; }
-            .flow-arrow { transform: rotate(90deg); }
-            .content-area { padding: 1rem; }
-            .form-row, .form-row-3 { grid-template-columns: 1fr; }
+
+            html,
+            body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .dashboard-layout {
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: hidden;
+            }
+
+            .main-content {
+                min-width: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .marketplace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-pipeline {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .content-area {
+                padding: 1rem !important;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+
+            .page-header {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.75rem !important;
+                margin-bottom: 1.25rem !important;
+            }
+
+            .page-header h1 {
+                font-size: 1.35rem !important;
+            }
+
+            .chart-card,
+            .form-card,
+            .card {
+                padding: 1.1rem !important;
+                max-width: 100%;
+            }
+
+            .form-group,
+            .form-control,
+            .form-input {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .table-card,
+            #my-listings-table {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-card table,
+            #my-listings-table table {
+                min-width: 560px;
+            }
+
+            .table-card th,
+            .table-card td,
+            #my-listings-table th,
+            #my-listings-table td {
+                white-space: nowrap;
+            }
+
+            .filter-bar,
+            .search-bar-row {
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+
+            .modal-content {
+                width: 95% !important;
+                padding: 1.25rem !important;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
         }
+
         @media (max-width: 640px) {
-            .topbar { padding: 0.5rem 1rem; }
-            .buyer-portal-btn span { display: none; }
-            .user-chip .user-name { display: none; }
+            .topbar {
+                padding: 0.45rem 0.6rem !important;
+                gap: 0.3rem !important;
+            }
+
+            .topbar-left {
+                gap: 0.35rem !important;
+                min-width: 0;
+            }
+
+            .topbar-brand {
+                gap: 0.35rem !important;
+            }
+
+            .topbar-brand-icon {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 0.95rem !important;
+            }
+
+            .topbar-brand-title {
+                font-size: 0.92rem !important;
+            }
+
+            .topbar-brand-sub {
+                display: none;
+            }
+
+            .topbar-right {
+                gap: 0.25rem !important;
+                flex-shrink: 0;
+            }
+
+            .topbar-btn,
+            .mobile-toggle,
+            .buyer-portal-btn {
+                width: 31px !important;
+                height: 31px !important;
+                padding: 0 !important;
+                justify-content: center;
+            }
+
+            .buyer-portal-btn span {
+                display: none;
+            }
+
+            .user-chip {
+                padding: 0.16rem 0.35rem 0.16rem 0.16rem !important;
+                gap: 0.2rem !important;
+            }
+
+            .user-chip .user-avatar {
+                width: 26px !important;
+                height: 26px !important;
+                font-size: 0.7rem !important;
+            }
+
+            .user-chip .user-name {
+                display: none;
+            }
+
+            .user-dropdown {
+                right: 0 !important;
+                left: auto !important;
+                width: 245px !important;
+                max-width: calc(100vw - 1.25rem) !important;
+            }
+
+            .modal-content [style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .product-actions {
+                flex-wrap: wrap;
+            }
+
+            .product-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            /* Mobile stacked cards for Your Listings table */
+            #my-listings-table {
+                overflow-x: visible !important;
+            }
+
+            #my-listings-table table {
+                min-width: 0 !important;
+                width: 100%;
+                display: block;
+            }
+
+            #my-listings-table thead {
+                display: none;
+            }
+
+            #my-listings-table tbody {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 0.75rem;
+            }
+
+            #my-listings-table tr {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 0.4rem 0.75rem;
+                padding: 0.85rem 1rem;
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                box-shadow: var(--nm-subtle);
+                border: 1px solid var(--border);
+                align-items: center;
+            }
+
+            #my-listings-table td {
+                display: block;
+                padding: 0 !important;
+                border: none !important;
+                white-space: normal !important;
+            }
+
+            #my-listings-table td:nth-child(1) {
+                grid-column: 1 / 2;
+                font-size: 0.95rem;
+            }
+
+            #my-listings-table td:nth-child(5) {
+                grid-column: 2 / 3;
+                justify-self: end;
+            }
+
+            #my-listings-table td:nth-child(2) {
+                grid-column: 1 / 2;
+                font-size: 0.9rem;
+            }
+
+            #my-listings-table td:nth-child(3) {
+                grid-column: 2 / 3;
+                justify-self: end;
+                font-size: 0.82rem;
+                color: var(--text-muted);
+            }
+
+            #my-listings-table td:nth-child(3)::before {
+                content: 'Qty: ';
+                font-weight: 600;
+            }
+
+            #my-listings-table td:nth-child(4) {
+                grid-column: 1 / -1;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            #my-listings-table td:nth-child(6) {
+                grid-column: 1 / -1;
+                padding-top: 0.5rem !important;
+                margin-top: 0.2rem;
+                border-top: 1px solid var(--border-subtle) !important;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="dashboard-layout">
 
@@ -1576,10 +2391,6 @@
                 <div class="nav-item active" onclick="switchPanel('farmer-sell')" id="nav-farmer-sell">
                     <i class="ph ph-plus-circle"></i> Sell Product
                 </div>
-                <div class="nav-item" onclick="switchPanel('buyer-shop')" id="nav-buyer-shop">
-                    <i class="ph ph-shopping-bag"></i> Buy Products
-                    <span class="badge-count" id="cart-badge" style="display:none;">0</span>
-                </div>
                 <div class="nav-item" onclick="switchPanel('orders')" id="nav-orders">
                     <i class="ph ph-clipboard-text"></i> My Orders
                 </div>
@@ -1589,9 +2400,6 @@
                     <i class="ph ph-map-pin"></i> Markets & Warehouses
                     <span class="badge-count" id="locations-badge">6</span>
                 </div>
-                <a href="buyer.html" class="nav-item" style="text-decoration:none;color:inherit;" title="Buyer Procurement Portal">
-                    <i class="ph ph-storefront"></i> Buyer Portal
-                </a>
 
                 <div style="flex:1"></div>
                 <div class="nav-item" onclick="window.location.href='index.html'" style="color: var(--text-muted);">
@@ -1624,19 +2432,17 @@
 
                 <!-- Navigation Tabs in Top Bar -->
                 <nav class="topbar-nav" id="topbar-nav" aria-label="Marketplace Navigation">
-                    <button class="top-nav-link active" onclick="switchPanel('farmer-sell')" id="top-nav-farmer-sell" title="Sell Produce">
+                    <button class="top-nav-link active" onclick="switchPanel('farmer-sell')" id="top-nav-farmer-sell"
+                        title="Sell Produce">
                         <i class="ph ph-plus-circle"></i>
                         <span>Sell</span>
-                    </button>
-                    <button class="top-nav-link" onclick="switchPanel('buyer-shop')" id="top-nav-buyer-shop" title="Buy Agricultural Produce">
-                        <i class="ph ph-shopping-bag"></i>
-                        <span>Buy</span>
                     </button>
                     <button class="top-nav-link" onclick="switchPanel('orders')" id="top-nav-orders" title="My Orders">
                         <i class="ph ph-clipboard-text"></i>
                         <span>Orders</span>
                     </button>
-                    <button class="top-nav-link" onclick="switchPanel('locations')" id="top-nav-locations" title="Nearby Mandis & Warehouses">
+                    <button class="top-nav-link" onclick="switchPanel('locations')" id="top-nav-locations"
+                        title="Nearby Mandis & Warehouses">
                         <i class="ph ph-map-pin"></i>
                         <span>Mandis</span>
                         <span class="top-nav-badge" id="top-locations-badge">6</span>
@@ -1648,12 +2454,6 @@
                     <a href="app.html" class="buyer-portal-btn" title="Back to Farmer Dashboard">
                         <i class="ph ph-plant"></i>
                         <span>Farmer Portal</span>
-                    </a>
-
-                    <!-- Direct link to Buyer Portal -->
-                    <a href="buyer.html" class="buyer-portal-btn" title="Open B2B Procurement Portal">
-                        <i class="ph ph-storefront"></i>
-                        <span>Buyer Portal</span>
                     </a>
 
                     <button class="topbar-btn" onclick="toggleTheme()" id="theme-toggle" title="Toggle theme">
@@ -1671,7 +2471,8 @@
 
                     <!-- User Profile Dropdown -->
                     <div class="user-menu-wrapper" id="user-menu-wrapper">
-                        <button class="user-chip" id="user-chip-btn" onclick="toggleUserDropdown(event)" aria-expanded="false" title="Account Menu">
+                        <button class="user-chip" id="user-chip-btn" onclick="toggleUserDropdown(event)"
+                            aria-expanded="false" title="Account Menu">
                             <div class="avatar">AP</div>
                             <span class="user-name">Trader</span>
                             <i class="ph ph-caret-down user-caret"></i>
@@ -1689,24 +2490,17 @@
                                 <i class="ph ph-plus-circle"></i>
                                 <span>Sell Produce / New Listing</span>
                             </button>
-                            <button class="dropdown-item" onclick="switchPanel('buyer-shop'); closeUserDropdown();">
-                                <i class="ph ph-shopping-bag"></i>
-                                <span>Buy Produce / Marketplace</span>
-                            </button>
                             <button class="dropdown-item" onclick="switchPanel('locations'); closeUserDropdown();">
                                 <i class="ph ph-map-pin"></i>
                                 <span>Mandis & Storage Warehouses</span>
                             </button>
                             <div class="dropdown-divider"></div>
-                            <a href="buyer.html" class="dropdown-item">
-                                <i class="ph ph-storefront"></i>
-                                <span>Buyer Portal</span>
-                            </a>
                             <a href="index.html" class="dropdown-item">
                                 <i class="ph ph-arrow-left"></i>
                                 <span>Back to Home</span>
                             </a>
-                            <button class="dropdown-item text-danger" onclick="window.location.href='market-login.html'">
+                            <button class="dropdown-item text-danger"
+                                onclick="window.location.href='market-login.html'">
                                 <i class="ph ph-sign-out"></i>
                                 <span>Logout</span>
                             </button>
@@ -1720,7 +2514,8 @@
 
                 <!-- ========== PANEL: MARKETS & WAREHOUSES ========== -->
                 <div class="section-panel" id="panel-locations">
-                    <div class="page-header" style="display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+                    <div class="page-header"
+                        style="display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
                         <div>
                             <h1>Nearby Markets & Warehouses</h1>
                             <p>Search, contact, or register local storage and mandi facilities.</p>
@@ -1728,9 +2523,11 @@
                         <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
                             <div class="table-filters" id="location-filters">
                                 <button class="filter-chip active" onclick="filterLocations('all', this)">All</button>
-                                <button class="filter-chip" onclick="filterLocations('Warehouse', this)">Warehouses</button>
+                                <button class="filter-chip"
+                                    onclick="filterLocations('Warehouse', this)">Warehouses</button>
                                 <button class="filter-chip" onclick="filterLocations('Market', this)">Markets</button>
-                                <button class="filter-chip" onclick="filterLocations('Cold Storage', this)">Cold Storage</button>
+                                <button class="filter-chip" onclick="filterLocations('Cold Storage', this)">Cold
+                                    Storage</button>
                             </div>
                             <button class="btn btn-primary" onclick="openAddWarehouseModal()">
                                 + Add New Warehouse
@@ -1752,21 +2549,24 @@
                     </div>
 
                     <div class="tab-switcher" style="margin-bottom: 1.5rem;">
-                        <button class="tab-btn active" onclick="switchSellerTab('new-listing', this)">New Listing</button>
+                        <button class="tab-btn active" onclick="switchSellerTab('new-listing', this)">New
+                            Listing</button>
                         <button class="tab-btn" onclick="switchSellerTab('my-listings', this)">My Listings</button>
                     </div>
 
                     <!-- New Listing Form -->
                     <div id="seller-tab-new-listing">
-                        <div class="card" style="padding: 2rem;">
-                            <h3 style="font-family: var(--font-ui); font-size: 1.05rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <div class="card" style="padding: 2rem; overflow: visible;">
+                            <h3
+                                style="font-family: var(--font-ui); font-size: 1.05rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                                 Create New Listing
                             </h3>
                             <form onsubmit="submitListing(event)" id="listing-form">
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label>Crop Name *</label>
-                                        <input type="text" class="form-control" id="sell-crop" placeholder="e.g. Premium Wheat" required>
+                                        <input type="text" class="form-control" id="sell-crop"
+                                            placeholder="e.g. Premium Wheat" required>
                                     </div>
                                     <div class="form-group">
                                         <label>Category *</label>
@@ -1786,7 +2586,8 @@
                                 <div class="form-row-3">
                                     <div class="form-group">
                                         <label>Price (₹) *</label>
-                                        <input type="number" class="form-control" id="sell-price" placeholder="e.g. 2350" required min="1">
+                                        <input type="number" class="form-control" id="sell-price"
+                                            placeholder="e.g. 2350" required min="1">
                                     </div>
                                     <div class="form-group">
                                         <label>Unit *</label>
@@ -1799,7 +2600,8 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Quantity Available *</label>
-                                        <input type="number" class="form-control" id="sell-qty" placeholder="e.g. 25" required min="1">
+                                        <input type="number" class="form-control" id="sell-qty" placeholder="e.g. 25"
+                                            required min="1">
                                     </div>
                                 </div>
                                 <div class="form-row">
@@ -1813,34 +2615,41 @@
                                     </div>
                                     <div class="form-group">
                                         <label>Location / District *</label>
-                                        <input type="text" class="form-control" id="sell-location" placeholder="e.g. Sonipat, Haryana" required>
+                                        <input type="text" class="form-control" id="sell-location"
+                                            placeholder="e.g. Sonipat, Haryana" required>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Crop Photo</label>
                                     <div class="img-upload-zone" id="sell-img-zone">
-                                        <input type="file" accept="image/*" onchange="handleSellImageUpload(event)" id="sell-img-input">
+                                        <input type="file" accept="image/*" onchange="handleSellImageUpload(event)"
+                                            id="sell-img-input">
                                         <i class="ph ph-camera-plus"></i>
                                         <p>Click or drag to upload a crop photo</p>
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Description (optional)</label>
-                                    <textarea class="form-control" id="sell-desc" rows="3" placeholder="Quality details, harvest date, organic certification, etc."></textarea>
+                                    <textarea class="form-control" id="sell-desc" rows="3"
+                                        placeholder="Quality details, harvest date, organic certification, etc."></textarea>
                                 </div>
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label>Farmer Name *</label>
-                                        <input type="text" class="form-control" id="sell-farmer" placeholder="Your name" required>
+                                        <input type="text" class="form-control" id="sell-farmer" placeholder="Your name"
+                                            required>
                                     </div>
                                     <div class="form-group">
                                         <label>Phone *</label>
-                                        <input type="tel" class="form-control" id="sell-phone" placeholder="10-digit mobile" required>
+                                        <input type="tel" class="form-control" id="sell-phone"
+                                            placeholder="10-digit mobile" required>
                                     </div>
                                 </div>
                                 <div style="display:flex;gap:1rem;margin-top:0.5rem;">
-                                    <button type="submit" class="btn btn-primary" style="flex:1;">Publish Listing</button>
-                                    <button type="reset" class="btn btn-outline" onclick="resetSellForm()">Reset</button>
+                                    <button type="submit" class="btn btn-primary" style="flex:1;">Publish
+                                        Listing</button>
+                                    <button type="reset" class="btn btn-outline"
+                                        onclick="resetSellForm()">Reset</button>
                                 </div>
                             </form>
                         </div>
@@ -1850,39 +2659,6 @@
                     <div id="seller-tab-my-listings" style="display:none;">
                         <div class="table-section" id="my-listings-table"></div>
                     </div>
-                </div>
-
-                <!-- ========== PANEL: BUYER SHOP ========== -->
-                <div class="section-panel" id="panel-buyer-shop">
-                    <div class="page-header" style="display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-                        <div>
-                            <h1>Buy Fresh Produce</h1>
-                            <p>Browse verified farmer listings and buy directly — no middlemen.</p>
-                        </div>
-                        <div style="display:flex;gap:0.75rem;align-items:center;">
-                            <div class="search-bar">
-                                <i class="ph ph-magnifying-glass"></i>
-                                <input type="text" placeholder="Search crops..." oninput="filterMarketplace(this.value)" id="shop-search">
-                            </div>
-                            <button class="btn btn-primary" onclick="openCartModal()">
-                                <i class="ph ph-shopping-cart"></i> Cart (<span id="cart-count-btn">0</span>)
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Category filter chips -->
-                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;" id="shop-category-filters">
-                        <button class="filter-chip active" onclick="filterByCategory('all', this)">All</button>
-                        <button class="filter-chip" onclick="filterByCategory('Grains', this)">🌾 Grains</button>
-                        <button class="filter-chip" onclick="filterByCategory('Vegetables', this)">🥬 Vegetables</button>
-                        <button class="filter-chip" onclick="filterByCategory('Fruits', this)">🍎 Fruits</button>
-                        <button class="filter-chip" onclick="filterByCategory('Pulses', this)">🫘 Pulses</button>
-                        <button class="filter-chip" onclick="filterByCategory('Spices', this)">🌶️ Spices</button>
-                        <button class="filter-chip" onclick="filterByCategory('Oilseeds', this)">🌻 Oilseeds</button>
-                        <button class="filter-chip" onclick="filterByCategory('Cotton', this)">🧶 Cotton</button>
-                    </div>
-
-                    <div class="marketplace-grid" id="marketplace-grid"></div>
                 </div>
 
                 <!-- ========== PANEL: MY ORDERS ========== -->
@@ -1917,32 +2693,37 @@
                 <h2 id="contact-modal-title">Contact Warehouse</h2>
                 <button class="modal-close" onclick="closeContactWarehouseModal()"><i class="ph ph-x"></i></button>
             </div>
-            
-            <div id="contact-modal-details" style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+
+            <div id="contact-modal-details"
+                style="margin-bottom: 1.5rem; padding: 1.25rem; background: var(--surface-hover); border: 1px solid var(--border); border-radius: var(--radius-lg);">
             </div>
 
             <form id="contact-warehouse-form" onsubmit="handleSendWarehouseInquiry(event)">
                 <input type="hidden" id="inquiry-warehouse-id">
-                
+
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="inquiry-farmer-name">Your Name *</label>
-                        <input type="text" id="inquiry-farmer-name" class="form-input" placeholder="e.g. Ramesh Kumar" required>
+                        <input type="text" id="inquiry-farmer-name" class="form-input" placeholder="e.g. Ramesh Kumar"
+                            required>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="inquiry-farmer-phone">Mobile Number *</label>
-                        <input type="tel" id="inquiry-farmer-phone" pattern="[0-9]{10}" class="form-input" placeholder="10-digit phone" required>
+                        <input type="tel" id="inquiry-farmer-phone" pattern="[0-9]{10}" class="form-input"
+                            placeholder="10-digit phone" required>
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="inquiry-crop">Crop / Produce *</label>
-                        <input type="text" id="inquiry-crop" class="form-input" placeholder="e.g. Wheat, Paddy, Potato" required>
+                        <input type="text" id="inquiry-crop" class="form-input" placeholder="e.g. Wheat, Paddy, Potato"
+                            required>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="inquiry-qty">Estimated Quantity *</label>
-                        <input type="text" id="inquiry-qty" class="form-input" placeholder="e.g. 50 Quintals / 150 Bags" required>
+                        <input type="text" id="inquiry-qty" class="form-input" placeholder="e.g. 50 Quintals / 150 Bags"
+                            required>
                     </div>
                 </div>
 
@@ -1959,7 +2740,8 @@
 
                 <div class="form-group" style="margin-bottom: 1.5rem;">
                     <label class="form-label" for="inquiry-notes">Notes or Special Requirements</label>
-                    <textarea id="inquiry-notes" class="form-input" rows="2" placeholder="e.g. Need transport assistance, humidity control, or moisture testing"></textarea>
+                    <textarea id="inquiry-notes" class="form-input" rows="2"
+                        placeholder="e.g. Need transport assistance, humidity control, or moisture testing"></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">
@@ -1981,7 +2763,8 @@
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-name">Facility Name *</label>
-                        <input type="text" id="wh-name" class="form-input" placeholder="e.g. Karnal Agro Cold Storage & Silo" required>
+                        <input type="text" id="wh-name" class="form-input"
+                            placeholder="e.g. Karnal Agro Cold Storage & Silo" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-type">Facility Type *</label>
@@ -1996,11 +2779,13 @@
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-location">Location / Address *</label>
-                        <input type="text" id="wh-location" class="form-input" placeholder="e.g. GT Road, Karnal, Haryana" required>
+                        <input type="text" id="wh-location" class="form-input"
+                            placeholder="e.g. GT Road, Karnal, Haryana" required>
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-distance">Distance (km) *</label>
-                        <input type="number" id="wh-distance" min="1" max="500" class="form-input" placeholder="e.g. 14" required>
+                        <input type="number" id="wh-distance" min="1" max="500" class="form-input" placeholder="e.g. 14"
+                            required>
                     </div>
                 </div>
 
@@ -2027,7 +2812,8 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-rate-label">Primary Rate Label</label>
-                        <input type="text" id="wh-rate-label" class="form-input" placeholder="e.g. Storage Fee/mo or Wheat MSP">
+                        <input type="text" id="wh-rate-label" class="form-input"
+                            placeholder="e.g. Storage Fee/mo or Wheat MSP">
                     </div>
                     <div class="form-group" style="margin-bottom: 0;">
                         <label class="form-label" for="wh-rate-val">Rate Value</label>
@@ -2197,7 +2983,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 sellImageData = e.target.result;
                 const zone = document.getElementById('sell-img-zone');
                 zone.classList.add('has-image');
@@ -2213,7 +2999,7 @@
             zone.innerHTML = `<input type="file" accept="image/*" onchange="handleSellImageUpload(event)" id="sell-img-input"><i class="ph ph-camera-plus"></i><p>Click or drag to upload a crop photo</p>`;
         }
 
-        function submitListing(e) {
+        async function submitListing(e) {
             e.preventDefault();
             const listing = {
                 id: 'L' + Date.now(),
@@ -2234,29 +3020,38 @@
             const listings = getListings();
             listings.unshift(listing);
             saveListings(listings);
+            renderMyListings();
             document.getElementById('listing-form').reset();
             resetSellForm();
             showToast('Listing Published!', `${listing.crop} is now live on the marketplace.`, 'success');
 
             const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
             const token = localStorage.getItem('agripulse_token');
-            fetch(`${apiBase}/marketplace/listings`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-                },
-                body: JSON.stringify({
-                    crop_name: listing.crop,
-                    variety: listing.variety || null,
-                    quantity: parseFloat(listing.qty) || 1,
-                    unit: listing.unit || 'Quintal',
-                    price_per_unit: parseFloat(listing.price) || 0,
-                    description: listing.notes || listing.description || null,
-                    contact_phone: listing.phone || '9999999999',
-                    delivery_options: listing.delivery || 'Farm Pickup / Local Delivery'
-                })
-            }).catch(err => console.warn('Backend listing sync skipped:', err));
+            try {
+                const res = await fetch(`${apiBase}/marketplace/listings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+                    },
+                    body: JSON.stringify({
+                        crop_name: listing.crop,
+                        variety: listing.category || null,
+                        quantity: parseFloat(listing.qty) || 1,
+                        unit: listing.unit || 'Quintal',
+                        price_per_unit: parseFloat(listing.price) || 0,
+                        harvest_date: listing.season || null,
+                        description: listing.desc || null,
+                        contact_phone: listing.phone || '9999999999',
+                        delivery_options: listing.location ? `Pickup: ${listing.location}` : 'Farm Pickup / Local Delivery'
+                    })
+                });
+                if (res.ok) {
+                    await syncMarketFromBackend();
+                }
+            } catch (err) {
+                console.warn('Backend listing sync skipped:', err);
+            }
         }
 
         function renderMyListings() {
@@ -2357,9 +3152,9 @@
                                 <span class="product-unit"> ${l.unit}</span>
                             </div>
                             ${inCart
-                                ? `<button class="btn btn-sm btn-outline" style="border-color:var(--success);color:var(--success);" disabled>In Cart</button>`
-                                : `<button class="btn btn-sm btn-primary" onclick="addToCart('${l.id}')">Add</button>`
-                            }
+                        ? `<button class="btn btn-sm btn-outline" style="border-color:var(--success);color:var(--success);" disabled>In Cart</button>`
+                        : `<button class="btn btn-sm btn-primary" onclick="addToCart('${l.id}')">Add</button>`
+                    }
                         </div>
                     </div>
                 </div>
@@ -2533,6 +3328,7 @@
                         <div>
                             <span class="order-id">${order.id}</span>
                             <span class="order-date" style="margin-left:1rem;">${dateStr}</span>
+                            ${order.buyer_name ? `<span style="margin-left:0.75rem;font-size:0.78rem;color:var(--text-muted);">Buyer: <strong>${order.buyer_name}</strong></span>` : ''}
                         </div>
                         <div style="display:flex;align-items:center;gap:0.75rem;">
                             <span class="badge ${statusBadges[order.status]}">${order.status.charAt(0).toUpperCase() + order.status.slice(1)}</span>
@@ -2554,8 +3350,55 @@
                             </div>
                         `).join('')}
                     </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--border-subtle);">
+                        <div style="font-size:0.78rem;color:var(--text-muted);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                            ${order.buyer_phone ? `<span><i class="ph ph-phone"></i> ${order.buyer_phone}</span>` : ''}
+                            ${order.buyer_hub ? `<span><i class="ph ph-map-pin"></i> ${order.buyer_hub}</span>` : ''}
+                        </div>
+                        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="contactOrderBuyer('${String(order.buyer_name || 'Buyer').replace(/'/g, "\\'")}', '${String(order.buyer_phone || '').replace(/'/g, "\\'")}', '${String(order.buyer_hub || '').replace(/'/g, "\\'")}')" style="padding:0.4rem 0.85rem;font-size:0.8rem;">
+                                <i class="ph ph-phone"></i> Contact Buyer
+                            </button>
+                            ${order.status === 'delivered'
+                                ? `<span class="badge badge-success" style="padding:0.4rem 0.8rem;"><i class="ph-fill ph-check-circle"></i> Order Received</span>`
+                                : `<button type="button" class="btn btn-primary btn-sm" onclick="confirmOrderReceived('${order.id}')" style="padding:0.4rem 0.9rem;font-size:0.8rem;">
+                                    <i class="ph ph-check-circle"></i> Confirm Order Received
+                                   </button>`
+                            }
+                        </div>
+                    </div>
                 </div>
             `}).join('');
+        }
+
+        function contactOrderBuyer(name, phone, hub) {
+            if (phone) {
+                showToast(`Contact ${name}`, `Phone: ${phone}${hub ? ' • ' + hub : ''}`, 'success');
+                window.location.href = `tel:${phone.replace(/\s+/g, '')}`;
+            } else {
+                showToast(`Buyer: ${name}`, hub ? `Delivery Hub: ${hub}` : 'No phone number provided on order.', 'info');
+            }
+        }
+
+        async function confirmOrderReceived(orderId) {
+            const orders = getOrders();
+            const target = orders.find(o => String(o.id) === String(orderId));
+            if (target) {
+                target.status = 'delivered';
+                saveOrders(orders);
+                renderOrders();
+            }
+            const apiBase = window.AGRIPULSE_API || 'http://localhost:8000';
+            try {
+                await fetch(`${apiBase}/marketplace/orders/${encodeURIComponent(orderId)}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'delivered' })
+                });
+            } catch (err) {
+                console.warn('Order status sync skipped:', err);
+            }
+            showToast('Order Confirmed Received', `Order ${orderId} marked as received.`, 'success');
         }
 
         // ============================
@@ -2605,7 +3448,7 @@
         // ============================
         // INIT
         // ============================
-        
+
         // ============================
         // WAREHOUSES & MARKETS
         // ============================
@@ -2711,7 +3554,7 @@
                 localStorage.setItem(LS_WAREHOUSES, JSON.stringify(seedWarehouses));
                 return [...seedWarehouses];
             }
-            try { return JSON.parse(data); } catch(e) { return [...seedWarehouses]; }
+            try { return JSON.parse(data); } catch (e) { return [...seedWarehouses]; }
         }
 
         function saveWarehouses(list) {
@@ -2924,19 +3767,125 @@
             try {
                 const coords = await _getBrowserCoords();
                 const qs = coords ? `?lat=${coords.lat}&lon=${coords.lon}` : '';
-                const lRes = await fetch(`${apiBase}/marketplace/listings${qs}`);
+                const [lRes, oRes] = await Promise.all([
+                    fetch(`${apiBase}/marketplace/listings${qs}`),
+                    fetch(`${apiBase}/marketplace/orders`)
+                ]);
                 if (lRes.ok) {
                     const rawListings = await lRes.json();
                     if (Array.isArray(rawListings) && rawListings.length > 0) {
                         const mapped = rawListings.map(item => _mapBackendListing(item, apiBase));
                         saveListings(mapped);
                         renderMyListings();
-                        renderMarketplace();
+                    }
+                }
+                if (oRes.ok) {
+                    const rawOrders = await oRes.json();
+                    if (Array.isArray(rawOrders) && rawOrders.length > 0) {
+                        const mappedOrders = rawOrders.map(o => ({
+                            id: o.order_code || o.id,
+                            createdAt: o.created_at ? new Date(o.created_at).getTime() : Date.now(),
+                            status: ['confirmed', 'processing', 'delivered'].includes((o.status || '').toLowerCase()) ? o.status.toLowerCase() : 'confirmed',
+                            total: Number(o.total) || 0,
+                            buyer_name: o.buyer_name || 'Buyer',
+                            buyer_phone: o.buyer_phone || '',
+                            buyer_hub: o.buyer_hub || '',
+                            items: (o.items || []).map(it => ({
+                                crop: it.crop || it.crop_name || 'Produce',
+                                farmer: it.farmer || 'Verified Farmer',
+                                qty: it.qty || 1,
+                                price: it.price || 0
+                            }))
+                        }));
+                        saveOrders(mappedOrders);
+                        renderOrders();
                     }
                 }
             } catch (err) {
                 console.warn('Market backend offline, using localStorage:', err);
             }
+        }
+
+        function _enhanceThemedSelect(selectId) {
+            const sel = document.getElementById(selectId);
+            if (!sel || sel.dataset.themed) return;
+            sel.dataset.themed = '1';
+
+            const wrap = document.createElement('div');
+            wrap.style.position = 'relative';
+            wrap.style.width = '100%';
+            sel.parentNode.insertBefore(wrap, sel);
+            wrap.appendChild(sel);
+
+            sel.style.position = 'absolute';
+            sel.style.opacity = '0';
+            sel.style.pointerEvents = 'none';
+            sel.style.height = '0';
+            sel.style.width = '0';
+
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'form-control';
+            trigger.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:0.5rem;width:100%;text-align:left;cursor:pointer;';
+
+            const labelSpan = document.createElement('span');
+            const caret = document.createElement('i');
+            caret.className = 'ph ph-caret-down';
+            caret.style.fontSize = '0.9rem';
+            caret.style.color = 'var(--text-muted)';
+            trigger.appendChild(labelSpan);
+            trigger.appendChild(caret);
+            wrap.appendChild(trigger);
+
+            const menu = document.createElement('div');
+            menu.style.cssText = 'display:none;position:absolute;left:0;right:0;top:calc(100% + 0.4rem);background:var(--surface);border:1px solid var(--border);box-shadow:var(--nm-raised);border-radius:var(--radius-lg);padding:0.35rem;z-index:200;max-height:240px;overflow-y:auto;';
+            wrap.appendChild(menu);
+
+            function syncUI() {
+                const opt = sel.options[sel.selectedIndex] || sel.options[0];
+                labelSpan.textContent = opt ? opt.text : '';
+                labelSpan.style.color = (!sel.value) ? 'var(--text-muted)' : 'var(--text-main)';
+                menu.innerHTML = '';
+                Array.from(sel.options).forEach((o, idx) => {
+                    const item = document.createElement('div');
+                    const isSel = idx === sel.selectedIndex;
+                    item.textContent = o.text;
+                    item.style.cssText = `padding:0.5rem 0.75rem;border-radius:var(--radius-md);font-size:0.86rem;cursor:pointer;${isSel ? 'background:var(--primary-soft);color:var(--primary);font-weight:600;' : 'color:var(--text-main);'}`;
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        sel.selectedIndex = idx;
+                        sel.dispatchEvent(new Event('change', { bubbles: true }));
+                        menu.style.display = 'none';
+                        syncUI();
+                    });
+                    menu.appendChild(item);
+                });
+            }
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = menu.style.display === 'block';
+                document.querySelectorAll('.themed-select-menu-open').forEach(m => {
+                    m.style.display = 'none';
+                    m.classList.remove('themed-select-menu-open');
+                });
+                if (!isOpen) {
+                    menu.style.display = 'block';
+                    menu.classList.add('themed-select-menu-open');
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrap.contains(e.target)) {
+                    menu.style.display = 'none';
+                    menu.classList.remove('themed-select-menu-open');
+                }
+            });
+
+            if (sel.form) {
+                sel.form.addEventListener('reset', () => setTimeout(syncUI, 0));
+            }
+            syncUI();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -2947,7 +3896,11 @@
             updateCartBadges();
             initCharts();
             syncMarketFromBackend();
+            _enhanceThemedSelect('sell-category');
+            _enhanceThemedSelect('sell-unit');
+            _enhanceThemedSelect('sell-season');
         });
     </script>
 </body>
+
 </html>

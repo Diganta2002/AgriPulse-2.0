@@ -18,7 +18,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=21">
 </head>
 
 <body>
@@ -35,11 +35,15 @@
                 return;
             }
 
+            if (user.role === 'buyer') {
+                window.location.replace('buyer.html');
+                return;
+            }
+
             // Portal each role should see
             const allow = {
                 farmer: 'view-farmer',
                 admin: 'view-admin',
-                buyer: 'view-marketplace-buyer',
             };
             const target = allow[user.role];
             if (!target) {
@@ -387,169 +391,6 @@
 
                 <div class="content-area" id="admin-content">
                     <!-- Dynamic content injected by app.js -->
-                </div>
-            </div>
-        </main>
-
-        <!-- View: Buyer Marketplace -->
-        <main id="view-marketplace-buyer" class="view">
-            <header class="topbar" style="position: sticky; top: 0; z-index: 50;">
-                <div class="topbar-left">
-                    <div class="topbar-title">
-                        <i class="ph-fill ph-storefront" style="color: var(--primary);"></i> <span
-                            data-i18n="marketplaceTitle">AgriMarket</span>
-                    </div>
-                    <span class="topbar-breadcrumb">Direct Crop Procurement</span>
-                </div>
-                <div class="topbar-right">
-                    <!-- Vernacular Language Selector -->
-                    <div class="lang-selector-capsule" title="Change Language / भाषा बदलें / ভাষা পরিবর্তন করুন">
-                        <i class="ph ph-translate" style="color: var(--primary); font-size: 1.05rem;"></i>
-                        <select class="lang-select-input" onchange="setAppLanguage(this.value)">
-                            <option value="en">English</option>
-                            <option value="hi">हिन्दी (Hindi)</option>
-                            <option value="bn">বাংলা (Bengali)</option>
-                        </select>
-                    </div>
-
-                    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Switch Theme">
-                        <i class="ph ph-moon"></i> <span data-i18n="themeText">Theme</span>
-                    </button>
-                    <div class="btn btn-outline"
-                        style="padding: 0.45rem 0.9rem; font-size: 0.85rem; border-radius: var(--radius-full);"
-                        data-testid="buyer-cart-btn">
-                        <i class="ph ph-shopping-cart"></i> Cart (<span id="buyer-cart-count">0</span>)
-                    </div>
-                    <div class="user-profile-capsule">
-                        <div class="user-avatar-wrap">
-                            <div class="avatar" data-user-initial>B</div>
-                            <span class="avatar-status-dot"></span>
-                        </div>
-                        <div class="user-meta-info">
-                            <span class="user-name-text" data-user-name>Buyer</span>
-                            <span class="user-role-text">Verified Buyer</span>
-                        </div>
-                    </div>
-                    <button class="btn-topbar-logout" onclick="logout()" data-testid="buyer-logout-btn"
-                        title="Logout of Marketplace">
-                        <i class="ph ph-sign-out"></i>
-                    </button>
-                </div>
-            </header>
-            <div class="content-area" style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
-                <div class="page-header">
-                    <h2 class="page-title">Welcome, <span data-user-name>Buyer</span> 👋</h2>
-                    <p style="color: var(--text-muted)">Connect directly with local farmers and buy fresh, high-quality
-                        crops.</p>
-                </div>
-
-                <div class="grid-cards" style="margin-bottom: 2rem;">
-                    <div class="stat-card glass-panel" data-testid="buyer-stat-orders">
-                        <div class="stat-header">
-                            <span>Orders Placed</span>
-                            <div class="stat-icon"><i class="ph ph-package"></i></div>
-                        </div>
-                        <div class="stat-value">0</div>
-                    </div>
-                    <div class="stat-card glass-panel" data-testid="buyer-stat-saved">
-                        <div class="stat-header">
-                            <span>Saved Items</span>
-                            <div class="stat-icon"><i class="ph ph-heart"></i></div>
-                        </div>
-                        <div class="stat-value">0</div>
-                    </div>
-                    <div class="stat-card glass-panel" data-testid="buyer-stat-farmers">
-                        <div class="stat-header">
-                            <span>Farmers Following</span>
-                            <div class="stat-icon"><i class="ph ph-users"></i></div>
-                        </div>
-                        <div class="stat-value">0</div>
-                    </div>
-                </div>
-
-                <div class="page-header" style="margin-bottom: 1.5rem;">
-                    <h3 style="font-family: var(--font-heading);">Fresh Produce Marketplace</h3>
-                </div>
-
-                <div class="marketplace-body"
-                    style="display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;">
-                    <!-- Left Sidebar Filters -->
-                    <aside class="glass-panel" style="padding: 1.5rem; position: sticky; top: 100px;">
-                        <h4 style="font-family: var(--font-heading); margin-bottom: 1.25rem; font-size: 1.2rem;">Filters
-                        </h4>
-
-                        <!-- Search bar -->
-                        <div class="form-group" style="margin-bottom: 1.25rem;">
-                            <label
-                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-ui);">Search
-                                Crop</label>
-                            <div class="input-wrapper" style="position: relative;">
-                                <i class="ph ph-magnifying-glass input-icon"
-                                    style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; color: var(--text-muted); z-index: 2;"></i>
-                                <input type="text" id="market-search" class="form-control"
-                                    placeholder="Search by name, farmer..." oninput="renderPublicMarketplace()"
-                                    style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
-                            </div>
-                        </div>
-
-                        <!-- Filter categories -->
-                        <div class="form-group" style="margin-bottom: 1.25rem;">
-                            <label
-                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem; font-family: var(--font-ui);">Category</label>
-                            <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.875rem;">
-                                <label
-                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
-                                    <input type="checkbox" name="market-category" value="Wheat"
-                                        onchange="renderPublicMarketplace()" checked
-                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Wheat
-                                </label>
-                                <label
-                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
-                                    <input type="checkbox" name="market-category" value="Rice"
-                                        onchange="renderPublicMarketplace()" checked
-                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Rice
-                                </label>
-                                <label
-                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
-                                    <input type="checkbox" name="market-category" value="Tomato"
-                                        onchange="renderPublicMarketplace()" checked
-                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Tomato
-                                </label>
-                                <label
-                                    style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-main);">
-                                    <input type="checkbox" name="market-category" value="Potato"
-                                        onchange="renderPublicMarketplace()" checked
-                                        style="width: 16px; height: 16px; accent-color: var(--primary);"> Potato
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Sort Options -->
-                        <div class="form-group" style="margin-bottom: 1.25rem;">
-                            <label
-                                style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; font-family: var(--font-ui);">Sort
-                                By</label>
-                            <select id="market-sort" class="form-control" onchange="renderPublicMarketplace()"
-                                style="width: 100%; padding: 0.8rem 0.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text-main); outline: none;">
-                                <option value="default">Default Listings</option>
-                                <option value="price-asc">Price: Low to High</option>
-                                <option value="price-desc">Price: High to Low</option>
-                                <option value="qty-desc">Quantity: High to Low</option>
-                            </select>
-                        </div>
-
-                        <button class="btn btn-outline"
-                            style="width: 100%; border-radius: var(--radius-md); padding: 0.6rem; margin-top: 0.5rem;"
-                            onclick="resetMarketFilters()">Reset Filters</button>
-                    </aside>
-
-                    <!-- Right Grid Section -->
-                    <div>
-                        <div class="marketplace-grid" id="public-marketplace-grid"
-                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
-                            <!-- Products injected by app.js -->
-                        </div>
-                    </div>
                 </div>
             </div>
         </main>
@@ -1367,7 +1208,7 @@
     </div>
 
     <!-- Templates for Farmer/Admin tabs will be handled in app.js -->
-    <script src="app.js?v=2"></script>
+    <script src="app.js?v=19"></script>
 </body>
 
 </html>
