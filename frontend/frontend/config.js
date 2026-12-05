@@ -2,4 +2,6 @@
 // AgriPulse Frontend → Backend API config
 // Change this if your backend runs on a different host/port.
 // ===============================================================
-window.AGRIPULSE_API = "http://localhost:8000";
+const _apiHost = window.location.hostname || "localhost";
+const _apiProto = window.location.protocol === "https:" ? "https:" : "http:";
+window.AGRIPULSE_API = `${_apiProto}//${_apiHost}:8000`;

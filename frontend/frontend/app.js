@@ -26,7 +26,7 @@ async function loadGoogleMapsPlatform() {
     }
 
     try {
-        const res = await fetch('http://localhost:8000/config/maps-key');
+        const res = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/config/maps-key`);
         if (res.ok) {
             const data = await res.json();
             googleMapsApiKey = data.key || "";
@@ -1967,7 +1967,7 @@ async function fetchAdminClaimsFromBackend() {
         const headers = {};
         if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        const res = await fetch('http://localhost:8000/claims', { headers });
+        const res = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims`, { headers });
         if (!res.ok) throw new Error("Failed to fetch claims");
         const claims = await res.json();
 
@@ -2144,7 +2144,7 @@ function openAdminClaimModal(claimId) {
     if (imgPath) {
         // Prepend backend host if it is a relative static upload path
         if (imgPath.startsWith('/uploads/') || imgPath.startsWith('/')) {
-            imgPath = `http://localhost:8000${imgPath}`;
+            imgPath = `${window.AGRIPULSE_API || 'http://localhost:8000'}${imgPath}`;
         }
 
         if (imgPath.startsWith('http://') || imgPath.startsWith('https://') || imgPath.startsWith('data:')) {
@@ -2286,7 +2286,7 @@ async function updateClaimStatusFromAdmin(newStatus) {
         const headers = { 'Content-Type': 'application/json' };
         if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        const res = await fetch(`http://localhost:8000/claims/${claimId}/status`, {
+        const res = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims/${claimId}/status`, {
             method: 'PATCH',
             headers: headers,
             body: JSON.stringify({
@@ -2342,7 +2342,7 @@ async function quickUpdateClaimStatus(claimId, newStatus, event) {
         const headers = { 'Content-Type': 'application/json' };
         if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        const res = await fetch(`http://localhost:8000/claims/${claimId}/status`, {
+        const res = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims/${claimId}/status`, {
             method: 'PATCH',
             headers: headers,
             body: JSON.stringify({
@@ -3393,7 +3393,7 @@ async function fetchLiveWeatherData(lat = 23.8315, lon = 91.2868, locationLabel 
     try {
         // 1. Primary: Query dedicated FastAPI backend with in-memory caching
         const stationParam = activeWeatherStationKey || 'agartala';
-        const backendUrl = `http://localhost:8000/weather/live?station=${stationParam}&lat=${lat}&lon=${lon}`;
+        const backendUrl = `${window.AGRIPULSE_API || 'http://localhost:8000'}/weather/live?station=${stationParam}&lat=${lat}&lon=${lon}`;
         const res = await fetch(backendUrl);
         if (res.ok) {
             const data = await res.json();
@@ -4360,7 +4360,7 @@ async function submitFinalClaimReport(btn) {
             try {
                 const formData = new FormData();
                 formData.append('file', window.claimData.photoFile);
-                const uploadRes = await fetch('http://localhost:8000/claims/upload-evidence', {
+                const uploadRes = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims/upload-evidence`, {
                     method: 'POST',
                     body: formData
                 });
@@ -4392,7 +4392,7 @@ async function submitFinalClaimReport(btn) {
             image_path: uploadedImageUrl
         };
 
-        const response = await fetch('http://localhost:8000/claims', {
+        const response = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims`, {
             method: 'POST',
             headers: headers,
             body: JSON.stringify(payload)
@@ -4450,7 +4450,7 @@ async function fetchFarmerClaimsFromBackend() {
         const headers = {};
         if (token) headers['Authorization'] = `Bearer ${token}`;
 
-        const res = await fetch('http://localhost:8000/claims', { headers });
+        const res = await fetch(`${window.AGRIPULSE_API || 'http://localhost:8000'}/claims`, { headers });
         if (!res.ok) throw new Error("Failed to fetch claims");
         const claimsData = await res.json();
 
