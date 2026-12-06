@@ -43,11 +43,10 @@ def on_startup():
     seed_defaults()
     recommend.warm_up_model()
     print("\n" + "=" * 60)
-    print("  AgriPulse Backend API is running:")
-    print("  - Backend API:    http://localhost:8000")
+    print("  AgriPulse Unified Server (Backend + Frontend) is running:")
+    print("  - Web App:        http://localhost:8000")
     print("  - API Docs:       http://localhost:8000/docs")
-    print("  - Frontend App:   http://localhost:5500")
-    print("  - Direct URL:     http://localhost:5500/index.html")
+    print("  - Health Check:   http://localhost:8000/health")
     print("=" * 60 + "\n")
 
 app.include_router(auth.router)
@@ -60,8 +59,8 @@ app.include_router(marketplace.router)
 app.include_router(disease.router)
 
 
-@app.get("/")
-def root():
+@app.get("/api")
+def api_root():
     return {
         "message": "AgriPulse API is running",
         "version": "1.0.0",
@@ -78,3 +77,9 @@ def get_maps_key():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+
+# Serve frontend static files from the same FastAPI server (unified single-port deployment)
+FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend" / "frontend"
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
