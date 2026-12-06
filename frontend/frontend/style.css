@@ -1928,6 +1928,36 @@ textarea.form-control:focus {
         max-height: 90vh;
         overflow-y: auto;
     }
+
+    /* Admin Verification workspace: stack vertically on mobile */
+    #admin-verification-workspace {
+        grid-template-columns: 1fr !important;
+        height: auto !important;
+        min-height: 0 !important;
+        gap: 1rem !important;
+    }
+
+    #admin-verification-workspace > .glass-panel {
+        height: auto !important;
+        overflow: visible !important;
+        padding: 1rem !important;
+    }
+
+    #admin-verification-workspace .doc-viewport {
+        height: 240px !important;
+    }
+
+    /* Admin Schemes filter bar wrap on mobile */
+    #view-admin .table-header > div:last-child {
+        flex-wrap: wrap !important;
+        width: 100%;
+        gap: 0.5rem !important;
+    }
+
+    #view-admin .table-header > div:last-child > div:first-child {
+        flex-wrap: wrap !important;
+        flex: 1 1 auto;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1941,8 +1971,264 @@ textarea.form-control:focus {
     }
 
     .user-meta-info,
-    #theme-btn-text {
+    #theme-btn-text,
+    #view-admin .theme-toggle-btn span {
         display: none;
+    }
+
+    /* Admin topbar: polished mobile header — brand on top, language left & actions right, scrollable pill tabs below */
+    #view-admin .topbar {
+        flex-wrap: wrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        row-gap: 0.5rem !important;
+        column-gap: 0.35rem !important;
+        padding: 0.65rem 0.85rem 0.55rem !important;
+    }
+
+    #view-admin .topbar-left {
+        order: 1;
+        min-width: 0;
+        flex: 1 1 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #view-admin .topbar-left .sidebar-logo {
+        font-size: 1.05rem !important;
+        gap: 0.4rem !important;
+        white-space: nowrap;
+    }
+
+    #view-admin .topbar-breadcrumb {
+        display: inline-flex !important;
+        font-size: 0.68rem !important;
+        padding: 0.15rem 0.45rem !important;
+        border-radius: var(--radius-full);
+        background: var(--surface-hover);
+        color: var(--text-muted);
+        border: 1px solid var(--border-subtle);
+    }
+
+    #view-admin .topbar-breadcrumb::before {
+        display: none !important;
+    }
+
+    #view-admin .topbar-right {
+        order: 2;
+        flex: 1 1 100%;
+        width: 100%;
+        margin-left: 0 !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+    }
+
+    #view-admin .lang-selector-capsule {
+        padding: 0.3rem 0.55rem !important;
+        gap: 0.3rem !important;
+        font-size: 0.78rem !important;
+        border-radius: var(--radius-full) !important;
+    }
+
+    #view-admin .lang-selector-capsule i {
+        font-size: 0.92rem !important;
+    }
+
+    #view-admin .lang-select-input {
+        font-size: 0.78rem !important;
+        max-width: 82px;
+    }
+
+    #view-admin .theme-toggle-btn {
+        margin-left: auto !important;
+        padding: 0.36rem 0.5rem !important;
+        border-radius: var(--radius-full) !important;
+    }
+
+    #view-admin .user-avatar-wrap .avatar {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.8rem !important;
+    }
+
+    #view-admin .btn-topbar-logout {
+        width: 32px !important;
+        height: 32px !important;
+        flex-shrink: 0;
+        border-radius: var(--radius-full) !important;
+    }
+
+    #view-admin .nav-menu {
+        order: 3;
+        width: 100%;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.4rem !important;
+        padding: 0.45rem 0 0.1rem !important;
+        margin-top: 0.1rem;
+        border-top: 1px solid var(--border-subtle);
+    }
+
+    #view-admin .nav-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    #view-admin .nav-menu .nav-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.44rem 0.82rem !important;
+        font-size: 0.8rem !important;
+        border-radius: var(--radius-full) !important;
+        box-shadow: var(--nm-subtle);
+    }
+
+    /* Admin Manage Farmers, Crop Data & Schemes Claims: card layout on mobile so nothing clips */
+    #view-admin .table-container .table-header {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 0.65rem !important;
+    }
+
+    #view-admin .table-container .table-header h3 {
+        font-size: 1.05rem !important;
+        margin: 0 !important;
+    }
+
+    #view-admin .admin-claim-filter {
+        padding: 0.32rem 0.52rem !important;
+        font-size: 0.75rem !important;
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    #view-admin .table-container table {
+        min-width: 0 !important;
+        width: 100% !important;
+        display: block !important;
+    }
+
+    #view-admin .table-container table thead {
+        display: none !important;
+    }
+
+    #view-admin .table-container table tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        width: 100% !important;
+    }
+
+    #view-admin .table-container table tr {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.45rem 0.75rem !important;
+        padding: 0.85rem !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: var(--radius-lg) !important;
+        background: var(--surface-hover) !important;
+    }
+
+    #view-admin .table-container table td {
+        border: none !important;
+        padding: 0 !important;
+        white-space: normal !important;
+    }
+
+    #view-admin .table-container table td[colspan] {
+        flex: 1 1 100% !important;
+        text-align: center !important;
+        padding: 1.5rem 0.5rem !important;
+    }
+
+    /* Default 4-5 column admin tables (Manage Farmers, Crop Data) */
+    #view-admin .table-container table:not(:has(#admin-claims-tbody)) td:nth-child(1) {
+        font-weight: 700 !important;
+        color: var(--primary) !important;
+        font-size: 0.82rem !important;
+    }
+
+    #view-admin .table-container table:not(:has(#admin-claims-tbody)) td:nth-child(2) {
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        flex: 1 1 auto;
+    }
+
+    #view-admin .table-container table:not(:has(#admin-claims-tbody)) td:nth-child(3) {
+        flex: 1 1 100%;
+        font-size: 0.85rem !important;
+        color: var(--text-muted) !important;
+    }
+
+    #view-admin .table-container table:not(:has(#admin-claims-tbody)) td:nth-child(4) {
+        flex: 0 0 auto;
+    }
+
+    #view-admin .table-container table:not(:has(#admin-claims-tbody)) td:nth-child(5) {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    /* 8-column Crop Damage Claims Registry table */
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(1) {
+        order: 1;
+        color: var(--primary) !important;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(7) {
+        order: 2;
+        margin-left: auto;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(2) {
+        order: 3;
+        flex: 1 1 46%;
+        min-width: 120px;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(3) {
+        order: 4;
+        flex: 1 1 46%;
+        min-width: 120px;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(4) {
+        order: 5;
+        font-size: 0.82rem !important;
+        color: var(--text-muted) !important;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(5) {
+        order: 6;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(6) {
+        order: 7;
+        font-size: 0.78rem !important;
+        margin-left: auto;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(8) {
+        order: 8;
+        flex: 1 1 100%;
+        text-align: left !important;
+        border-top: 1px solid var(--border-subtle) !important;
+        padding-top: 0.6rem !important;
+        margin-top: 0.15rem;
+    }
+
+    #view-admin .table-container table:has(#admin-claims-tbody) td:nth-child(8) > div {
+        width: 100%;
+        justify-content: flex-start !important;
+        flex-wrap: wrap;
     }
 
     .user-profile-capsule {
